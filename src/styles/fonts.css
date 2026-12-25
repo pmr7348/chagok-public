@@ -1,0 +1,14 @@
+/* Pretendard Variable — 자체 포함 웹폰트 (SIL OFL 1.1). 파일: public/fonts/PretendardVariable.woff2 */
+@font-face {
+  font-family: "Pretendard Variable";
+  font-weight: 45 920;
+  font-style: normal;
+  font-display: swap;
+  src: url("/fonts/PretendardVariable.woff2") format("woff2-variations");
+}
+:root {
+  --seed-font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Segoe UI", sans-serif;
+}
+/* 숫자 표시 글꼴 Nunito(가변 · tabular 숫자 폭 같음 — Fredoka 는 0~9 폭이 달라 3차에서 교체 · SIL OFL 1.1) — 달성률 % · n/m · 날짜 숫자 · 시간에만. 한글은 Pretendard 로 떨어진다 (design-rules 4절)
+   로고타입 '차곡'은 Jua(SIL OFL 1.1) — 로고타입 · 시작 화면 한 줄 약속 한 곳만 (design-rules 1.2) */
+.num { font-family: "Nunito Variable", "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Segoe UI", sans-serif; font-variant-numeric: tabular-nums; }

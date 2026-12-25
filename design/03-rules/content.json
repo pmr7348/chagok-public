@@ -1,0 +1,1647 @@
+{
+  "version": 1,
+  "screens": {
+    "start": {
+      "default": {
+        "brand-name": "차곡",
+        "brand-promise": "오늘 할 일을 차곡차곡 해요",
+        "brand-sub": "목표가 커도 이번 주 할 만큼만 보여요",
+        "hero-art-alt": "차곡차곡 쌓인 칸",
+        "kakao-login-button": "카카오로 시작하기",
+        "art-alt": "큰 목표가 네 칸으로 쪼개져 요일에 놓이는 그림",
+        "step-1": "큰 목표 하나를 고르고",
+        "step-2": "세부목표와 체크리스트로 쪼개서",
+        "step-3": "이번 주 요일에 놓아요",
+        "eta": "약 5분이면 첫 주 계획까지 끝나요",
+        "terms-notice": "누르면 약관을 먼저 확인해요",
+        "art-goal": "영어 회화 늘리기",
+        "art-chunk-1": "발음",
+        "art-chunk-1-amount": "20분",
+        "art-chunk-2": "단어",
+        "art-chunk-2-amount": "20개",
+        "art-chunk-3": "듣기",
+        "art-chunk-3-amount": "15분",
+        "art-chunk-4": "복습",
+        "art-chunk-4-amount": "10분",
+        "art-placed": "놓음",
+        "terms-sheet": {
+          "title": "약관에 동의해 주세요",
+          "agree-all": "전체 동의",
+          "terms-required": "[필수] 이용약관 동의",
+          "privacy-required": "[필수] 개인정보 처리방침 동의",
+          "view-terms": "전문 보기",
+          "terms-agree-button": "동의하고 계속",
+          "terms-agree-reason": "필수 약관에 모두 동의하면 계속할 수 있어요"
+        }
+      },
+      "loading": {
+        "loading-text": "로그인을 확인하고 있어요",
+        "saving-text": "첫 목표를 저장하고 있어요"
+      },
+      "error": {
+        "error-title": "로그인하지 못했어요",
+        "error-desc": "연결이 잠시 불안정했어요. 다시 로그인해 주세요",
+        "retry-login": "다시 로그인"
+      },
+      "save-error": {
+        "back": "이전",
+        "progress": "{n}/6",
+        "confirm": "다음",
+        "save-error-banner": "저장하지 못했어요. 고른 내용은 그대로예요",
+        "retry-save": "다시 저장",
+        "summary-title": "이렇게 시작해요"
+      },
+      "goal-select": {
+        "back": "이전",
+        "progress": "{n}/6",
+        "confirm": "다음",
+        "step-title": "어떤 목표로 시작할까요?",
+        "step-hint": "예시에서 고르면 세부목표까지 추천해 줘요",
+        "direct-goal-input": "직접 입력할게요",
+        "direct-goal-placeholder": "목표 이름을 입력해요",
+        "confirm-reason": "목표를 고르거나 이름을 적으면 다음으로 갈 수 있어요",
+        "category-aria": "목표 분야",
+        "category": {
+          "all": "전체",
+          "health": "건강",
+          "study": "공부",
+          "reading": "독서",
+          "life": "생활"
+        },
+        "selected-goal-line": "고른 목표: {name}",
+        "selected-goal-none": "아직 고른 목표가 없어요",
+        "selected-goal-aria": "고른 목표 {name}, 누르면 목록에서 보여 줘요",
+        "selected-goal-aria-direct": "고른 목표 {name}, 누르면 입력창으로 가요"
+      },
+      "period": {
+        "back": "이전",
+        "progress": "{n}/6",
+        "confirm": "다음",
+        "step-title": "언제까지 이어갈까요?",
+        "step-hint": "시작일과 목표일을 골라요",
+        "period-field": "기간",
+        "period-placeholder": "기간 선택",
+        "period-calendar": {
+          "title": "기간 선택",
+          "start": "시작일",
+          "end": "목표일",
+          "done": "선택"
+        },
+        "confirm-reason": "시작일과 목표일을 고르면 다음으로 갈 수 있어요",
+        "facts": {
+          "summary": "{weeks}주 동안 이어가요"
+        }
+      },
+      "sub-goals": {
+        "back": "이전",
+        "progress": "{n}/6",
+        "confirm": "다음",
+        "step-title": "세부목표를 골라요",
+        "step-hint": "여러 개 골라도 돼요",
+        "direct-add-row": "직접 추가",
+        "direct-add-placeholder": "세부목표 이름",
+        "confirm-sub-goals": "세부목표 {n}개 추가",
+        "confirm-reason": "세부목표를 하나 이상 고르면 다음으로 갈 수 있어요"
+      },
+      "sub-goals-custom": {
+        "back": "이전",
+        "progress": "{n}/6",
+        "confirm": "다음",
+        "step-title": "세부목표를 직접 추가해요",
+        "step-hint": "직접 적거나, 아래 비슷한 목표의 추천을 골라도 돼요",
+        "direct-add-row": "직접 추가",
+        "direct-add-placeholder": "세부목표 이름",
+        "similar-title": "비슷한 목표의 추천",
+        "confirm-sub-goals": "세부목표 {n}개 추가",
+        "confirm-reason": "세부목표를 하나 이상 추가하면 다음으로 갈 수 있어요",
+        "similar-title-category": "{category} 목표의 추천",
+        "step-hint-plain": "이름을 적어 하나씩 추가해요"
+      },
+      "checklists": {
+        "back": "이전",
+        "progress": "{n}/6",
+        "confirm": "다음",
+        "step-title": "체크리스트를 골라요",
+        "step-hint": "세부목표를 이루려고 실제로 할 일이에요",
+        "direct-add-row": "직접 추가",
+        "direct-add-placeholder": "체크리스트 이름",
+        "group-count": "{n}개 선택",
+        "group-count-aria": "{name}, 체크리스트 {n}개 선택",
+        "group-empty": "나중에 목표 화면에서 추가할 수 있어요",
+        "confirm-checklists": "체크리스트 {n}개 추가",
+        "confirm-reason": "체크리스트를 하나 이상 고르면 다음으로 갈 수 있어요"
+      },
+      "checklists-custom": {
+        "back": "이전",
+        "progress": "{n}/6",
+        "confirm": "다음",
+        "step-title": "체크리스트를 직접 추가해요",
+        "step-hint": "이름만 적어요. 요일은 다음 단계에서 골라요",
+        "direct-add-row": "직접 추가",
+        "direct-add-placeholder": "체크리스트 이름",
+        "group-count": "{n}개 선택",
+        "group-count-aria": "{name}, 체크리스트 {n}개 선택",
+        "group-empty": "나중에 목표 화면에서 추가할 수 있어요",
+        "confirm-checklists": "체크리스트 {n}개 추가",
+        "confirm-reason": "체크리스트를 하나 이상 추가하면 다음으로 갈 수 있어요"
+      },
+      "week-days": {
+        "back": "이전",
+        "progress": "{n}/6",
+        "confirm": "다음",
+        "step-title": "무슨 요일에 할까요?",
+        "step-hint": "추천 요일이 미리 골라져 있어요. 바꿔도 돼요",
+        "confirm-reason": "요일을 하나 이상 고르면 다음으로 갈 수 있어요",
+        "week-strip-mini": "이번 주",
+        "day-chip-past-reason": "지난 요일은 고를 수 없어요",
+        "day-chip-past-aria": "{weekday}요일, 지난 날이라 고를 수 없어요",
+        "step-hint-custom": "추천 요일은 미리 골라져 있어요. 직접 추가한 체크리스트는 요일을 골라 주세요",
+        "confirm-reason-custom": "직접 추가한 체크리스트마다 요일을 하나 이상 고르면 다음으로 갈 수 있어요"
+      },
+      "week-days-late": {
+        "back": "이전",
+        "progress": "{n}/6",
+        "confirm": "다음",
+        "step-title": "무슨 요일에 할까요?",
+        "late-notice": "이번 주는 {n}일 남았어요",
+        "start-next-week": "다음 주부터 시작",
+        "start-this-week": "이번 주 남은 날로 시작",
+        "step-hint": "추천 요일이 미리 골라져 있어요. 바꿔도 돼요",
+        "day-chip-past-reason": "지난 요일은 고를 수 없어요",
+        "day-chip-past-aria": "{weekday}요일, 지난 날이라 고를 수 없어요",
+        "no-day-reason": "이번 주에는 고를 수 있는 날이 없어요. 다음 주부터 시작할 수 있어요",
+        "start-this-week-reason": "이번 주에는 남은 날이 없어요",
+        "confirm-reason": "요일을 하나 이상 고르면 다음으로 갈 수 있어요",
+        "step-hint-custom": "추천 요일은 미리 골라져 있어요. 직접 추가한 체크리스트는 요일을 골라 주세요",
+        "confirm-reason-custom": "직접 추가한 체크리스트마다 요일을 하나 이상 고르면 다음으로 갈 수 있어요"
+      },
+      "summary": {
+        "back": "이전",
+        "progress": "{n}/6",
+        "summary-title": "이렇게 시작해요",
+        "summary-goal": "목표",
+        "summary-period": "기간",
+        "summary-sub-goals": "세부목표",
+        "summary-checklists": "체크리스트",
+        "summary-first-placement": "첫 배치 {date}",
+        "complete-art-alt": "준비를 마친 상자",
+        "start-today": "오늘 시작하기",
+        "start-later": "시작하기"
+      },
+      "goal-select-filtered": {
+        "back": "이전",
+        "progress": "{n}/6",
+        "confirm": "다음",
+        "step-title": "어떤 목표로 시작할까요?",
+        "step-hint": "예시에서 고르면 세부목표까지 추천해 줘요",
+        "direct-goal-input": "직접 입력할게요",
+        "direct-goal-placeholder": "목표 이름을 입력해요",
+        "confirm-reason": "목표를 고르거나 이름을 적으면 다음으로 갈 수 있어요",
+        "category-aria": "목표 분야",
+        "category": {
+          "all": "전체",
+          "health": "건강",
+          "study": "공부",
+          "reading": "독서",
+          "life": "생활"
+        },
+        "selected-goal-line": "고른 목표: {name}",
+        "selected-goal-none": "아직 고른 목표가 없어요",
+        "selected-goal-aria": "고른 목표 {name}, 누르면 목록에서 보여 줘요",
+        "selected-goal-aria-direct": "고른 목표 {name}, 누르면 입력창으로 가요",
+        "selected-elsewhere": "‘{goal}’ 목표는 {category} 분야에 있어요",
+        "go-to-category": "{category} 보기"
+      },
+      "goal-select-direct": {
+        "back": "이전",
+        "progress": "{n}/6",
+        "confirm": "다음",
+        "step-title": "어떤 목표로 시작할까요?",
+        "step-hint": "예시에서 고르면 세부목표까지 추천해 줘요",
+        "direct-goal-input": "직접 입력할게요",
+        "direct-goal-placeholder": "목표 이름을 입력해요",
+        "confirm-reason": "목표를 고르거나 이름을 적으면 다음으로 갈 수 있어요",
+        "category-aria": "목표 분야",
+        "category": {
+          "all": "전체",
+          "health": "건강",
+          "study": "공부",
+          "reading": "독서",
+          "life": "생활"
+        },
+        "selected-goal-line": "고른 목표: {name}",
+        "selected-goal-none": "아직 고른 목표가 없어요",
+        "selected-goal-aria": "고른 목표 {name}, 누르면 목록에서 보여 줘요",
+        "selected-goal-aria-direct": "고른 목표 {name}, 누르면 입력창으로 가요",
+        "category-field": "분야: {category}",
+        "category-field-aria": "분야 {category}, 누르면 바꿀 수 있어요",
+        "category-change-button": "바꾸기",
+        "category-pick-button": "분야 고르기",
+        "category-picker-aria": "목표 분야 선택",
+        "category-required-note": "분야를 골라 주세요"
+      }
+    },
+    "today": {
+      "default": {
+        "brand-header": "차곡",
+        "hero-label": "오늘 달성률",
+        "hero-detail": "{total}개 중 {done}개 완료",
+        "week-strip-label": "이번 주",
+        "goal-summary-label": "이번 주 목표별 달성률",
+        "list-title": "오늘 할 일",
+        "list-hint": "시간순으로 눌러 체크해요",
+        "time-unset": "시간 미정",
+        "check-item-aria": "{name} 체크",
+        "check-item-done-aria": "{name} 체크 해제",
+        "missed-badge": "놓친 일 {n}개"
+      },
+      "loading": {
+        "label": "오늘 할 일을 불러오고 있어요"
+      },
+      "not-started": {
+        "state-title": "첫 배치는 {date}부터예요",
+        "state-desc": "다음 주에는 할 일 {n}개가 놓여 있어요",
+        "open-week-plan": "주간 계획 열기"
+      },
+      "empty": {
+        "state-title": "오늘은 배치된 일이 없어요",
+        "state-desc": "주간 계획에서 오늘 할 일을 놓아 봐요",
+        "open-week-plan": "주간 계획 열기"
+      },
+      "error": {
+        "title": "오늘 할 일을 불러오지 못했어요",
+        "description": "연결을 확인하고 다시 시도해 주세요",
+        "retry": "다시 시도"
+      },
+      "missed": {
+        "brand-header": "차곡",
+        "hero-label": "오늘 달성률",
+        "hero-detail": "{total}개 중 {done}개 완료",
+        "week-strip-label": "이번 주",
+        "goal-summary-label": "이번 주 목표별 달성률",
+        "list-title": "오늘 할 일",
+        "list-hint": "시간순으로 눌러 체크해요",
+        "time-unset": "시간 미정",
+        "check-item-aria": "{name} 체크",
+        "check-item-done-aria": "{name} 체크 해제",
+        "missed-title": "놓친 일 {n}개",
+        "missed-hint": "다른 날로 옮기거나, 했다면 표시해요",
+        "missed-summary": "놓친 일 {n}개 정리하기",
+        "missed-summary-aria": "놓친 일 {n}개, 누르면 아래 놓친 일 목록으로 내려가요",
+        "missed-move-button": "옮기기",
+        "missed-done-button": "했어요",
+        "reschedule-sheet": {
+          "title": "어느 날로 옮길까요?",
+          "day-option-aria": "{weekday}요일로 옮기기",
+          "next-week-option": "다음 주로 넘기기",
+          "title-with-name": "{name}, 어느 날로 옮길까요?",
+          "past-day-reason": "지난 날로는 옮길 수 없어요"
+        },
+        "moved-toast": "{weekday}요일로 옮겼어요",
+        "next-week-toast": "다음 주 트레이로 넘겼어요",
+        "done-toast": "완료로 표시했어요"
+      },
+      "past-day": {
+        "brand-header": "차곡",
+        "hero-label": "오늘 달성률",
+        "hero-detail": "{total}개 중 {done}개 완료",
+        "week-strip-label": "이번 주",
+        "goal-summary-label": "이번 주 목표별 달성률",
+        "list-title": "{date} 할 일",
+        "list-hint": "지난 날도 체크할 수 있어요",
+        "time-unset": "시간 미정",
+        "check-item-aria": "{name} 체크",
+        "check-item-done-aria": "{name} 체크 해제",
+        "today-chip": "오늘",
+        "hero-label-day": "{date} 달성률"
+      },
+      "past-week-day": {
+        "brand-header": "차곡",
+        "hero-label": "오늘 달성률",
+        "hero-detail": "{total}개 중 {done}개 완료",
+        "week-strip-label": "이번 주",
+        "goal-summary-label": "이번 주 목표별 달성률",
+        "goal-summary-label-day": "지난주 목표별 달성률",
+        "goal-summary-label-range": "{range} 목표별 달성률",
+        "list-title": "{date} 할 일",
+        "list-hint": "지난 날도 체크할 수 있어요",
+        "time-unset": "시간 미정",
+        "check-item-aria": "{name} 체크",
+        "check-item-done-aria": "{name} 체크 해제",
+        "today-chip": "오늘",
+        "hero-label-day": "{date} 달성률"
+      },
+      "future-day": {
+        "brand-header": "차곡",
+        "hero-label": "오늘 달성률",
+        "hero-detail": "{total}개 중 {done}개 완료",
+        "week-strip-label": "이번 주",
+        "goal-summary-label": "이번 주 목표별 달성률",
+        "list-title": "{date} 할 일",
+        "list-hint": "시간순으로 눌러 체크해요",
+        "time-unset": "시간 미정",
+        "check-item-aria": "{name} 체크",
+        "check-item-done-aria": "{name} 체크 해제",
+        "today-chip": "오늘",
+        "future-notice": "아직 오지 않은 날이에요",
+        "check-item-locked-aria": "{name}, 아직 체크할 수 없어요",
+        "hero-label-day": "{date} 달성률",
+        "hero-detail-future": "예정 {total}개"
+      },
+      "all-done": {
+        "hero-label": "오늘 달성률",
+        "week-strip-label": "이번 주",
+        "done-title": "오늘 할 일을 모두 체크했어요",
+        "done-desc": "오늘 칸을 모두 쌓았어요",
+        "complete-art-alt": "가지런히 쌓인 상자",
+        "open-week-plan": "이번 주 남은 날 보기",
+        "open-week-plan-weekend": "다음 주 계획하기",
+        "hero-detail": "{total}개 중 {done}개 완료"
+      }
+    },
+    "week-plan": {
+      "default": {
+        "screen-title": "주간 계획",
+        "week-prev": "이전 주",
+        "week-next": "다음 주",
+        "today-chip": "오늘",
+        "tray-title": "미배치 트레이",
+        "tray-hint": "놓기를 눌러 요일을 골라요",
+        "tray-item-count": "주 {n}회 중 {done}회 배치",
+        "tray-limit": "이번 주는 {days}일 남아 {max}회만 놓을 수 있어요",
+        "carried-badge": "지난주에서 넘어옴",
+        "place-button": "놓기",
+        "time-unset": "시간 미정",
+        "block-aria": "{name}, {weekday}요일 {time}",
+        "place-sheet": {
+          "title": "{name} 놓기",
+          "day-label": "요일",
+          "day-hint": "요일을 고르면 비어 있는 시간에 놓아요",
+          "time-toggle": "시간 정하기",
+          "pick-summary": "{days} ({n}/{max})",
+          "place-confirm": "놓기",
+          "pick-count": "{max}개 중 {n}개 선택",
+          "pick-reason": "놓을 요일을 하나 이상 고르면 놓을 수 있어요"
+        },
+        "item-edit-sheet": {
+          "title": "{name}",
+          "move-label": "다른 요일로 옮기기",
+          "unplace-button": "배치 취소",
+          "unplace-hint": "트레이로 돌아가요",
+          "move-current-reason": "지금 놓인 날이에요. 다른 요일을 골라요"
+        },
+        "placed-toast": "{weekday}요일에 놓았어요",
+        "placed-toast-multi": "{n}개 요일에 놓았어요",
+        "moved-toast": "{weekday}요일로 옮겼어요",
+        "summary-title": "{week} 요약",
+        "summary-rate": "달성률",
+        "summary-placed": "배치 {n}개",
+        "summary-done": "완료 {n}개",
+        "summary-missed": "놓침 {n}개",
+        "tray-hint-empty": "놓을 항목이 없어요",
+        "tray-past-note": "지난주에는 놓을 수 없어요",
+        "tray-past-note-far": "지나간 주에는 놓을 수 없어요",
+        "unplaced-toast": "트레이로 돌아갔어요"
+      },
+      "loading": {
+        "label": "주간 계획을 불러오고 있어요"
+      },
+      "empty": {
+        "state-title": "놓을 체크리스트가 없어요",
+        "state-desc": "목표에 체크리스트를 추가하면 여기에 놓을 수 있어요",
+        "go-add-checklist": "체크리스트 추가하러 가기"
+      },
+      "error": {
+        "title": "주간 계획을 불러오지 못했어요",
+        "description": "연결을 확인하고 다시 시도해 주세요",
+        "retry": "다시 시도"
+      },
+      "fresh-week": {
+        "screen-title": "주간 계획",
+        "week-prev": "이전 주",
+        "week-next": "다음 주",
+        "today-chip": "오늘",
+        "tray-title": "미배치 트레이",
+        "tray-hint": "놓기를 눌러 요일을 골라요",
+        "tray-item-count": "주 {n}회 중 {done}회 배치",
+        "tray-limit": "이번 주는 {days}일 남아 {max}회만 놓을 수 있어요",
+        "carried-badge": "지난주에서 넘어옴",
+        "place-button": "놓기",
+        "time-unset": "시간 미정",
+        "block-aria": "{name}, {weekday}요일 {time}",
+        "place-sheet": {
+          "title": "{name} 놓기",
+          "day-label": "요일",
+          "day-hint": "요일을 고르면 비어 있는 시간에 놓아요",
+          "time-toggle": "시간 정하기",
+          "pick-summary": "{days} ({n}/{max})",
+          "place-confirm": "놓기",
+          "pick-count": "{max}개 중 {n}개 선택",
+          "pick-reason": "놓을 요일을 하나 이상 고르면 놓을 수 있어요"
+        },
+        "placed-toast": "{weekday}요일에 놓았어요",
+        "placed-toast-multi": "{n}개 요일에 놓았어요",
+        "fresh-note": "새 주가 열렸어요. 놓을 일을 골라 요일에 놓아요"
+      },
+      "auto-only": {
+        "screen-title": "주간 계획",
+        "week-prev": "이전 주",
+        "week-next": "다음 주",
+        "today-chip": "오늘",
+        "time-unset": "시간 미정",
+        "block-aria": "{name}, {weekday}요일 {time}",
+        "auto-only-note": "요일 지정 {n}개는 이미 놓여 있어요",
+        "confirm-plan-button": "이번 주 계획 확인",
+        "confirm-plan-button-next": "다음 주 계획 확인",
+        "confirm-plan-done": "계획 확인됨",
+        "plan-confirmed-toast": "계획을 확인했어요",
+        "confirm-plan-done-reason": "{week} 계획은 이미 확인했어요"
+      }
+    },
+    "goal-list": {
+      "default": {
+        "screen-title": "주요목표",
+        "goal-rate": "이번 주 {n}%",
+        "goal-period": "{start} ~ {end}",
+        "add-goal-button": "주요목표 추가",
+        "goal-menu": {
+          "edit": "수정",
+          "delete": "삭제",
+          "aria": "{name} 메뉴"
+        },
+        "goal-form-sheet": {
+          "add": {
+            "title": "주요목표 추가",
+            "name-label": "이름",
+            "name-placeholder": "예: 영어 회화 늘리기",
+            "category-label": "분야",
+            "category-aria": "목표 분야",
+            "category-required-note": "분야를 골라 주세요",
+            "color-label": "색",
+            "period-label": "기간",
+            "period-placeholder": "기간 선택",
+            "period-calendar": {
+              "title": "기간 선택",
+              "start": "시작일",
+              "end": "목표일",
+              "done": "선택"
+            },
+            "save-button": "저장",
+            "form-save-error": "저장하지 못했어요. 입력한 내용은 그대로예요"
+          },
+          "edit": {
+            "title": "주요목표 수정",
+            "name-label": "이름",
+            "name-placeholder": "예: 영어 회화 늘리기",
+            "category-label": "분야",
+            "category-aria": "목표 분야",
+            "color-label": "색",
+            "period-label": "기간",
+            "period-placeholder": "기간 선택",
+            "period-calendar": {
+              "title": "기간 선택",
+              "start": "시작일",
+              "end": "목표일",
+              "done": "선택"
+            },
+            "save-button": "저장",
+            "form-save-error": "저장하지 못했어요. 입력한 내용은 그대로예요"
+          }
+        },
+        "delete-confirm-sheet": {
+          "title": "주요목표를 삭제할까요?",
+          "description": "삭제하면 되돌릴 수 없어요",
+          "description-counts": "세부목표 {sub}개 · 체크리스트 {check}개 · 기록 {log}건이 함께 삭제돼요",
+          "delete-confirm-button": "삭제",
+          "cancel": "취소"
+        },
+        "delete-failed-toast": "삭제하지 못했어요. 내용은 그대로예요",
+        "goal-rate-caption": "이번 주",
+        "goal-rate-aria": "{name} 이번 주 달성률 {n}%",
+        "goal-added-toast": "주요목표를 추가했어요"
+      },
+      "loading": {
+        "label": "주요목표를 불러오고 있어요"
+      },
+      "empty": {
+        "state-title": "아직 주요목표가 없어요",
+        "state-desc": "첫 주요목표를 만들면 세부목표와 체크리스트로 쪼갤 수 있어요",
+        "create-goal": "첫 주요목표 만들기",
+        "goal-form-sheet": {
+          "add": {
+            "title": "주요목표 추가",
+            "name-label": "이름",
+            "name-placeholder": "예: 영어 회화 늘리기",
+            "category-label": "분야",
+            "category-aria": "목표 분야",
+            "category-required-note": "분야를 골라 주세요",
+            "color-label": "색",
+            "period-label": "기간",
+            "period-placeholder": "기간 선택",
+            "period-calendar": {
+              "title": "기간 선택",
+              "start": "시작일",
+              "end": "목표일",
+              "done": "선택"
+            },
+            "save-button": "저장",
+            "form-save-error": "저장하지 못했어요. 입력한 내용은 그대로예요"
+          }
+        }
+      },
+      "error": {
+        "title": "주요목표를 불러오지 못했어요",
+        "description": "연결을 확인하고 다시 시도해 주세요",
+        "retry": "다시 시도"
+      }
+    },
+    "goal-detail": {
+      "default": {
+        "back": "뒤로",
+        "goal-meter": "전체 기간 {n}%",
+        "goal-period": "{start} ~ {end}",
+        "sub-goal-title": "세부목표",
+        "sub-goal-rate": "전체 기간 {n}%",
+        "checklist-repeat-days": "매주 {days}",
+        "checklist-repeat-count": "주 {n}회",
+        "add-checklist-button": "체크리스트 추가",
+        "add-sub-goal-button": "세부목표 추가",
+        "item-menu": {
+          "edit": "수정",
+          "delete": "삭제",
+          "aria": "{name} 메뉴"
+        },
+        "sub-goal-form-sheet": {
+          "add": {
+            "title": "세부목표 추가",
+            "name-label": "이름",
+            "name-placeholder": "세부목표 이름",
+            "period-label": "기간",
+            "period-placeholder": "기간 선택",
+            "period-calendar": {
+              "title": "기간 선택",
+              "start": "시작일",
+              "end": "목표일",
+              "done": "선택"
+            },
+            "save-button": "저장",
+            "form-save-error": "저장하지 못했어요. 입력한 내용은 그대로예요"
+          },
+          "edit": {
+            "title": "세부목표 수정",
+            "name-label": "이름",
+            "name-placeholder": "세부목표 이름",
+            "period-label": "기간",
+            "period-placeholder": "기간 선택",
+            "period-calendar": {
+              "title": "기간 선택",
+              "start": "시작일",
+              "end": "목표일",
+              "done": "선택"
+            },
+            "save-button": "저장",
+            "form-save-error": "저장하지 못했어요. 입력한 내용은 그대로예요"
+          }
+        },
+        "checklist-form-sheet": {
+          "add": {
+            "title": "체크리스트 추가",
+            "name-label": "이름",
+            "name-placeholder": "체크리스트 이름",
+            "repeat-label": "반복",
+            "repeat-days": "요일 지정",
+            "repeat-count": "주 횟수",
+            "period-label": "기간",
+            "period-placeholder": "기간 선택",
+            "period-calendar": {
+              "title": "기간 선택",
+              "start": "시작일",
+              "end": "목표일",
+              "done": "선택"
+            },
+            "save-button": "저장",
+            "form-save-error": "저장하지 못했어요. 입력한 내용은 그대로예요"
+          },
+          "edit": {
+            "title": "체크리스트 수정",
+            "name-label": "이름",
+            "name-placeholder": "체크리스트 이름",
+            "repeat-label": "반복",
+            "repeat-days": "요일 지정",
+            "repeat-count": "주 횟수",
+            "period-label": "기간",
+            "period-placeholder": "기간 선택",
+            "period-calendar": {
+              "title": "기간 선택",
+              "start": "시작일",
+              "end": "목표일",
+              "done": "선택"
+            },
+            "save-button": "저장",
+            "form-save-error": "저장하지 못했어요. 입력한 내용은 그대로예요"
+          },
+          "days-required-reason": "요일을 하나 이상 고르면 저장할 수 있어요"
+        },
+        "deleted-toast": "삭제했어요",
+        "delete-failed-toast": "삭제하지 못했어요. 내용은 그대로예요",
+        "goal-meter-aria": "{name} 전체 기간 달성률 {n}%",
+        "sub-goal-rate-aria": "{name} 전체 기간 달성률 {n}%",
+        "checklist-added-toast": "체크리스트를 추가했어요",
+        "checklist-edited-toast": "체크리스트를 수정했어요",
+        "sub-goal-added-toast": "세부목표를 추가했어요",
+        "category-aria": "분야 {category}"
+      },
+      "loading": {
+        "label": "주요목표 정보를 불러오고 있어요"
+      },
+      "empty": {
+        "state-title": "아직 세부목표가 없어요",
+        "state-desc": "세부목표를 추가해서 목표를 쪼개 봐요",
+        "add-sub-goal": "세부목표 추가",
+        "sub-goal-form-sheet": {
+          "add": {
+            "title": "세부목표 추가",
+            "name-label": "이름",
+            "name-placeholder": "세부목표 이름",
+            "period-label": "기간",
+            "period-placeholder": "기간 선택",
+            "period-calendar": {
+              "title": "기간 선택",
+              "start": "시작일",
+              "end": "목표일",
+              "done": "선택"
+            },
+            "save-button": "저장",
+            "form-save-error": "저장하지 못했어요. 입력한 내용은 그대로예요"
+          }
+        },
+        "sub-goal-added-toast": "세부목표를 추가했어요"
+      },
+      "error": {
+        "title": "주요목표 정보를 불러오지 못했어요",
+        "description": "연결을 확인하고 다시 시도해 주세요",
+        "retry": "다시 시도"
+      }
+    },
+    "month-view": {
+      "default": {
+        "screen-title": "월간 보기",
+        "month-label": "{year}년 {month}월",
+        "month-prev": "이전 달",
+        "month-next": "다음 달",
+        "today-chip": "오늘",
+        "legend-planned": "배치",
+        "legend-done": "완료",
+        "legend-missed": "놓침",
+        "legend-more": "+n = 더 있는 할 일",
+        "more": "+{n}",
+        "more-aria": "할 일 {n}개 더",
+        "date-cell-aria": "{date}, 배치 {n}개",
+        "day-preview-sheet": {
+          "title": "{date}",
+          "rate": "달성률 {n}%",
+          "count": "{total}개 중 {done}개 완료",
+          "rate-future": "달성률",
+          "count-future": "예정 {total}개",
+          "preview-empty": "이 날은 놓은 일이 없어요",
+          "view-day-button": "이 날 보기",
+          "plan-week-button": "이 주 계획"
+        }
+      },
+      "loading": {
+        "label": "월간 보기를 불러오고 있어요"
+      },
+      "empty": {
+        "state-title": "이달은 아직 비어 있어요",
+        "state-desc": "주간 계획에서 할 일을 놓아 봐요",
+        "open-week-plan": "이번 주 계획하기"
+      },
+      "error": {
+        "title": "월간 보기를 불러오지 못했어요",
+        "description": "연결을 확인하고 다시 시도해 주세요",
+        "retry": "다시 시도"
+      }
+    },
+    "review": {
+      "default": {
+        "screen-title": "돌아보기",
+        "week-select-this": "이번 주(진행 중)",
+        "week-select-last": "지난주",
+        "week-option": "{month}월 {week}주 · {range}",
+        "meter-label": "주간 달성률",
+        "meter-detail": "예정 {total}개 중 {done}개 완료",
+        "week-bars-label": "요일별 달성률",
+        "goal-rate-label": "목표별 달성률",
+        "goal-rate-detail": "완료 {done}개 · 예정 {total}개",
+        "plan-week-next": "다음 주 계획하기",
+        "plan-week-this": "이번 주 계획 다듬기",
+        "auto-only-note": "요일 지정 {n}개는 이미 놓여 있어요",
+        "week-bar-aria": "{weekday}요일 달성률 {n}%",
+        "week-prev-aria": "이전 주",
+        "week-next-aria": "다음 주"
+      },
+      "loading": {
+        "label": "지난 기록을 불러오고 있어요"
+      },
+      "empty": {
+        "state-title": "아직 돌아볼 주가 없어요",
+        "state-desc": "한 주를 지내고 나면 여기서 돌아볼 수 있어요",
+        "open-week-plan-next": "다음 주 계획하기",
+        "open-week-plan-this": "이번 주 계획하기"
+      },
+      "error": {
+        "title": "지난 기록을 불러오지 못했어요",
+        "description": "연결을 확인하고 다시 시도해 주세요",
+        "retry": "다시 시도"
+      },
+      "week-planned": {
+        "screen-title": "돌아보기",
+        "week-select-this": "이번 주(진행 중)",
+        "week-select-last": "지난주",
+        "week-option": "{month}월 {week}주 · {range}",
+        "meter-label": "주간 달성률",
+        "meter-detail": "예정 {total}개 중 {done}개 완료",
+        "week-bars-label": "요일별 달성률",
+        "goal-rate-label": "목표별 달성률",
+        "goal-rate-detail": "완료 {done}개 · 예정 {total}개",
+        "complete-art-alt": "가지런히 쌓인 상자",
+        "planned-note-placed": "{week}에 {n}개를 놓았어요",
+        "planned-note-confirmed": "{week} 계획을 확인했어요",
+        "planned-week-next": "다음 주",
+        "planned-week-this": "이번 주",
+        "open-planned-week-next": "다음 주 계획 보기",
+        "open-planned-week-this": "이번 주 계획 보기",
+        "week-bar-aria": "{weekday}요일 달성률 {n}%",
+        "week-prev-aria": "이전 주",
+        "week-next-aria": "다음 주"
+      },
+      "gap-week": {
+        "screen-title": "돌아보기",
+        "week-select-this": "이번 주(진행 중)",
+        "week-select-last": "지난주",
+        "week-option": "{month}월 {week}주 · {range}",
+        "meter-label": "주간 달성률",
+        "meter-detail": "예정 {total}개 중 {done}개 완료",
+        "week-bars-label": "요일별 달성률",
+        "goal-rate-label": "목표별 달성률",
+        "goal-rate-detail": "완료 {done}개 · 예정 {total}개",
+        "plan-week-next": "다음 주 계획하기",
+        "plan-week-this": "이번 주 계획 다듬기",
+        "auto-only-note": "요일 지정 {n}개는 이미 놓여 있어요",
+        "week-bar-aria": "{weekday}요일 달성률 {n}%",
+        "week-prev-aria": "이전 주",
+        "week-next-aria": "다음 주",
+        "complete-art-alt": "가지런히 쌓인 상자",
+        "planned-note-placed": "{week}에 {n}개를 놓았어요",
+        "planned-note-confirmed": "{week} 계획을 확인했어요",
+        "planned-week-next": "다음 주",
+        "planned-week-this": "이번 주",
+        "open-planned-week-next": "다음 주 계획 보기",
+        "open-planned-week-this": "이번 주 계획 보기",
+        "gap-note-past": "이 주는 놓은 일이 없었어요",
+        "gap-note-current": "이번 주는 아직 놓은 일이 없어요",
+        "last-record-week": "마지막 기록 주 보기"
+      }
+    },
+    "past-goals": {
+      "default": {
+        "screen-title": "지난 목표",
+        "past-goal-rate": "최종 달성률 {n}%",
+        "past-goal-ended": "{year}년 {month}월 종료"
+      },
+      "loading": {
+        "label": "지난 목표를 불러오고 있어요"
+      },
+      "empty": {
+        "state-title": "기간이 끝난 목표가 아직 없어요",
+        "state-desc": "기간이 끝난 목표는 여기에 모여요",
+        "go-goal-list": "진행 중 목표 보기"
+      },
+      "error": {
+        "title": "지난 목표를 불러오지 못했어요",
+        "description": "연결을 확인하고 다시 시도해 주세요",
+        "retry": "다시 시도"
+      },
+      "detail": {
+        "back": "뒤로",
+        "goal-meter": "최종 달성률 {n}%",
+        "goal-period": "{start} ~ {end}",
+        "structure-title": "세부목표와 체크리스트",
+        "restart-button": "다시 시작하기",
+        "past-goal-menu": {
+          "delete": "삭제",
+          "aria": "{name} 메뉴"
+        },
+        "restart-form-sheet": {
+          "title": "다시 시작하기",
+          "description": "이름과 세부목표, 체크리스트를 그대로 가져와요. 이전 기록은 지난 목표에 남아요",
+          "name-label": "이름",
+          "period-label": "새 기간",
+          "period-placeholder": "기간 선택",
+          "period-calendar": {
+            "title": "기간 선택",
+            "start": "시작일",
+            "end": "목표일",
+            "done": "선택"
+          },
+          "save-button": "시작하기",
+          "restart-save-error": "저장하지 못했어요. 입력한 내용은 그대로예요"
+        },
+        "restarted-toast": "다시 시작했어요",
+        "delete-confirm-sheet": {
+          "title": "지난 목표를 삭제할까요?",
+          "description": "삭제하면 되돌릴 수 없어요",
+          "description-counts": "세부목표 {sub}개 · 체크리스트 {check}개 · 기록 {log}건이 함께 삭제돼요",
+          "delete-confirm-button": "삭제",
+          "cancel": "취소"
+        },
+        "delete-failed-toast": "삭제하지 못했어요. 내용은 그대로예요",
+        "checklist-count": "{total}회 중 {done}회 완료"
+      }
+    },
+    "settings": {
+      "default": {
+        "back": "뒤로",
+        "screen-title": "내 정보",
+        "account-sub": "카카오 계정",
+        "week-start-row": "주 시작 요일",
+        "week-start-value": "{weekday}요일",
+        "terms-row": "이용약관",
+        "privacy-row": "개인정보 처리방침",
+        "intro-row": "차곡 소개",
+        "intro-row-hint": "이 탭에서 앱을 나가 소개 페이지로 넘어가요",
+        "logout-row": "로그아웃",
+        "withdraw-row": "회원 탈퇴",
+        "week-start-sheet": {
+          "title": "주 시작 요일",
+          "option-mon": "월요일",
+          "option-sun": "일요일",
+          "note": "바꾼 요일은 다음 주부터 적용돼요. 이번 주는 그대로예요",
+          "save-button": "저장",
+          "save-reason": "다른 요일을 고르면 저장할 수 있어요"
+        },
+        "week-start-saved-toast": "주 시작 요일을 바꿨어요. {month}월 {day}일부터 적용돼요",
+        "logout-confirm-dialog": {
+          "title": "로그아웃할까요?",
+          "description": "다시 로그인하면 기록은 그대로 있어요",
+          "cancel": "취소",
+          "confirm": "로그아웃"
+        }
+      },
+      "loading": {
+        "label": "내 정보를 불러오고 있어요"
+      },
+      "error": {
+        "title": "내 정보를 불러오지 못했어요",
+        "description": "연결을 확인하고 다시 시도해 주세요",
+        "retry": "다시 시도"
+      }
+    },
+    "withdraw": {
+      "default": {
+        "back": "뒤로",
+        "screen-title": "회원 탈퇴",
+        "step": "1/3",
+        "withdraw-warning": "탈퇴하면 되돌릴 수 없어요. 아래 데이터가 모두 삭제돼요",
+        "summary-title": "삭제되는 데이터",
+        "summary-goals": "진행 중 주요목표 {n}개",
+        "summary-past-goals": "지난 목표 {n}개",
+        "summary-sub-goals": "세부목표 {n}개",
+        "summary-checklists": "체크리스트 {n}개",
+        "summary-placements": "배치된 일정 {n}건",
+        "summary-records": "완료 기록 {n}건",
+        "summary-account": "카카오 계정 연결 해제",
+        "continue-withdraw-button": "탈퇴 계속하기"
+      },
+      "loading": {
+        "label": "삭제되는 데이터를 불러오고 있어요"
+      },
+      "error": {
+        "title": "삭제되는 데이터를 불러오지 못했어요",
+        "description": "내용을 확인한 뒤에 탈퇴할 수 있어요. 다시 시도해 주세요",
+        "retry": "다시 시도"
+      },
+      "confirm": {
+        "back": "이전",
+        "screen-title": "삭제되는 내용을 다시 확인해요",
+        "step": "2/3",
+        "confirm-summary": "진행 중 {goals}개와 지난 목표 {past}개를 포함해 모든 기록이 삭제돼요",
+        "confirm-check": "삭제되는 내용을 확인했어요",
+        "confirm-withdraw-button": "탈퇴하기",
+        "confirm-reason": "삭제되는 내용을 확인하면 탈퇴할 수 있어요"
+      },
+      "submitting": {
+        "back": "이전",
+        "step": "2/3",
+        "submitting-text": "탈퇴하고 있어요"
+      },
+      "withdraw-error": {
+        "back": "이전",
+        "withdraw-error-banner": "탈퇴하지 못했어요. 데이터는 그대로예요",
+        "retry-withdraw-button": "다시 탈퇴 시도",
+        "retry-reason": "삭제되는 내용을 확인하면 다시 시도할 수 있어요"
+      },
+      "done": {
+        "step": "3/3",
+        "complete-art-alt": "비어 있는 상자",
+        "done-title": "삭제를 마쳤어요",
+        "done-desc": "함께해 줘서 고마웠어요. 다시 오고 싶을 때는 처음부터 시작할 수 있어요",
+        "go-start": "처음 화면으로"
+      }
+    },
+    "terms": {
+      "default": {
+        "back": "뒤로",
+        "screen-title": "약관",
+        "tab-terms": "이용약관",
+        "tab-privacy": "개인정보 처리방침",
+        "tab-privacy-short": "개인정보",
+        "terms-body": {
+          "intro": "이 약관은 웹 서비스 차곡을 이용하는 조건을 정합니다. 아래에서 서비스는 차곡을, 운영자는 차곡 운영자를 말합니다.",
+          "clause-1": {
+            "title": "제1조 (목적)",
+            "body": "이 약관은 이용자와 운영자 사이에서 서비스를 이용할 때 필요한 권리, 의무, 책임과 그 밖의 필요한 사항을 정하는 것을 목적으로 합니다."
+          },
+          "clause-2": {
+            "title": "제2조 (서비스 내용)",
+            "body": "서비스는 목표, 주간 계획, 기록을 관리하는 플래너입니다. 이용자가 주요목표, 세부목표, 체크리스트를 만들고, 요일과 시간에 배치하고, 체크하고, 기록하도록 돕습니다. 기간이 끝난 목표는 지난 목표로 보관합니다."
+          },
+          "clause-3": {
+            "title": "제3조 (시작과 로그인)",
+            "body": "이용자는 이 약관과 개인정보 처리방침에 동의하고 카카오 로그인을 마치면 서비스를 이용할 수 있습니다. 카카오 로그인 외의 시작 방법은 없습니다. 이용자는 자신의 카카오 계정을 직접 관리해야 하며, 다른 사람이 이용자의 계정으로 서비스를 쓰게 해서는 안 됩니다."
+          },
+          "clause-4": {
+            "title": "제4조 (탈퇴와 데이터 삭제)",
+            "body": "이용자는 언제든지 설정에서 탈퇴할 수 있습니다. 카카오에서 차곡 연결을 끊은 경우에도 탈퇴한 것으로 봅니다. 탈퇴하면 이용자가 입력한 목표, 세부목표, 체크리스트, 주간 배치, 기록, 지난 목표를 즉시 모두 삭제하며, 삭제한 데이터는 복구할 수 없습니다."
+          },
+          "clause-5": {
+            "title": "제5조 (이용자의 의무)",
+            "body": "이용자는 다음 행위를 해서는 안 됩니다.\n- 다른 사람의 카카오 계정을 쓰는 행위\n- 서비스의 보안을 우회하거나 서버에 과도한 부담을 주는 행위\n- 법령이나 이 약관을 어기는 행위\n운영자는 이를 어긴 이용자의 서비스 이용을 제한할 수 있습니다."
+          },
+          "clause-6": {
+            "title": "제6조 (서비스 변경과 중단)",
+            "body": "운영자는 서비스의 내용을 바꾸거나, 점검, 장애, 운영상 사정으로 서비스의 전부 또는 일부를 중단할 수 있습니다. 이용자에게 영향이 큰 변경이나 중단은 미리 서비스 화면에 알립니다. 다만 장애처럼 급한 경우에는 먼저 조치한 뒤 알릴 수 있습니다."
+          },
+          "clause-7": {
+            "title": "제7조 (책임 제한)",
+            "body": "운영자는 천재지변, 카카오, Supabase, Cloudflare 등 외부 서비스의 장애, 이용자의 잘못으로 생긴 손해를 책임지지 않습니다. 다만 운영자의 고의 또는 중대한 과실로 생긴 손해는 그렇지 않습니다. 이용자가 입력한 내용은 이용자 스스로 관리해야 하며, 탈퇴로 삭제된 데이터는 복구할 수 없습니다."
+          },
+          "clause-8": {
+            "title": "제8조 (문의)",
+            "body": "서비스 이용에 관한 문의, 불만, 의견은 pmr7348@naver.com으로 보내 주십시오."
+          },
+          "clause-9": {
+            "title": "제9조 (약관의 변경)",
+            "body": "운영자는 이 약관을 바꿀 수 있으며, 바꿀 때는 시행일과 바뀐 내용을 서비스 화면에 알립니다. 이용자가 바뀐 약관에 동의하지 않으면 탈퇴할 수 있습니다."
+          },
+          "clause-10": {
+            "title": "제10조 (분쟁 해결과 준거법)",
+            "body": "이 약관과 서비스 이용에 관한 분쟁에는 대한민국 법을 적용합니다. 분쟁이 생기면 운영자와 이용자가 먼저 협의하며, 협의로 풀리지 않으면 민사소송법에 따른 관할 법원에서 해결합니다."
+          },
+          "notice": "이 약관은 2026년 12월 23일부터 시행합니다."
+        }
+      },
+      "privacy": {
+        "back": "뒤로",
+        "screen-title": "약관",
+        "tab-terms": "이용약관",
+        "tab-privacy": "개인정보 처리방침",
+        "tab-privacy-short": "개인정보",
+        "terms-body": {
+          "intro": "차곡 운영자는 이용자의 개인정보를 소중하게 다루며, 개인정보 보호법에 따라 아래와 같이 개인정보 처리방침을 정해 알립니다. 아래에서 운영자는 차곡 운영자를 말합니다.",
+          "clause-1": {
+            "title": "1. 처리 목적",
+            "body": "운영자는 개인정보를 두 가지 목적으로만 처리합니다. 하나는 로그인 상태를 유지하는 것이고, 다른 하나는 목표, 주간 계획, 기록을 관리하는 플래너 기능을 제공하는 것입니다. 이 밖의 목적으로는 쓰지 않습니다."
+          },
+          "clause-2": {
+            "title": "2. 처리하는 항목",
+            "body": "카카오 로그인으로 카카오에서 받는 항목은 회원 번호와 닉네임뿐이며, 동의를 받는 항목은 닉네임 하나입니다. 서비스를 이용하는 동안에는 이용자가 직접 입력한 주요목표, 세부목표, 체크리스트, 주간 배치, 기록과 보관한 지난 목표를 저장합니다."
+          },
+          "clause-3": {
+            "title": "3. 보유 기간과 파기 절차",
+            "body": "개인정보는 탈퇴할 때까지 보관합니다. 이용자가 설정에서 탈퇴하거나 카카오에서 차곡 연결을 끊으면 저장한 정보를 즉시 모두 삭제하며, 삭제한 정보는 복구할 수 없습니다. 따로 남겨 두는 정보는 없습니다."
+          },
+          "clause-4": {
+            "title": "4. 제3자 제공",
+            "body": "운영자는 이용자의 개인정보를 제3자에게 제공하지 않습니다."
+          },
+          "clause-5": {
+            "title": "5. 처리 위탁과 국외 이전",
+            "body": "서비스를 제공하려고 아래 업체에 개인정보 처리를 맡기며, 이용자가 서비스를 이용할 때 개인정보가 네트워크로 미국에 전송되어 저장되고 처리됩니다.\n- Supabase Inc.(미국): 데이터베이스 운영, 로그인 처리\n- Cloudflare Inc.(미국): 서버 운영, 화면 제공\n전송하는 항목은 위 2의 항목 전부이고, 보관 기간은 탈퇴할 때까지입니다. 국외 이전을 원하지 않으면 서비스를 이용하지 않거나 탈퇴할 수 있으며, 이 경우 서비스를 쓸 수 없습니다."
+          },
+          "clause-6": {
+            "title": "6. 브라우저 저장소",
+            "body": "로그인 상태를 유지하려고 이용자의 브라우저 저장소에 로그인 정보를 저장합니다. 로그아웃하면 이 정보는 지워지며, 브라우저 설정에서 직접 지울 수도 있습니다. 지우면 다시 로그인해야 합니다."
+          },
+          "clause-7": {
+            "title": "7. 이용자의 권리와 행사 방법",
+            "body": "이용자는 언제든지 자신의 개인정보를 열람하고, 고치고, 삭제하고, 처리를 멈추도록 요구할 수 있습니다. 입력한 목표와 기록은 서비스 화면에서 직접 확인하고 고칠 수 있으며, 탈퇴하면 모두 삭제됩니다. 그 밖의 요청은 pmr7348@naver.com으로 보내 주십시오. 지체 없이 처리하고 결과를 알려 드리겠습니다."
+          },
+          "clause-8": {
+            "title": "8. 안전성 확보 조치",
+            "body": "운영자는 개인정보를 지키려고 다음과 같이 조치합니다.\n- 카카오에서 받는 정보를 회원 번호와 닉네임으로 최소화하며, 비밀번호는 받지 않습니다.\n- 데이터베이스는 이용자가 본인의 정보만 읽고 쓸 수 있도록 접근을 제한합니다.\n- 서비스와 서버 사이의 통신은 HTTPS로 암호화해 주고받습니다.\n- 개인정보는 운영자만 다룹니다."
+          },
+          "clause-9": {
+            "title": "9. 개인정보 보호책임자",
+            "body": "개인정보 보호책임자는 차곡 운영자입니다. 개인정보에 관한 문의, 불만, 피해 구제 요청은 pmr7348@naver.com으로 보내 주십시오. 개인정보 침해에 대한 신고나 상담이 필요하면 국번 없이 118번 개인정보침해신고센터에도 문의할 수 있습니다."
+          },
+          "clause-10": {
+            "title": "10. 광고와 분석 도구, 만 14세 미만",
+            "body": "서비스에는 광고와 이용 분석 도구가 없으며, 이를 위한 정보도 모으지 않습니다. 만 14세 미만은 서비스 이용 대상이 아닙니다."
+          },
+          "clause-11": {
+            "title": "11. 처리방침의 변경",
+            "body": "이 처리방침을 바꿀 때는 시행일과 바뀐 내용을 서비스 화면에 알립니다. 이용자에게 중요한 변경은 시행 전에 알립니다."
+          },
+          "notice": "이 처리방침은 2026년 12월 23일부터 시행합니다."
+        }
+      },
+      "loading": {
+        "label": "약관을 불러오고 있어요"
+      },
+      "error": {
+        "title": "약관을 불러오지 못했어요",
+        "description": "연결을 확인하고 다시 시도해 주세요",
+        "retry": "다시 시도"
+      }
+    },
+    "notice": {
+      "default": {
+        "notice-title": "찾는 페이지가 없어요",
+        "notice-desc": "주소가 바뀌었거나 없어졌을 수 있어요",
+        "go-home": "홈으로"
+      },
+      "session-expired": {
+        "notice-title": "로그인이 끝났어요",
+        "notice-desc": "다시 로그인해 주세요. 저장한 데이터는 그대로 있어요",
+        "relogin": "다시 로그인"
+      },
+      "maintenance": {
+        "notice-title": "지금은 점검 중이에요",
+        "notice-desc": "점검이 끝나면 다시 이용할 수 있어요",
+        "notice-end": "끝나는 시각 {time}",
+        "refresh-page": "새로고침"
+      }
+    },
+    "week-picker": {
+      "default": {
+        "title": "돌아볼 주 고르기",
+        "back-aria": "돌아보기로 돌아가기",
+        "close-aria": "닫기",
+        "year-tabs-aria": "연도",
+        "year-tab": "{year}년",
+        "current-this": "이번 주로",
+        "current-last": "지난주로",
+        "current-reason-same": "이미 {week}를 보고 있어요",
+        "legend": "진하기 = 달성률 · 점선 = 놓은 일 없던 주",
+        "legend-in-progress": "진행 중 = 토요일부터 돌아볼 수 있어요",
+        "month-title": "{month}월",
+        "month-weeks": "1주 ~ {last}주",
+        "month-rate-label": "평균 달성률",
+        "month-rate": "{n}%",
+        "month-rate-none": "계산할 주 없음",
+        "month-rate-none-label": "평균을 낼 끝난 주가 없음",
+        "month-aria": "{month}월 평균 달성률 {n}%",
+        "month-none-aria": "{month}월 평균 달성률 없음, 평균을 낼 끝난 주가 없어요",
+        "cell-week": "{week}주",
+        "cell-rate": "{n}%",
+        "cell-none": "없음",
+        "cell-this-week": "이번 주",
+        "cell-in-progress": "진행 중",
+        "cell-base-note": "놓은 일 없음",
+        "cell-aria": "{week} · {range} · 달성률 {n}%",
+        "cell-aria-none": "{week} · {range} · 예정된 일이 없어서 고를 수 없어요",
+        "cell-aria-base": "{week} · {range} · 놓은 일이 없던 주",
+        "cell-aria-in-progress": "{week} · {range} · 진행 중이에요. 토요일부터 고를 수 있어요"
+      },
+      "loading": {
+        "label": "주 기록을 불러오고 있어요"
+      },
+      "year-loading": {
+        "label": "{year}년 기록을 불러오고 있어요"
+      },
+      "error": {
+        "title-error": "주 기록을 불러오지 못했어요",
+        "title-error-year": "{year}년 기록을 불러오지 못했어요",
+        "retry": "다시 시도"
+      },
+      "long-history": {
+        "title": "돌아볼 주 고르기"
+      },
+      "gap-year": {
+        "title": "돌아볼 주 고르기"
+      }
+    }
+  },
+  "common": {
+    "brand.name": "차곡",
+    "nav.label": "주요 메뉴",
+    "nav.today": "오늘",
+    "nav.week-plan": "주간 계획",
+    "nav.goals": "목표",
+    "nav.review": "돌아보기",
+    "nav.account": "내 정보",
+    "view.week": "주",
+    "view.month": "월",
+    "view.label": "보기 전환",
+    "progress.ongoing": "진행 중",
+    "progress.past": "지난 목표",
+    "action.cancel": "취소",
+    "action.close": "닫기",
+    "action.save": "저장",
+    "action.delete": "삭제",
+    "rate-period.today": "오늘",
+    "rate-period.week": "이번 주",
+    "rate-period.total": "전체 기간",
+    "rate-period.review": "{range}",
+    "rate-period.final": "최종",
+    "rate-none.value": "없음",
+    "rate-none.label": "{period} 예정 없음",
+    "rate-none.label-plain": "예정된 일 없음",
+    "rate-none.aria": "{name} {period} 달성률 없음, 예정된 일이 없어요",
+    "rate-none.aria-total": "{period} 달성률 없음, 예정된 일이 없어요",
+    "action.delete-named": "{name} 삭제",
+    "action.undo": "되돌리기",
+    "action.retry": "다시 시도",
+    "action.back": "뒤로",
+    "action.previous": "이전",
+    "action.next": "다음",
+    "action.confirm": "확인",
+    "toast.save-failed": "저장하지 못했어요",
+    "toast.save-failed-detail": "고른 내용은 그대로예요",
+    "format.date-long": "{month}월 {day}일 {weekday}요일",
+    "format.date-short": "{month}월 {day}일",
+    "format.percent": "{n}%",
+    "format.range": "{start} ~ {end}",
+    "weekday.short.mon": "월",
+    "weekday.long.mon": "월요일",
+    "weekday.short.tue": "화",
+    "weekday.long.tue": "화요일",
+    "weekday.short.wed": "수",
+    "weekday.long.wed": "수요일",
+    "weekday.short.thu": "목",
+    "weekday.long.thu": "목요일",
+    "weekday.short.fri": "금",
+    "weekday.long.fri": "금요일",
+    "weekday.short.sat": "토",
+    "weekday.long.sat": "토요일",
+    "weekday.short.sun": "일",
+    "weekday.long.sun": "일요일",
+    "week.this": "이번 주",
+    "week.last": "지난주",
+    "week.next": "다음 주",
+    "week.name": "{month}월 {week}주",
+    "week.range": "{startMonth}월 {startDay}일 ~ {endMonth}월 {endDay}일",
+    "week.range-same-month": "{month}월 {start}일 ~ {end}일",
+    "goal-count.label": "{week} {done}/{total}",
+    "goal-count.aria": "{week} {total}개 중 {done}개 완료",
+    "strip.count-caption": "완료/배치",
+    "strip.day-aria": "{weekday}요일, {total}개 중 {done}개 완료",
+    "strip.day-aria-none": "{weekday}요일, 놓은 일이 없어요",
+    "legend.done": "완료 = 채움",
+    "legend.planned": "배치 = 테두리",
+    "legend.missed": "놓침 = 점선 테두리(작은 칸은 빗금)",
+    "legend.color": "색 = 목표",
+    "block.status-done": "완료",
+    "block.status-missed": "놓침",
+    "block.aria-status": "{name}, {weekday}요일 {time}, {status}",
+    "time.format-am": "오전 {h}:{mm}",
+    "time.format-pm": "오후 {h}:{mm}",
+    "time.axis-am": "오전 {h}",
+    "time.axis-pm": "오후 {h}",
+    "reason.past-day": "지난 날은 고를 수 없어요",
+    "reason.past-day-place": "지난 날에는 놓을 수 없어요",
+    "reason.past-day-move": "지난 날로는 옮길 수 없어요",
+    "reason.day-taken": "이미 놓은 날이에요",
+    "reason.name-required": "이름을 적으면 저장할 수 있어요",
+    "reason.period-incomplete": "시작일과 목표일을 모두 고르면 선택할 수 있어요",
+    "reason.period-required": "기간을 고르면 저장할 수 있어요",
+    "period.start-placeholder": "시작일 선택",
+    "period.end-placeholder": "목표일 선택",
+    "goal-color.1": "초록",
+    "goal-color.2": "주황",
+    "goal-color.3": "보라",
+    "goal-color.aria": "{name} 색",
+    "goal-color.4": "청록",
+    "goal-color.5": "분홍",
+    "goal-color.6": "연두",
+    "goal-color.7": "노랑",
+    "goal-color.8": "파랑",
+    "goal-color.aria-in-use": "{color} · {goal}에서 사용 중",
+    "goal-color.group-aria": "목표 색",
+    "reason.past-start": "시작일은 오늘부터 고를 수 있어요",
+    "reason.done-move": "완료한 일은 다른 날로 옮길 수 없어요",
+    "reason.pick-limit": "{max}개까지 고를 수 있어요. 하나를 해제하고 다른 요일을 골라요",
+    "start-stage": {
+      "pick": "고르기",
+      "split": "쪼개기",
+      "place": "놓기",
+      "aria": "{stage} · {n}/6단계",
+      "group-aria": "진행 단계",
+      "picked": {
+        "title": "지금까지 고른 것",
+        "goal": "목표 · {goal}",
+        "period": "기간 · {period}",
+        "sub-goals": "세부목표 · {n}개",
+        "checklists": "체크리스트 · {n}개"
+      }
+    },
+    "sample-goal": {
+      "english": {
+        "name": "영어 회화 늘리기",
+        "sub-1": {
+          "name": "일상 표현 익히기",
+          "check-1": "영어 쉐도잉 20분",
+          "check-2": "오늘의 표현 3개 말하기",
+          "check-3": "영어 일기 한 줄 쓰기"
+        },
+        "sub-2": {
+          "name": "단어 늘리기",
+          "check-1": "영어 단어 20개 외우기",
+          "check-2": "어제 단어 퀴즈 5분",
+          "check-3": "단어장 정리 15분"
+        },
+        "sub-3": {
+          "name": "들리는 귀 만들기",
+          "check-1": "영어 팟캐스트 15분 듣기",
+          "check-2": "자막 없이 영상 10분 보기",
+          "check-3": "받아쓰기 한 문장"
+        },
+        "sub-4": {
+          "name": "배운 것 복습하기",
+          "check-1": "주간 표현 복습 10분",
+          "check-2": "틀린 표현 다시 말하기",
+          "check-3": "한 주 말하기 녹음 5분"
+        }
+      },
+      "running": {
+        "name": "러닝 습관 만들기",
+        "sub-1": {
+          "name": "주 3회 달리기",
+          "check-1": "러닝 30분",
+          "check-2": "빠르게 걷기 20분",
+          "check-3": "달린 거리 기록하기"
+        },
+        "sub-2": {
+          "name": "몸 풀기 습관",
+          "check-1": "스트레칭 10분",
+          "check-2": "달리기 전 준비운동 5분",
+          "check-3": "종아리 마사지 5분"
+        },
+        "sub-3": {
+          "name": "체력 키우기",
+          "check-1": "스쿼트 20개",
+          "check-2": "플랭크 1분",
+          "check-3": "계단 5층 오르기"
+        },
+        "sub-4": {
+          "name": "회복 챙기기",
+          "check-1": "달린 뒤 물 한 잔 마시기",
+          "check-2": "폼롤러로 허벅지 풀기 10분",
+          "check-3": "오후 11시 전에 눕기"
+        }
+      },
+      "reading": {
+        "name": "독서 챌린지",
+        "sub-1": {
+          "name": "매일 읽기",
+          "check-1": "책 30쪽 읽기",
+          "check-2": "주말 책 한 챕터 읽기",
+          "check-3": "오디오북 15분 듣기"
+        },
+        "sub-2": {
+          "name": "기록 남기기",
+          "check-1": "독서 노트 쓰기",
+          "check-2": "마음에 든 문장 적기",
+          "check-3": "다 읽은 책 한 줄 평 쓰기"
+        },
+        "sub-3": {
+          "name": "읽을 책 고르기",
+          "check-1": "이번 달 책 한 권 정하기",
+          "check-2": "도서관 신간 5권 훑기",
+          "check-3": "읽고 싶은 책 목록 정리 10분"
+        },
+        "sub-4": {
+          "name": "함께 나누기",
+          "check-1": "책 이야기 친구에게 말하기",
+          "check-2": "독서 모임에 글 남기기",
+          "check-3": "월말 읽은 책 돌아보기"
+        }
+      },
+      "stretching": {
+        "name": "매일 스트레칭",
+        "sub-1": {
+          "name": "아침 스트레칭",
+          "check-1": "아침 전신 스트레칭 5분",
+          "check-2": "목·어깨 스트레칭 5분",
+          "check-3": "허리 비틀기 10회"
+        },
+        "sub-2": {
+          "name": "일하다 풀기",
+          "check-1": "한 시간마다 1분 걷기",
+          "check-2": "손목 돌리기 2분",
+          "check-3": "의자에서 등 펴기 1분"
+        },
+        "sub-3": {
+          "name": "하체 풀기",
+          "check-1": "허벅지 스트레칭 5분",
+          "check-2": "종아리 늘리기 3분",
+          "check-3": "고관절 스트레칭 5분"
+        },
+        "sub-4": {
+          "name": "잠들기 전 정리",
+          "check-1": "자기 전 요가 10분",
+          "check-2": "깊은 호흡 3분",
+          "check-3": "오늘 몸 상태 한 줄 적기"
+        }
+      },
+      "certificate": {
+        "name": "자격증 공부",
+        "sub-1": {
+          "name": "시험 범위 파악하기",
+          "check-1": "시험 요강 읽기 20분",
+          "check-2": "공부 계획표 만들기",
+          "check-3": "약한 단원 표시하기"
+        },
+        "sub-2": {
+          "name": "개념 익히기",
+          "check-1": "교재 한 단원 읽기",
+          "check-2": "핵심 개념 노트 정리 15분",
+          "check-3": "강의 30분 듣기"
+        },
+        "sub-3": {
+          "name": "문제 풀기",
+          "check-1": "기출문제 20문항 풀기",
+          "check-2": "오답 노트 정리 15분",
+          "check-3": "모의고사 한 회 풀기"
+        },
+        "sub-4": {
+          "name": "시험 대비하기",
+          "check-1": "틀린 문제 다시 풀기",
+          "check-2": "암기 카드 10분",
+          "check-3": "시험장 가는 길 확인하기"
+        }
+      },
+      "writing": {
+        "name": "매일 글쓰기",
+        "sub-1": {
+          "name": "쓰는 습관 만들기",
+          "check-1": "아침 세 줄 쓰기",
+          "check-2": "자유 글쓰기 10분",
+          "check-3": "주말 일기 쓰기"
+        },
+        "sub-2": {
+          "name": "소재 모으기",
+          "check-1": "떠오른 생각 메모하기",
+          "check-2": "읽은 글에서 문장 모으기",
+          "check-3": "글감 후보 3개 적기"
+        },
+        "sub-3": {
+          "name": "글 다듬기",
+          "check-1": "어제 쓴 글 소리 내어 읽기",
+          "check-2": "문장 하나 줄여 고치기",
+          "check-3": "맞춤법 점검 5분"
+        },
+        "sub-4": {
+          "name": "글 나누기",
+          "check-1": "짧은 글 한 편 공개하기",
+          "check-2": "친구에게 글 보여 주기",
+          "check-3": "한 달 글 모아 보기"
+        }
+      },
+      "morning": {
+        "name": "아침 루틴 만들기",
+        "sub-1": {
+          "name": "일찍 일어나기",
+          "check-1": "7시 전에 일어나기",
+          "check-2": "일어나자마자 물 한 컵 마시기",
+          "check-3": "전날 밤 알람 맞추기"
+        },
+        "sub-2": {
+          "name": "몸 깨우기",
+          "check-1": "아침 산책 15분",
+          "check-2": "창문 열고 환기 3분",
+          "check-3": "찬물 세수하기"
+        },
+        "sub-3": {
+          "name": "하루 준비하기",
+          "check-1": "오늘 할 일 3개 적기",
+          "check-2": "입을 옷 전날 꺼내 두기",
+          "check-3": "가방 점검 3분"
+        },
+        "sub-4": {
+          "name": "아침 식사 챙기기",
+          "check-1": "간단한 아침 챙기기",
+          "check-2": "과일 한 가지 먹기",
+          "check-3": "장 볼 목록 적기"
+        }
+      },
+      "ledger": {
+        "name": "가계부 쓰기",
+        "sub-1": {
+          "name": "지출 기록하기",
+          "check-1": "오늘 쓴 돈 기록하기",
+          "check-2": "영수증 사진 모으기",
+          "check-3": "현금 지출 메모하기"
+        },
+        "sub-2": {
+          "name": "한 주 점검하기",
+          "check-1": "주간 지출 합계 내기",
+          "check-2": "아낄 수 있는 지출 표시하기",
+          "check-3": "다음 주 예산 정하기"
+        },
+        "sub-3": {
+          "name": "고정비 챙기기",
+          "check-1": "구독 서비스 점검하기",
+          "check-2": "이번 달 고정 지출 확인하기",
+          "check-3": "카드 결제일 확인하기"
+        },
+        "sub-4": {
+          "name": "저축하기",
+          "check-1": "저축 계좌에 1만원 넣기",
+          "check-2": "자투리 돈 모으기",
+          "check-3": "이번 달 저축 목표 확인하기"
+        }
+      }
+    },
+    "category.label": "분야",
+    "category.health": "건강",
+    "category.study": "공부",
+    "category.reading": "독서",
+    "category.life": "생활",
+    "category.other": "기타",
+    "meta.title": "차곡 · 목표를 요일마다 쌓는 플래너",
+    "meta.description": "큰 목표를 매일 할 일로 쪼개 이번 주 요일마다 쌓아 주는 플래너예요. 체크하면 달성률이 쌓이고, 한 주를 돌아볼 수 있어요",
+    "meta.og-title": "차곡 · 목표를 요일마다 쌓는 플래너",
+    "meta.og-description": "큰 목표를 매일 할 일로 쪼개 요일마다 쌓아 줘요. 설치 없이 바로 써요",
+    "meta.og-image-alt": "차곡 로고와 요일마다 쌓인 할 일 칸"
+  },
+  "notes": {
+    "common.meta.title": "writing:원칙1 · 탭 제목은 명사형 · 서비스 이름 먼저 · 가운뎃점으로 한 줄 설명 · 키 추가만",
+    "common.meta.description": "writing:원칙1 · 검색 · 공유 설명은 해요체 두 문장 · 달성률 · 돌아보기는 화면 낱말과 같음 · 키 추가만",
+    "common.meta.og-description": "writing:원칙9 · 카톡 카드에서 잘리지 않게 공백 포함 약 36자 · 핵심 가치 먼저 · 설치 없이 쓴다는 점을 뒤에 · 키 추가만",
+    "common.meta.og-image-alt": "writing:원칙3 · 대표 그림 대체 글 · 명사형 · 마침표 없음 · 키 추가만",
+    "common.time.axis-am": "writing:원칙4 · 주 격자 시간 축 전용(칸 폭 40px) · 12시간제 · 「오전 7시」는 5글자라 40px에 빠듯해 「시」 뺌 · 축 맥락상 시각으로 읽힘 · 분 없는 정각만 · 키 추가만",
+    "common.time.format-am": "writing:원칙4 · 시각은 12시간제 · SEED TimePicker 휠과 맞춤 · 분은 두 자리",
+    "start.default.kakao-login-button": "ref:카카오 브랜드 가이드 · 로그인 버튼은 서비스 시작 행동",
+    "start.default.terms-sheet.terms-agree-button": "seed-map 의 '동의하고 계속' 따름 (flows 의 '모두 동의하고 시작하기'와 다름 · 서로 다른 계약 메모 중 최신 G3 입력 우선)",
+    "start.default.brand-promise": "prd · 시안 문구 정리 · 해요체 · 마침표 없음",
+    "start.save-error.save-error-banner": "writing:원칙9 · 잃는 것 없음을 먼저 알림 · usability:오류회복성",
+    "start.week-days-late.late-notice": "prd · 탓하지 않고 남은 날 사실만 알림 · writing:원칙4",
+    "today.missed.missed-hint": "writing:원칙4 · 놓친 일을 탓하지 않고 다음 행동만 제시 · prd",
+    "today.missed.missed-summary": "writing:원칙4 · 탓하지 않고 행동(정리하기) 제시 · 개수는 missed-title 과 같은 표기 · 사용자 결정 2026-12-16",
+    "today.missed.missed-summary-aria": "writing:원칙1 · 누르면 아래 목록으로 이동함을 알림 · 화면 이동이라 새 시트 아님",
+    "today.missed.next-week-toast": "flows F4 · 사용자 결정 문구 그대로 · 트레이는 확정 용어",
+    "today.all-done.done-desc": "prd 달성 축하 연출 제외 · 과하지 않은 한 줄 · law:피크엔드 법칙",
+    "today.all-done.open-week-plan-weekend": "flows 주 경계 규칙 · 토 · 일에는 다음 주 계획하기",
+    "today.not-started.state-title": "flows pc-30 · 날짜는 {date} 자리에 월·일·요일",
+    "week-plan.auto-only.auto-only-note": "flows 계획함 정의 · 자동 배치만 있으면 '이미 놓여 있어요' (계획함 아님)",
+    "week-plan.auto-only.plan-confirmed-toast": "flows 계획함 정의 · 직접 확인했으므로 '확인했어요' 허용",
+    "week-plan.default.tray-hint": "시안 문구 정리 · 해요체",
+    "week-plan.default.tray-limit": "flows 미배치 상한 규칙 · 이룰 수 있는 값만 안내",
+    "goal-list.default.delete-confirm-sheet.description-counts": "writing:원칙8 · 지워지는 범위를 숫자로 · 라벨+숫자 한 덩어리 · 마침표 없음 · 두 확인 모두 '함께 삭제돼요'로 통일(past-goals 도 목표와 하위 항목이 같이 지워짐)",
+    "review.week-planned.planned-note-placed": "flows 계획함 정의 · 직접 놓은 수만 '놓았어요'",
+    "review.week-planned.planned-note-confirmed": "flows 계획함 정의 · 확인만 한 주는 '확인했어요'",
+    "review.default.auto-only-note": "flows F6 2단계 · 계획함 아님이라 '이미 놓여 있어요' · 사용자가 한 일로 말하지 않음",
+    "review.default.meter-detail": "writing:원칙4 · 평가·훈계 없이 수치만 · prd 담백하게 숫자 먼저",
+    "settings.default.week-start-saved-toast": "flows F9 · 첫 적용 날짜를 적어 즉시 바뀐 것으로 오해하지 않게 · writing:원칙8",
+    "settings.default.intro-row": "라운드55 · 이용약관·개인정보 처리방침 줄과 같은 명사형 · 서비스 이름 + 소개 · writing:원칙3",
+    "settings.default.intro-row-hint": "rv-160 · 새 창이 아니라 같은 탭에서 앱 밖 소개 페이지로 넘어감을 화면 읽기용으로 안내 · 해요체 마침표 없음 · writing:원칙9",
+    "withdraw.default.withdraw-warning": "writing:원칙8 · 되돌릴 수 없음을 먼저 · 프로젝트 말투 예외: 탈퇴 안내도 해요체",
+    "withdraw.withdraw-error.withdraw-error-banner": "usability:오류회복성 · 아무것도 지워지지 않았음을 먼저",
+    "withdraw.default.continue-withdraw-button": "flows F9 · 지우기 전 다른 행동을 권하지 않음 (탈퇴 방해 금지)",
+    "terms.default.terms-body": "writing:§6 약관 → 하십시오체 · 실제 서비스 문서(시행 2026-12-23) · prd · 약관 제3조 시작 · 제5·6·7·9조 일반 조항은 가정(llm-inferred) · 목록 줄은 줄바꿈(\\n) 필요",
+    "notice.session-expired.notice-desc": "flows F10 · 저장한 데이터는 서버에 있음을 덧붙임 · 사과 과잉 금지",
+    "common.toast.save-failed": "일정·체크 저장 실패 토스트는 모든 화면이 이 키와 action.retry 를 함께 쓴다 · usability:오류회복성",
+    "today.past-day.hero-label-day": "writing:원칙8 · 날짜 맥락 · 오늘이 아닌 날에는 \"오늘\"을 쓰지 않음 ({date} = format.date-short)",
+    "today.past-week-day.hero-label-day": "writing:원칙8 · 날짜 맥락 · 오늘이 아닌 날에는 \"오늘\"을 쓰지 않음 ({date} = format.date-short)",
+    "today.past-week-day.goal-summary-label-range": "writing:원칙8 · rv-52 후속 · 두 주 이상 지난 주를 볼 때 구역 제목 · {range} = common.week.range 또는 range-same-month · 바로 앞 주는 goal-summary-label-day 유지 · 낭독 제목도 이 키",
+    "common.rate-none.label-plain": "rv-53 · usability:이해가능성 · writing:원칙8 · 기간 라벨을 붙일 수 없는 링(새 목표 등) 아래 「없음」이 무엇이 없는지 알리는 라벨 · 기존 label(기간 포함)은 유지",
+    "today.past-week-day.goal-summary-label-day": "writing:원칙8 · 구역 제목과 값 라벨(지난주 n/n)의 기준 주를 맞춤 · rv-52 · 지난주 날을 볼 때만 사용, 낭독(aria) 제목도 이 키 · 주 이름 낱말은 common.week 규칙(지난주 붙임)",
+    "today.future-day.hero-label-day": "writing:원칙8 · 날짜 맥락 · 오늘이 아닌 날에는 \"오늘\"을 쓰지 않음 ({date} = format.date-short)",
+    "today.future-day.hero-detail-future": "writing:원칙8 · 앞날은 체크할 수 없으므로 완료 수 없이 예정 수만",
+    "common.week.this": "writing:원칙6 · 주 이름 낱말 고정 · \"이번 주\"와 \"다음 주\"는 띄고 \"지난주\"는 붙인다 (표준국어대사전)",
+    "common.week.name": "writing:원칙6 · {month}·{week} 는 주의 4번째 날(월요일 시작이면 목요일, 일요일 시작이면 수요일)이 속한 달과 그 달의 몇 번째 주인지로 계산 · 11/30~12/6 은 12월 1주",
+    "common.week.range": "writing:원칙6 · 달이 걸치는 주의 날짜 범위",
+    "common.week.range-same-month": "writing:원칙5 · 같은 달 안의 주는 달을 한 번만",
+    "common.goal-count.label": "writing:원칙8 · 목표별 개수에 기간을 붙임 · {week} 는 week.this · week.last · week.next 또는 week.name",
+    "common.goal-count.aria": "writing:원칙8 · 낭독용 · 빗금을 읽지 않고 풀어 씀",
+    "common.strip.count-caption": "writing:원칙8 · 띠 · 격자 머리의 n/m 이 무엇인지 알리는 작은 설명 · n = 완료 수, m = 배치한 수",
+    "common.strip.day-aria": "writing:원칙8 · 요일 띠 칸 · 격자 열 머리 낭독",
+    "goal-list.default.goal-rate-caption": "writing:원칙8 · 링 가운데 숫자만 있는 자리(tablet) 아래 작은 설명",
+    "goal-list.default.goal-rate-aria": "writing:원칙8 · 낭독 · 링 % 가 무엇의 비율인지",
+    "goal-detail.default.goal-meter-aria": "writing:원칙8 · 낭독",
+    "goal-detail.default.sub-goal-rate-aria": "writing:원칙8 · 낭독",
+    "week-plan.default.place-sheet.pick-count": "writing:원칙8 · 기존 pick-summary 의 \"({n}/{max})\" 는 무엇의 수인지 없어 이 키로 대체 · 요일 목록은 {days} 만 따로 보임",
+    "week-plan.default.place-sheet.pick-reason": "usability:사전방지성 · 비활성 이유",
+    "week-plan.fresh-week.place-sheet.pick-count": "writing:원칙8 · 기존 pick-summary 의 \"({n}/{max})\" 는 무엇의 수인지 없어 이 키로 대체 · 요일 목록은 {days} 만 따로 보임",
+    "week-plan.fresh-week.place-sheet.pick-reason": "usability:사전방지성 · 비활성 이유",
+    "common.legend.done": "design-rules §6 범례 · 두 줄로 접으면 2 + 2",
+    "common.block.status-done": "design-rules §6 · 색만으로 상태를 읽지 않게 블록 안 낱말",
+    "common.block.aria-status": "writing:원칙8 · 완료·놓침 블록 낭독",
+    "week-plan.default.summary-title": "design-rules week-plan(tablet) 이번 주 요약 카드 · 반송 항목",
+    "common.reason.past-day": "usability:사전방지성 · 비활성 이유 · 지난 날 칸이 흐릴 때",
+    "common.reason.day-taken": "design-rules pc-40 · 지금 있는 날",
+    "common.reason.name-required": "usability:사전방지성 · 폼 저장 버튼 비활성 이유 · 바로 아래 한 줄",
+    "start.checklists.group-count": "wk-09 · flows F1 5 · usability:이해가능성 · 묶음 머리 = 세부목표 이름(데이터) + 이 문구, 아래 checklists-custom 도 같은 문구",
+    "start.checklists.group-empty": "wk-09 · writing:원칙9 · 0개 묶음 허용, 막지 않고 다음 길만 안내",
+    "common.rate-none.label": "design-rules 7-1 · usability:정확성 · 예정 0 이면 % 를 만들지 않음, 0% 로 오해 방지 · 기간 라벨은 common.rate-period.* 를 {period} 에 끼움",
+    "common.rate-none.value": "design-rules 7-1 · 링 가운데 등 큰 값 자리 · 기호(-, —) 는 lint-code-copy 가 막아 낱말로 둠",
+    "common.rate-none.aria": "writing:원칙8 · 낭독 · rate-none.aria-total 은 name 이 없는 오늘 링 · 전체 링용",
+    "common.rate-period.week": "writing:원칙6 · usability:정확성 · 달성률 % 옆 기간 라벨(design-rules 7-1) · today 목표별 = goal-list = 이번 주",
+    "goal-detail.default.goal-meter": "usability:정확성 · 7-1 · 큰 링은 전체 기간 누적",
+    "common.reason.period-required": "usability:사전방지성 · 주요목표 저장 [저장] 비활성 이유 · 막힌 이유 + 푸는 길",
+    "common.action.delete-named": "writing:원칙8 · 낭독 · 직접 추가 항목 빼기 버튼 이름 · 어느 항목인지",
+    "goal-detail.default.checklist-form-sheet.days-required-reason": "usability:사전방지성 · writing:원칙9 · 요일 지정 반복에서 요일 0개일 때 [저장] 비활성 이유 · common.reason.period-required 와 같은 패턴 · 시작 흐름은 기존 confirm-reason 이 이미 있어 추가 키 없음",
+    "common.reason.period-incomplete": "usability:사전방지성 · 기간 달력 [선택] 비활성 이유",
+    "start.default.terms-sheet.terms-agree-reason": "usability:사전방지성",
+    "start.checklists.confirm-reason": "usability:사전방지성 · \"체크리스트 0개 추가\" 비활성 이유",
+    "start.week-days.day-chip-past-reason": "usability:이해가능성 · flows 6 · 지난 요일 칩 비활성 이유 한 줄",
+    "start.week-days-late.no-day-reason": "usability:이해가능성 · 칩이 모두 막혔을 때 다음 길 안내 · 문장 사이만 마침표",
+    "today.missed.reschedule-sheet.title-with-name": "usability:오류회복성 · rv-19 · 옮길 항목 이름을 시트 머리에 · 닫기는 common.action.close",
+    "week-plan.auto-only.confirm-plan-done-reason": "design-rules pc-56 · 계획 확인됨 비활성 이유",
+    "withdraw.confirm.confirm-reason": "usability:사전방지성 · 비활성이어도 버튼 모양 유지",
+    "common.period.start-placeholder": "rv-10 · 시작 · 목표 칸이 같은 \"기간 선택\" 이어서 어느 칸인지 모름",
+    "common.goal-color.1": "design-rules 목표 색 3가지 · g-1 = green",
+    "common.goal-color.2": "용어 사전 · 사용자에게 보이는 색 이름은 「주황」(브랜드 SEED 이름 carrot 과 구분) · 8색 이름 모두 일반 색 이름 · 기존 값 변경(당근 → 주황)",
+    "common.goal-color.3": "g-3 = purple",
+    "common.goal-color.aria": "writing:원칙8 · 색 견본 접근성 이름 (반송 항목)",
+    "past-goals.detail.checklist-count": "writing:원칙8 · rv-26 · 체크리스트마다 개수",
+    "review.default.week-bars-label": "rv-28 · 계약(custom-registry WeekBars · 요일 7개)에 맞춤 · 기존 \"최근 4주\" 대체 · 4주 추이가 아니라 돌아볼 주의 요일별",
+    "review.default.week-bar-aria": "writing:원칙8 · 막대마다 낭독",
+    "review.week-planned.week-bars-label": "rv-28 · 계약(custom-registry WeekBars · 요일 7개)에 맞춤 · 기존 \"최근 4주\" 대체 · 4주 추이가 아니라 돌아볼 주의 요일별",
+    "review.week-planned.week-bar-aria": "writing:원칙8 · 막대마다 낭독",
+    "start.sub-goals-custom.step-hint": "rv-37 · 추천 목록이 함께 보이므로 '추천이 없어요' 를 빼고 두 길(직접 · 추천)을 안내 · writing:원칙1 · 기존 값 변경",
+    "start.week-days.confirm-reason": "rv-35 · usability:사전방지성 · 요일을 하나도 안 골랐을 때 비활성 이유",
+    "start.week-days-late.confirm-reason": "rv-35 · usability:사전방지성 · week-days 와 같은 이유 문구",
+    "week-plan.default.item-edit-sheet.move-current-reason": "rv-35 · usability:이해가능성 · 지금 놓인 날이 비활성인 이유 · 지난 날 문구(common.reason.past-day-move)와 사유를 나눔",
+    "settings.default.week-start-sheet.save-reason": "rv-35 · usability:사전방지성 · 현재 요일 그대로면 저장 비활성",
+    "common.legend.planned": "rv-35 · 용어 통일 · 배치 = 상태 용어(월간 범례 legend-planned 와 같은 낱말) · 기존 값 변경 · 용어 사전 '배치' · 계획은 화면 이름과 계획함 의미라 상태에 쓰지 않음",
+    "month-view.default.legend-more": "rv-91 · writing:원칙8 · 숫자에 라벨 · 칸 폭 때문에 화면 표시는 +n 그대로 두고 범례에서 뜻을 알림 · 범례 꼴 '표시 = 뜻' 유지 · 키 추가 · 용어 '할 일'",
+    "month-view.default.more": "rv-91 · 화면에 보이는 짧은 표시 · 모바일 한 칸 약 45px에 맞춤 · 키 추가",
+    "month-view.default.more-aria": "rv-91 · writing:원칙8 · 낭독용(aria-label) · 보이는 +n 에 붙임 · 키 추가",
+    "month-view.default.legend-color": "rv-90 · 새 키 없음 · 월간 범례의 '색 = 목표' 는 common.legend.color 를 그대로 쓴다(주간과 같은 낱말) · 낱말 중복 방지",
+    "month-view.default.legend-planned": "용어 통일 · common.legend.planned 와 같은 낱말 '배치' · 기존 값 변경 · 용어 사전 '배치'",
+    "terms.default.tab-privacy-short": "rv-36 · writing:원칙5 · 좁은 폭(mobile)에서 두 줄로 꺾여 짧은 라벨 · 화면 제목이 약관이라 문맥이 남음 · tablet 은 기존 tab-privacy 가능",
+    "terms.privacy.tab-privacy-short": "rv-36 · writing:원칙5 · 좁은 폭(mobile)에서 두 줄로 꺾여 짧은 라벨",
+    "common.goal-color.4": "design-rules 5절 · g-4 = teal · 5 pink · 6 lime · 7 yellow · 8 blue",
+    "common.goal-color.aria-in-use": "writing:원칙8 · 사용 중 견본 접근성 이름 · {color}=색 이름 {goal}=그 목표 이름",
+    "common.goal-color.group-aria": "writing:원칙8 · 견본 묶음 이름",
+    "common.reason.past-start": "wk-08 · usability:사전방지성 · 비활성 이유 한 줄",
+    "common.reason.done-move": "wk-12 · writing:원칙9 · 완료 기록을 지키는 이유",
+    "common.reason.pick-limit": "wk-17 · 말없이 풀리지 않게 이유와 푸는 길을 함께",
+    "today.all-done.hero-detail": "wk-23 · 코드가 찾는 키 · 다른 today 상태와 같은 꼴",
+    "today.missed.done-toast": "wk-26 · usability:오류회복성 · 토스트 [되돌리기] 와 함께 쓴다",
+    "start.summary.start-later": "wk-04 · writing:원칙8 · 첫 배치 날짜가 오늘 이후일 때 오늘이라고 말하지 않음 · 날짜는 위 summary-first-placement 가 말함",
+    "start.week-days.step-hint-custom": "wk-02 · writing:원칙8 · 직접 추가 항목이 있으면 추천 요일 안내를 이것으로 대체",
+    "start.week-days.confirm-reason-custom": "wk-02 · 직접 추가 체크리스트마다 요일이 필요함 · 비활성 이유",
+    "week-plan.default.tray-hint-empty": "wk-20 · writing:원칙1 · 트레이가 비었을 때 tray-hint 대신",
+    "week-plan.default.tray-past-note-far": "wk-53 · writing:원칙8 · 두 주 이상 지난 주 전반용 · 키 추가(기존 tray-past-note 는 바로 앞 주용으로 유지)",
+    "month-view.default.day-preview-sheet.count-future": "wk-54 · writing:원칙6 · 앞날은 오늘 화면 today.future-day.hero-detail-future 와 같은 '예정 {n}개' 표기 · 키 추가",
+    "month-view.default.day-preview-sheet.rate-future": "wk-54 · 앞날은 % 숫자 없이 라벨만 · 키 추가",
+    "week-plan.default.tray-past-note": "wk-18 · usability:사전방지성 · 지난 주 트레이 [놓기] 대신 안내",
+    "week-plan.default.unplaced-toast": "wk-13 · usability:변화제시성 · 배치 취소 토스트 · [되돌리기] 와 함께",
+    "goal-list.default.goal-added-toast": "wk-33 · usability:변화제시성",
+    "goal-detail.default.checklist-added-toast": "wk-29 · usability:변화제시성",
+    "goal-detail.default.item-menu.aria": "writing:원칙8 · 행 전체 누름의 접근성 이름으로 재사용 (⋮ 버튼 삭제 후) · {name}=체크리스트 항목 이름",
+    "start.default.step-1": "writing:원칙6 · 단계 이름(고르기·쪼개기·놓기)과 같은 낱말로 잇는 연결형 · 첫 화면 예고",
+    "start.default.eta": "prd · law:목표 구배 효과 · 걸리는 시간 예고 · 약속이 아닌 기준(5분)",
+    "start.default.terms-notice": "writing:원칙8 · 버튼을 누르면 약관 시트가 먼저 열린다는 예고 · 초안 '시작하기 전에'는 버튼 아래에서 순서가 어긋나 바꿈",
+    "start.default.art-chunk-1": "writing:원칙5 · 그림 블록 제목 2글자 상한 · 쉐도잉 → 발음",
+    "start.default.art-placed": "writing:원칙6 · 그림 속 상태 표시 · 사전상 상태 명사는 배치이나 3단계 예고(놓아요)와 낱말을 맞춰 놓음 · 글자가 좁으면 배치로 바꿔도 됨",
+    "start.default.art-alt": "writing:원칙1 · 그림이 하는 일(쪼개서 요일에 놓기)을 낭독용으로 한 문장",
+    "common.start-stage.picked": "writing:원칙6 · 형식은 '라벨 · 값' 한 줄(가운뎃점은 짝 나열) · 라벨은 용어 사전 확정 표기(목표·기간·세부목표·체크리스트) · 값 자리 {goal} {period} {n} · 수는 'n개' · 단계별로 앞에서 고른 줄만 노출 · 제목은 명사형 마침표 없음 · prd:rv-70",
+    "common.start-stage": "writing:원칙6 · 진행 3구간 이름 = 첫 화면 3단계 이름 · aria 는 구간 이름 + n/6",
+    "start.goal-select.selected-goal-line": "usability:변화제시성 · 선택이 보이지 않을 때도 고른 이름을 보임 · '아직 고른 목표가 없어요'가 [다음] 잠금 이유를 겸함",
+    "start.goal-select.category": "writing:원칙6 · 분야 이름 5개(건강 · 공부 · 독서 · 생활 · 기타)로 통일 · 필터는 전체 + 4개 · 기타는 필터에 없음 · 꼬리말 없음 · 기존 값 변경",
+    "start.sub-goals-custom.similar-title-category": "prd · 분야 칩이 전체가 아닐 때만 · 전체일 땐 step-hint-plain",
+    "common.sample-goal": "writing:원칙5 · 예시 목표 8개 × 세부목표 4 × 체크리스트 3 · 체크리스트는 구체 행동 + 분량 · 같은 목표 안에서 겹치지 않음 · 요일은 content 가 아닌 msw 데이터",
+    "start.goal-select-filtered.selected-elsewhere": "writing:원칙6 · 받침 따라 바뀌는 조사(은/는)를 피해 ‘목표는’으로 고정 · 분야 값은 category 칩 값 그대로(예: 공부) · 해요체 · 마침표 없음",
+    "start.goal-select-filtered.go-to-category": "writing:원칙6 · 글자 버튼 · 명사형 · 마침표 없음",
+    "start.goal-select-filtered": "prd · 계약 상태 추가(G2 재승인) · goal-select 와 같은 문구 · 칩만 바뀐 상태라 값이 같다",
+    "start.default.brand-sub": "writing:원칙9 · 하는 일(step-1~3)이 아니라 얻는 것(부담이 줄어드는 안도감) · 담백 · 기존 값 변경",
+    "start.goal-select.step-hint": "writing:원칙6 · 샘플 → 예시로 통일 · 기존 값 변경",
+    "common.category.*": "writing:원칙6 · 분야 이름 5개 한 곳 · 온보딩 필터 칩(start.*.category)과 같은 값 · 칩 읽기 이름은 선택 상태 속성이 맡으므로 이름만",
+    "goal-list.default.goal-form-sheet.add.category-required-note": "writing:원칙9 · 저장하지 않은 이유 + 할 일 한 줄(분야 줄 바로 아래) · 사용자를 탓하지 않는 해요체 · 마침표 없음 · prd(pc-79 필수 선택)",
+    "goal-list.default.goal-form-sheet.add.category-label": "writing:원칙6 · 폼 순서 이름 → 분야 → 기간 → 색 · 수정 폼(goal-edit-sheet) 제목은 기존 edit.title 「주요목표 수정」",
+    "goal-detail.default.category-aria": "writing:원칙6 · 머리의 분야 이름 작은 글자(goal-category-label)의 읽기 이름 · 보이는 글자는 common.category.* 이름",
+    "start.goal-select-direct": "prd · 계약 상태 추가(G2 회차 15) · 입력창 아래 「분야: {category} [바꾸기]」 한 줄 · 필터가 전체면 「분야 고르기」 · goal-select 와 같은 문구는 같은 값",
+    "start.goal-select-direct.category-required-note": "writing:원칙9 · 분야를 고르지 않고 [다음]을 눌렀을 때 선택 창 안 한 줄 · 해요체 · 마침표 없음 · 목표 폼의 안내와 같은 말",
+    "start.goal-select-direct.category-pick-button": "writing:원칙6 · 필터가 전체일 때 분야 줄 글자(미리 고르지 않음) · 줄 전체가 눌림 · 명사형",
+    "week-picker": "prd · 계약 화면 추가(G2 회차 15, 시트 → 풀 페이지) · 공통 머리 · 연도 줄은 모든 상태에 같은 값 · long-history 는 default 와 같은 문구 · gap-year 도 default 와 같은 문구(월 카드 값 없음 = month-rate-none · 이번 주로 비활성 이유 = current-reason-same 재사용, 새 키 없음)",
+    "week-picker.default.current-this": "writing:원칙6 · 토 · 일 = 이번 주로 · 월~금 = 지난주로(F6 1g) · 용어 사전 「이번 주 · 지난주」 띄어쓰기 규칙 · 버튼은 명사형 계열 · 마침표 없음",
+    "week-picker.default.current-reason-same": "writing:원칙9 · 비활성 이유 한 줄(~하면 꼴 대신 이유 사실) · {week}는 이번 주 · 지난주(common.week.this · last) · 조사 를은 두 말 모두 받침 없음",
+    "week-picker.default.legend": "writing:원칙6 · 기존 범례 꼴(= 로 뜻 잇기, month-view 와 같음) · 용어 달성률 · 주 이름 앞 낱말은 기존 「놓은 일」 · 마침표 없음",
+    "week-picker.default.legend-in-progress": "writing:원칙9 · 월~금에만 보임 · 진행 중 칸이 잠긴 이유 · 해요체 · 마침표 없음",
+    "week-picker.default.month-weeks": "writing:원칙5 · 월 이름 옆 기간(F6 1g pc-76) · 범위는 공백 있는 ~ (common.format.range 와 같은 꼴)",
+    "week-picker.default.month-rate-none-label": "writing:원칙6 · rv-132 · rv-133 · 화면에는 안 그리고 낭독 이름에만 쓰는 이유 문구 · 카드 머리 라벨은 month-rate-label, 값 자리는 month-rate-none(계산할 주 없음)이 맡음 · 값이 없는 경우는 끝난 주 0개 · 끝난 주가 모두 예정 0개 두 가지라 둘 다 「평균을 낼 끝난 주가 없음」 · 0% 와 기호 쓰지 않음",
+    "week-picker.default.cell-week": "writing:원칙5 · 칸 안 짧은 이름 · 월 묶음은 4번째 날 기준이라 common.week.name 의 {week} 와 같은 값 · 읽기 이름(cell-aria)은 common.week.name 전체 꼴(12월 1주)과 common.week.range",
+    "week-picker.default.cell-aria": "writing:원칙9 · 전체 주 이름 + 기간 + 달성률 순 · 가운뎃점으로 이음(프로젝트 규칙 §3) · {week}는 common.week.name · {range}는 common.week.range",
+    "week-picker.default.cell-aria-in-progress": "writing:원칙9 · 잠긴 이유와 풀리는 때를 함께 · 해요체",
+    "week-picker.year-loading.label": "writing:원칙8 · 무엇을 기다리는지 · 연도 탭은 계속 눌림",
+    "week-picker.error.title-error": "writing:원칙9 · 원인 한 줄 + 다시 시도 · 연도 목록 자체가 실패했을 때 쓰는 꼴",
+    "week-picker.error.title-error-year": "writing:원칙9 · 연도 탭을 눌렀다 실패했을 때 · 보던 값은 그대로 · 사용자를 탓하지 않음",
+    "common.sample-goal.running.sub-4.check-3": "writing:원칙6 · 12시간제 규칙(오전 · 오후를 앞에) · rv-122 · 기존 값 변경",
+    "terms.privacy.terms-body": "writing:§6 정책 → 하십시오체 · 개인정보 보호법 처리방침 필수 항목 11개 · 8번 안전성 조치 중 '개인정보는 운영자만 다룸'은 가정(llm-inferred) · 위탁업체 연락처 · 국외 이전 일시는 사실 정보에 없어 미기재"
+  }
+}

@@ -1,0 +1,176 @@
+/* ═══ 생동감 묶음 (design-rules 25절) ═══
+   기본 CSS = 끝 상태. 연출은 data-play 같은 속성이 붙은 순간에만 animation (캡처 · ?state= · reduced 는 정지 그림).
+   값은 SEED duration · timing-function · dimension · shadow 토큰만 — 직접 ms · px · cubic-bezier 없음. */
+
+/* #1 탭 사이 이동 · #2 push 대체 (새 화면 래퍼) */
+.motion-page[data-play="tab"] { animation: mp-tab var(--seed-duration-d4) var(--seed-timing-function-enter) both; }
+@keyframes mp-tab { from { opacity: 0; transform: translateY(var(--seed-dimension-x1)); } }
+.motion-page[data-play="push"] { animation: mp-push var(--seed-duration-d6) var(--seed-timing-function-enter-expressive) both; }
+@keyframes mp-push { from { transform: translateX(100%); } }
+
+/* #2 push · back — View Transitions (미지원 브라우저는 위 래퍼) */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+html[data-nav="push"]::view-transition-new(root) { animation: vt-in-right var(--seed-duration-d6) var(--seed-timing-function-enter-expressive) both; z-index: 2; }
+html[data-nav="push"]::view-transition-old(root) { animation: vt-out-left var(--seed-duration-d6) var(--seed-timing-function-enter-expressive) both; z-index: 1; }
+html[data-nav="back"]::view-transition-new(root) { animation: vt-in-left var(--seed-duration-d5) var(--seed-timing-function-enter) both; z-index: 1; }
+html[data-nav="back"]::view-transition-old(root) { animation: vt-out-right var(--seed-duration-d5) var(--seed-timing-function-enter) both; z-index: 2; }
+@keyframes vt-in-right { from { transform: translateX(100%); } }
+@keyframes vt-out-left { to { transform: translateX(calc(var(--seed-dimension-x1) * -8)); opacity: 0.6; } }
+@keyframes vt-in-left { from { transform: translateX(calc(var(--seed-dimension-x1) * -8)); opacity: 0.6; } }
+@keyframes vt-out-right { to { transform: translateX(100%); } }
+
+/* #3 로딩 → 내용 교차 페이드 — 사라지는 Skeleton 사본(sk-ghost)과 들어오는 내용이 같은 시간 */
+.sk-ghost { position: absolute; z-index: 1; pointer-events: none; animation: mo-fade-out var(--seed-duration-d4) var(--seed-timing-function-easing) both; }
+[data-fadein="true"] > * { animation: mo-fade-in var(--seed-duration-d4) var(--seed-timing-function-easing) both; }
+@keyframes mo-fade-out { to { opacity: 0; } }
+@keyframes mo-fade-in { from { opacity: 0; } }
+/* 150ms 안에 끝나는 로딩은 Skeleton 을 그리지 않는다 (자리는 그대로) */
+.skeleton-rows[data-wait="true"] > .panel, .skeleton-rows[data-wait="true"] > .sk-block { visibility: hidden; }
+
+/* #4 start 단계 이동 — 제목 + 선택 영역만(세로 y 는 그대로) · 진행 칸이 왼쪽에서 차오름 */
+.stage-group[data-step="step-next"] { animation: step-in-next var(--seed-duration-d5) var(--seed-timing-function-enter-expressive) both; }
+.stage-group[data-step="step-prev"] { animation: step-in-prev var(--seed-duration-d5) var(--seed-timing-function-enter-expressive) both; }
+@keyframes step-in-next { from { opacity: 0; transform: translateX(calc(var(--seed-dimension-x1) * 8)); } }
+@keyframes step-in-prev { from { opacity: 0; transform: translateX(calc(var(--seed-dimension-x1) * -8)); } }
+.sp-cells i { position: relative; overflow: hidden; }
+.sp-cells i::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--seed-color-palette-carrot-1000); transform: scaleX(0); transform-origin: left; transition: transform var(--seed-duration-d4) var(--seed-timing-function-easing); }
+.sp-cells i[data-on="true"]::after { transform: scaleX(1); transition-duration: var(--seed-duration-d6); transition-delay: var(--seed-duration-d2); }
+
+/* #5 목록 줄 추가 · 삭제 (RowCollapse) */
+.row-collapse { display: grid; grid-template-rows: 1fr; }
+.rc-inner { min-height: 0; min-width: 0; }
+.row-collapse[data-phase] > .rc-inner { overflow: hidden; }
+.row-collapse[data-phase="entering"] { animation: rc-in var(--seed-duration-d5) var(--seed-timing-function-enter) both; }
+.row-collapse[data-phase="exiting"] { animation: rc-out var(--seed-duration-d4) var(--seed-timing-function-exit) both; pointer-events: none; }
+@keyframes rc-in { from { grid-template-rows: 0fr; opacity: 0; } }
+@keyframes rc-out { to { grid-template-rows: 0fr; opacity: 0; } }
+.direct-list { gap: 0; }
+.direct-list > .row-collapse + .row-collapse > .rc-inner > .rc-body { padding-top: var(--seed-dimension-x1); }
+.direct-list .rc-body { display: flex; align-items: center; justify-content: space-between; gap: var(--seed-dimension-x2); }
+.gd-checks > li:not(.row-collapse), .gd-checks .rc-body > .gd-check-li { display: flex; align-items: center; background: var(--seed-color-palette-yellow-100); border-radius: var(--seed-radius-r2_5); min-height: var(--seed-dimension-x12); }
+.gd-checks-collapse { gap: 0; }
+.gd-checks-collapse > .row-collapse + .row-collapse > .rc-inner > .rc-body { padding-top: var(--seed-dimension-x2); }
+.gd-sub-list > .row-collapse + .row-collapse > .rc-inner > .rc-body { padding-top: var(--seed-dimension-x2); }
+.rows-collapse { gap: 0; }
+.rows-collapse > .row-collapse + .row-collapse > .rc-inner > .rc-body { padding-top: var(--seed-dimension-x2); }
+
+/* #6 필수 칸 흔들림 — 1회 · 진폭 x1 이하 · 안내문은 흔들림과 상관없이 즉시 */
+[data-shake="true"] { animation: shake var(--seed-duration-d5) var(--seed-timing-function-easing) both; }
+@keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(calc(var(--seed-dimension-x1) * -1)); } 50% { transform: translateX(var(--seed-dimension-x1)); } 75% { transform: translateX(calc(var(--seed-dimension-x0_5) * -1)); } }
+
+/* #7 체크 +1 — 「완료 n / 예정 n」 줄 오른쪽에서 16px 떠올라 사라짐 (장식 · 높이 영향 없음) */
+.meter-detail-line { position: relative; display: block; width: fit-content; }
+.plus-one { position: absolute; left: 100%; top: 0; margin-inline-start: var(--seed-dimension-x2); white-space: nowrap; pointer-events: none; font-size: var(--seed-font-size-t4); line-height: var(--seed-line-height-t4); font-weight: var(--seed-font-weight-bold); color: var(--seed-color-palette-carrot-1000); opacity: 0; animation: plus-move calc(var(--seed-duration-d6) * 2) var(--seed-timing-function-enter) var(--seed-duration-d2) both, plus-fade calc(var(--seed-duration-d6) * 2) linear var(--seed-duration-d2) both; }
+.meter-large .meter-tx .plus-one { color: var(--seed-color-palette-carrot-1000); }
+@keyframes plus-move { from { transform: translateY(0); } to { transform: translateY(calc(var(--seed-dimension-x1) * -4)); } }
+@keyframes plus-fade { 0% { opacity: 0; } 12% { opacity: 1; } 60% { opacity: 1; } 100% { opacity: 0; } }
+
+/* 새싹 (#8 #11 #13) — 기본 = 최종 단계 정지 그림 · data-play 일 때만 자란다 */
+.sprout { position: relative; display: inline-block; flex: none; }
+.sprout-x8 { width: var(--seed-dimension-x8); height: var(--seed-dimension-x8); }
+.sprout-x12 { width: var(--seed-dimension-x12); height: var(--seed-dimension-x12); }
+.sprout svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.sprout-ghost { position: absolute; inset: 0; animation: mo-fade-out var(--seed-duration-d4) var(--seed-timing-function-easing) both; }
+.sprout[data-swap-fade="true"] .sprout-main { animation: mo-fade-in var(--seed-duration-d4) var(--seed-timing-function-easing) both; }
+/* 새싹 색 (25.3 · 라운드 51) — 면 path(첫째)와 잎맥 path(둘째)를 구분해 칠한다 */
+.sprout .sp-stem { stroke: var(--seed-color-palette-green-800); }
+.sprout .sp-bud:nth-of-type(1) > path:first-child, .sprout .sp-leaf-a > path:first-child, .sprout .sp-leaf-d > path:first-child { fill: var(--seed-color-palette-green-900); }
+.sprout .sp-bud:nth-of-type(2) > path:first-child, .sprout .sp-leaf-b > path:first-child, .sprout .sp-leaf-c > path:first-child { fill: var(--seed-color-palette-green-700); }
+.sprout .sp-bud > path + path, .sprout .sp-leaf-a > path + path, .sprout .sp-leaf-b > path + path { stroke: var(--seed-color-palette-green-200); }
+.sp-leaf-a, .sp-leaf-b, .sp-leaf-c, .sp-leaf-d { transform-box: fill-box; }
+/* 떡잎: 줄기와 만나는 안쪽 끝(16, 21.4 / 32)에서 펼쳐진다 */
+.sp-bud { transform-box: view-box; transform-origin: 50% 66.9%; }
+.sp-bud-g { opacity: 0; }
+.sp-leaf-a, .sp-leaf-c { transform-origin: 100% 100%; }
+.sp-leaf-b, .sp-leaf-d { transform-origin: 0% 100%; }
+.sprout[data-pending="true"] { opacity: 0; transition: none; }
+.sprout[data-play="true"] { transition: none; }
+.sprout[data-play="true"] .sp-stem { stroke-dasharray: 1; animation: sp-draw var(--seed-duration-d6) var(--seed-timing-function-enter) both; }
+.sprout[data-play="true"] .sp-bud:nth-of-type(1) { animation: sp-bud-in var(--seed-duration-d4) var(--seed-timing-function-enter-expressive) var(--seed-duration-d4) both; }
+.sprout[data-play="true"] .sp-bud:nth-of-type(2) { animation: sp-bud-in var(--seed-duration-d4) var(--seed-timing-function-enter-expressive) calc(var(--seed-duration-d4) + var(--seed-duration-d1)) both; }
+.sprout[data-play="true"] .sp-bud-g { animation: sp-bud-out var(--seed-duration-d3) var(--seed-timing-function-easing) calc(var(--seed-duration-d4) * 2) both; }
+.sprout[data-play="true"] .sp-leaf-a { animation: sp-pop var(--seed-duration-d5) var(--seed-timing-function-enter-expressive) calc(var(--seed-duration-d4) * 2) both; }
+.sprout[data-play="true"] .sp-leaf-b { animation: sp-pop var(--seed-duration-d5) var(--seed-timing-function-enter-expressive) calc(var(--seed-duration-d4) * 2 + var(--seed-duration-d1)) both; }
+.sprout[data-play="true"] .sp-leaf-c { animation: sp-pop var(--seed-duration-d5) var(--seed-timing-function-enter-expressive) calc(var(--seed-duration-d4) * 2 + var(--seed-duration-d1) * 2) both; }
+.sprout[data-play="true"] .sp-leaf-d { animation: sp-pop var(--seed-duration-d5) var(--seed-timing-function-enter-expressive) calc(var(--seed-duration-d4) * 2 + var(--seed-duration-d1) * 3) both; }
+/* #11 완성 새싹은 줄기 + 잎 375ms 한 번에 */
+.sprout[data-play="true"][data-mode="quick"] .sp-stem { animation-duration: var(--seed-duration-d3); }
+.sprout[data-play="true"][data-mode="quick"] .sp-leaf-a { animation-delay: var(--seed-duration-d2); }
+.sprout[data-play="true"][data-mode="quick"] .sp-leaf-b { animation-delay: calc(var(--seed-duration-d2) + var(--seed-duration-d1) * 0.5); }
+@keyframes sp-draw { from { stroke-dashoffset: 1; opacity: 0; } 1% { opacity: 1; } to { stroke-dashoffset: 0; opacity: 1; } }
+@keyframes sp-pop { from { transform: scale(0); opacity: 0; } 1% { opacity: 1; } }
+@keyframes sp-bud-in { from { transform: scale(0); } to { transform: scale(1); } }
+@keyframes sp-bud-out { from { opacity: 1; } to { opacity: 0; } }
+
+/* #8 today 요일 띠 — 새싹 머리 칸 x8 (모든 열 같은 높이 · 오늘 열만 그림) */
+.sprout-slot { display: grid; place-items: center; margin-bottom: calc(var(--seed-dimension-x1_5) * -1); width: var(--seed-dimension-x8); height: var(--seed-dimension-x8); }
+.sprout-slot .sprout { transition: opacity var(--seed-duration-d4) var(--seed-timing-function-exit); }
+.sprout-slot .sprout[data-hidden="true"] { opacity: 0; }
+
+/* #9 블록 끌기 — 들림 scale 1.04 + 그림자(끄는 동안 한 개만) · 놓을 수 있는 열 면이 한 단계 짙어짐 */
+.plan-block { transition: transform var(--seed-duration-d2) var(--seed-timing-function-pressed-scale), scale var(--seed-duration-d3) var(--seed-timing-function-pressed-scale), background var(--seed-duration-d3) var(--seed-timing-function-easing), border-color var(--seed-duration-d3) var(--seed-timing-function-easing), box-shadow var(--seed-duration-d3) var(--seed-timing-function-pressed-scale); }
+.plan-block[data-dragging="true"] { scale: 1.04; box-shadow: var(--seed-shadow-s2); opacity: 1; transition: scale var(--seed-duration-d3) var(--seed-timing-function-pressed-scale), box-shadow var(--seed-duration-d3) var(--seed-timing-function-pressed-scale); }
+.wg-col { transition: background var(--seed-duration-d3) var(--seed-timing-function-easing); }
+.wg-col[data-drop="can"] { background: var(--seed-color-palette-yellow-200); opacity: 1; }
+.wg-col[data-drop="ok"] { background: var(--seed-color-palette-yellow-300); box-shadow: none; }
+.wg-col[data-today="true"][data-drop="can"] { background: var(--seed-color-palette-yellow-300); }
+.wg-col[data-today="true"][data-drop="ok"] { background: var(--seed-color-palette-yellow-400); }
+
+/* #10 미루기 FLIP 사본 (FlipFly) — transform 만 움직인다 */
+.flip-fly { position: fixed; z-index: 100; margin: 0; pointer-events: none; }
+
+/* #11 주간 계획 완성 — 블록이 요일 순서 · 위에서 아래로 차곡차곡, 끝에 새싹 */
+.week-grid-wrap[data-celebrate="true"] .plan-block { animation: stack-in var(--seed-duration-d5) var(--seed-timing-function-enter-expressive) both; }
+@keyframes stack-in { from { opacity: 0; transform: translateY(calc(var(--seed-dimension-x1) * -6)) scale(0.94); } }
+/* 새싹 자리 (25.3 week-plan 새싹 자리 · 라운드 54) — 주간 요약(휴대폰 요일 띠 · 태블릿 요일 머리)에서 칸이 있는 가장 늦은 요일 열의 칸 더미 맨 위 칸 바로 위 · 열 가운데.
+   칸 더미 맨 뒤에 흐름대로 놓아(영역 높이는 고정이라 안 늘어남) 칸 수가 달라도 맨 위 칸을 따라간다. 아래 끝 = 맨 위 칸 윗면에서 x1(칸 사이 gap x0_5 + 아래 여백 x0_5). 크기: x8, 빈 공간이 모자라면 x6 */
+.stack-sprout { display: block; flex: none; width: var(--seed-dimension-x8); height: var(--seed-dimension-x8); margin: 0 0 var(--seed-dimension-x0_5); pointer-events: none; }
+.stack-sprout[data-size="x6"] { width: var(--seed-dimension-x6); height: var(--seed-dimension-x6); }
+.stack-sprout[data-size="x6"] .sprout-x8 { width: var(--seed-dimension-x6); height: var(--seed-dimension-x6); }
+.stack-s .cell { flex: none; }
+/* 「+n」 칸 높이를 글자 줄 높이 토큰(t1)으로 고정 — 숫자 줄 ~ 더미 최소 간격 계산이 토큰으로만 되게 한다 (이전: 부모 글자의 기본 줄 높이 19px) */
+.stack-s .more { flex: none; height: var(--seed-line-height-t1); line-height: var(--seed-line-height-t1); }
+/* 숫자 줄 아랫면 ~ 가장 높은 열 맨 위 칸 윗면 사이 최소 간격 = x6 + x1 (28). 이미 그 이상이면 원래 값(x1_5) 그대로 (새싹 유무와 관계없이 같은 높이 · 칸 수는 주 데이터가 정함)
+   더미 영역 높이 = x1 × 17 · 칸 n 개 높이 = (x3 + x0_5) × n − x0_5 (5 초과 열은 4칸 + 「+n」 한 칸 = 줄 높이 t1) · 숫자 줄과 더미 영역 사이 줄 간격 = 휴대폰 x1_5 · 태블릿 x0_5 */
+.week-strip[data-room="4"] .stack-s { margin-top: max(var(--seed-dimension-x1_5), calc(var(--seed-dimension-x6) + var(--seed-dimension-x1) - var(--seed-dimension-x1_5) - var(--seed-dimension-x1) * 17 + (var(--seed-dimension-x3) + var(--seed-dimension-x0_5)) * 4 - var(--seed-dimension-x0_5))); }
+.week-strip[data-room="5"] .stack-s { margin-top: max(var(--seed-dimension-x1_5), calc(var(--seed-dimension-x6) + var(--seed-dimension-x1) - var(--seed-dimension-x1_5) - var(--seed-dimension-x1) * 17 + (var(--seed-dimension-x3) + var(--seed-dimension-x0_5)) * 5 - var(--seed-dimension-x0_5))); }
+.week-strip[data-room="more"] .stack-s { margin-top: max(var(--seed-dimension-x1_5), calc(var(--seed-dimension-x6) + var(--seed-dimension-x1) - var(--seed-dimension-x1_5) - var(--seed-dimension-x1) * 17 + (var(--seed-dimension-x3) + var(--seed-dimension-x0_5)) * 4 + var(--seed-line-height-t1))); }
+.wg-head[data-room="4"] .stack-s { margin-top: max(var(--seed-dimension-x1_5), calc(var(--seed-dimension-x6) + var(--seed-dimension-x1) - var(--seed-dimension-x0_5) - var(--seed-dimension-x1) * 17 + (var(--seed-dimension-x3) + var(--seed-dimension-x0_5)) * 4 - var(--seed-dimension-x0_5))); }
+.wg-head[data-room="5"] .stack-s { margin-top: max(var(--seed-dimension-x1_5), calc(var(--seed-dimension-x6) + var(--seed-dimension-x1) - var(--seed-dimension-x0_5) - var(--seed-dimension-x1) * 17 + (var(--seed-dimension-x3) + var(--seed-dimension-x0_5)) * 5 - var(--seed-dimension-x0_5))); }
+.wg-head[data-room="more"] .stack-s { margin-top: max(var(--seed-dimension-x1_5), calc(var(--seed-dimension-x6) + var(--seed-dimension-x1) - var(--seed-dimension-x0_5) - var(--seed-dimension-x1) * 17 + (var(--seed-dimension-x3) + var(--seed-dimension-x0_5)) * 4 + var(--seed-line-height-t1))); }
+
+/* #13 review 열림 — 링 · 숫자 0 에서, 요일 열 차례, 새싹 */
+.meter[data-reveal="true"] .rng { animation: ring-fill calc(var(--seed-duration-d6) * 2) var(--seed-timing-function-easing) both; }
+@keyframes ring-fill { from { stroke-dashoffset: 100; } }
+.week-bars[data-play="true"] .wb-col > .stack { animation: bar-in var(--seed-duration-d5) var(--seed-timing-function-enter-expressive) both; }
+@keyframes bar-in { from { opacity: 0; transform: translateY(var(--seed-dimension-x2)); } }
+.meter-sprout { position: absolute; top: var(--seed-dimension-x3); right: var(--seed-dimension-x3); margin: 0; pointer-events: none; }
+.rv-meter { position: relative; }
+/* 좁은 화면(360)에서 48 새싹 상자가 글자 칸 상자와 겹쳐 25.3 대로 x8 로 줄인다 (rv-154) */
+@media (max-width: 380px) { .rv-meter .meter-sprout .sprout-x12 { width: var(--seed-dimension-x8); height: var(--seed-dimension-x8); } }
+
+/* #12 주 · 월 넘기기 — 바뀐 내용 영역이 넘긴 방향 옆에서 16px */
+[data-swap="next"] { animation: swap-next var(--seed-duration-d4) var(--seed-timing-function-enter) both; }
+[data-swap="prev"] { animation: swap-prev var(--seed-duration-d4) var(--seed-timing-function-enter) both; }
+@keyframes swap-next { from { opacity: 0; transform: translateX(calc(var(--seed-dimension-x1) * 4)); } }
+@keyframes swap-prev { from { opacity: 0; transform: translateX(calc(var(--seed-dimension-x1) * -4)); } }
+
+/* #14 저장 성공 — 회전이 100ms 에 사라지고 체크가 200ms 에 그려진다 (같은 자리 · 글자 · 크기 · 색은 그대로) */
+.seed-action-button[data-loading][data-success]::before { animation: btn-spin calc(var(--seed-duration-d6) * 3) linear infinite, mo-fade-out var(--seed-duration-d2) var(--seed-timing-function-easing) both; }
+.btn-check { flex: none; display: block; width: var(--seed-dimension-x4); height: var(--seed-dimension-x4); margin-inline-start: calc((var(--seed-dimension-x4) + var(--seed-dimension-x2)) * -1); margin-inline-end: var(--seed-dimension-x2); }
+.btn-check path { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; animation: btn-check-draw var(--seed-duration-d4) var(--seed-timing-function-enter) var(--seed-duration-d2) both; }
+@keyframes btn-check-draw { from { stroke-dashoffset: 1; opacity: 0; } 1% { opacity: 1; } to { stroke-dashoffset: 0; opacity: 1; } }
+
+/* #15 큰 3D 그림 등장 — 한 번 떠올라 멈춘다 */
+.state-art-img[data-play="true"] { animation: art-in var(--seed-duration-d6) var(--seed-timing-function-enter-expressive) var(--seed-duration-d2) both; }
+@keyframes art-in { from { opacity: 0; transform: translateY(var(--seed-dimension-x2)); } }
+
+/* prefers-reduced-motion: 15개 모두 연출 없이 끝 상태를 바로 (25.1) */
+@media (prefers-reduced-motion: reduce) {
+  .motion-page, .sk-ghost, [data-fadein="true"] > *, .stage-group, .row-collapse, [data-shake], .plus-one, .sprout *, .sprout, .sprout-ghost,
+  .week-bars .stack, .meter .rng, [data-swap], .btn-check path, .state-art-img, .week-grid-wrap[data-celebrate="true"] .plan-block { animation: none !important; }
+  .plus-one { display: none; }
+  .sp-cells i::after, .sprout-slot .sprout, .wg-col, .plan-block { transition: none !important; }
+  .plan-block[data-dragging="true"] { scale: 1; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}

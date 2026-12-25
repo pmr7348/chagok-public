@@ -1,0 +1,21 @@
+{
+  "projectId": "day-39a650",
+  "devPort": 5797,
+  "viewports": {
+    "mobile": {
+      "width": 360,
+      "height": 800
+    },
+    "tablet": {
+      "width": 820,
+      "height": 1180
+    }
+  },
+  "referenceSource": [
+    "uibowl",
+    "capture"
+  ],
+  "capture": {
+    "settleMs": 2000
+  }
+}

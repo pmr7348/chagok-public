@@ -1,0 +1,142 @@
+/* 목표 색 8가지 — 배정 순서 green → carrot → purple → teal → pink → lime → yellow → blue (design-rules 5절). 목표마다 -200(배지 면) · -700(테두리 · 링 · 점) · -800(채움 · 체크 · 흰 글자).
+   청록 · 분홍 · 연두는 SEED 밖 색이라 src/styles/brand.css 의 --op-goal-* 변수로만 쓴다. 색만으로 구별하지 않고 아이콘 + 이름을 함께 둔다 */
+
+/* 1 green · 초록 */
+.g-1.gu-soft { background: var(--seed-color-palette-green-200); }
+.g-1.glyph-badge.gu-ink { color: var(--seed-color-palette-green-800); }
+.g-1.glyph-badge.gu-tint { --tint: var(--seed-color-palette-green-400); }
+.g-1.goal-check i { border-color: var(--seed-color-palette-green-800); }
+.g-1.goal-check i[data-on="true"] { background: var(--seed-color-palette-green-800); }
+.g-1.meter .rng { stroke: var(--seed-color-palette-green-700); }
+.g-1.cell[data-state="done"] { background: var(--seed-color-palette-green-800); border-color: var(--seed-color-palette-green-800); }
+.g-1.cell[data-state="planned"] { border-color: var(--seed-color-palette-green-700); background: var(--seed-color-palette-gray-00); }
+.mg-dots .g-1[data-state="done"] { background: var(--seed-color-palette-green-800); border-color: var(--seed-color-palette-green-800); }
+.mg-dots .g-1[data-state="planned"] { border-color: var(--seed-color-palette-green-700); background: var(--seed-color-palette-gray-00); }
+.g-1.plan-block { border-color: var(--seed-color-palette-green-700); background: var(--seed-color-palette-green-200); }
+.g-1.plan-block[data-state="done"] { background: var(--seed-color-palette-green-800); border-color: var(--seed-color-palette-green-800); color: var(--seed-color-palette-gray-00); }
+.g-1 .swatch { background: var(--seed-color-palette-green-700); }
+
+/* 2 carrot · 주황 */
+.g-2.gu-soft { background: var(--seed-color-palette-carrot-200); }
+.g-2.glyph-badge.gu-ink { color: var(--seed-color-palette-carrot-800); }
+.g-2.glyph-badge.gu-tint { --tint: var(--seed-color-palette-carrot-400); }
+.g-2.goal-check i { border-color: var(--seed-color-palette-carrot-800); }
+.g-2.goal-check i[data-on="true"] { background: var(--seed-color-palette-carrot-800); }
+.g-2.meter .rng { stroke: var(--seed-color-palette-carrot-700); }
+.g-2.cell[data-state="done"] { background: var(--seed-color-palette-carrot-800); border-color: var(--seed-color-palette-carrot-800); }
+.g-2.cell[data-state="planned"] { border-color: var(--seed-color-palette-carrot-700); background: var(--seed-color-palette-gray-00); }
+.mg-dots .g-2[data-state="done"] { background: var(--seed-color-palette-carrot-800); border-color: var(--seed-color-palette-carrot-800); }
+.mg-dots .g-2[data-state="planned"] { border-color: var(--seed-color-palette-carrot-700); background: var(--seed-color-palette-gray-00); }
+.g-2.plan-block { border-color: var(--seed-color-palette-carrot-700); background: var(--seed-color-palette-carrot-200); }
+.g-2.plan-block[data-state="done"] { background: var(--seed-color-palette-carrot-800); border-color: var(--seed-color-palette-carrot-800); color: var(--seed-color-palette-gray-00); }
+.g-2 .swatch { background: var(--seed-color-palette-carrot-700); }
+
+/* 3 purple · 보라 */
+.g-3.gu-soft { background: var(--seed-color-palette-purple-200); }
+.g-3.glyph-badge.gu-ink { color: var(--seed-color-palette-purple-800); }
+.g-3.glyph-badge.gu-tint { --tint: var(--seed-color-palette-purple-400); }
+.g-3.goal-check i { border-color: var(--seed-color-palette-purple-800); }
+.g-3.goal-check i[data-on="true"] { background: var(--seed-color-palette-purple-800); }
+.g-3.meter .rng { stroke: var(--seed-color-palette-purple-700); }
+.g-3.cell[data-state="done"] { background: var(--seed-color-palette-purple-800); border-color: var(--seed-color-palette-purple-800); }
+.g-3.cell[data-state="planned"] { border-color: var(--seed-color-palette-purple-700); background: var(--seed-color-palette-gray-00); }
+.mg-dots .g-3[data-state="done"] { background: var(--seed-color-palette-purple-800); border-color: var(--seed-color-palette-purple-800); }
+.mg-dots .g-3[data-state="planned"] { border-color: var(--seed-color-palette-purple-700); background: var(--seed-color-palette-gray-00); }
+.g-3.plan-block { border-color: var(--seed-color-palette-purple-700); background: var(--seed-color-palette-purple-200); }
+.g-3.plan-block[data-state="done"] { background: var(--seed-color-palette-purple-800); border-color: var(--seed-color-palette-purple-800); color: var(--seed-color-palette-gray-00); }
+.g-3 .swatch { background: var(--seed-color-palette-purple-700); }
+
+/* 4 teal · 청록 */
+.g-4.gu-soft { background: var(--op-goal-teal-200); }
+.g-4.glyph-badge.gu-ink { color: var(--op-goal-teal-800); }
+.g-4.glyph-badge.gu-tint { --tint: color-mix(in srgb, var(--op-goal-teal-700) 45%, var(--op-goal-teal-200)); }
+.g-4.goal-check i { border-color: var(--op-goal-teal-800); }
+.g-4.goal-check i[data-on="true"] { background: var(--op-goal-teal-800); }
+.g-4.meter .rng { stroke: var(--op-goal-teal-700); }
+.g-4.cell[data-state="done"] { background: var(--op-goal-teal-800); border-color: var(--op-goal-teal-800); }
+.g-4.cell[data-state="planned"] { border-color: var(--op-goal-teal-700); background: var(--seed-color-palette-gray-00); }
+.mg-dots .g-4[data-state="done"] { background: var(--op-goal-teal-800); border-color: var(--op-goal-teal-800); }
+.mg-dots .g-4[data-state="planned"] { border-color: var(--op-goal-teal-700); background: var(--seed-color-palette-gray-00); }
+.g-4.plan-block { border-color: var(--op-goal-teal-700); background: var(--op-goal-teal-200); }
+.g-4.plan-block[data-state="done"] { background: var(--op-goal-teal-800); border-color: var(--op-goal-teal-800); color: var(--seed-color-palette-gray-00); }
+.g-4 .swatch { background: var(--op-goal-teal-700); }
+
+/* 5 pink · 분홍 */
+.g-5.gu-soft { background: var(--op-goal-pink-200); }
+.g-5.glyph-badge.gu-ink { color: var(--op-goal-pink-800); }
+.g-5.glyph-badge.gu-tint { --tint: color-mix(in srgb, var(--op-goal-pink-700) 45%, var(--op-goal-pink-200)); }
+.g-5.goal-check i { border-color: var(--op-goal-pink-800); }
+.g-5.goal-check i[data-on="true"] { background: var(--op-goal-pink-800); }
+.g-5.meter .rng { stroke: var(--op-goal-pink-700); }
+.g-5.cell[data-state="done"] { background: var(--op-goal-pink-800); border-color: var(--op-goal-pink-800); }
+.g-5.cell[data-state="planned"] { border-color: var(--op-goal-pink-700); background: var(--seed-color-palette-gray-00); }
+.mg-dots .g-5[data-state="done"] { background: var(--op-goal-pink-800); border-color: var(--op-goal-pink-800); }
+.mg-dots .g-5[data-state="planned"] { border-color: var(--op-goal-pink-700); background: var(--seed-color-palette-gray-00); }
+.g-5.plan-block { border-color: var(--op-goal-pink-700); background: var(--op-goal-pink-200); }
+.g-5.plan-block[data-state="done"] { background: var(--op-goal-pink-800); border-color: var(--op-goal-pink-800); color: var(--seed-color-palette-gray-00); }
+.g-5 .swatch { background: var(--op-goal-pink-700); }
+
+/* 6 lime · 연두 */
+.g-6.gu-soft { background: var(--op-goal-lime-200); }
+.g-6.glyph-badge.gu-ink { color: var(--op-goal-lime-800); }
+.g-6.glyph-badge.gu-tint { --tint: color-mix(in srgb, var(--op-goal-lime-700) 45%, var(--op-goal-lime-200)); }
+.g-6.goal-check i { border-color: var(--op-goal-lime-800); }
+.g-6.goal-check i[data-on="true"] { background: var(--op-goal-lime-800); }
+.g-6.meter .rng { stroke: var(--op-goal-lime-700); }
+.g-6.cell[data-state="done"] { background: var(--op-goal-lime-800); border-color: var(--op-goal-lime-800); }
+.g-6.cell[data-state="planned"] { border-color: var(--op-goal-lime-700); background: var(--seed-color-palette-gray-00); }
+.mg-dots .g-6[data-state="done"] { background: var(--op-goal-lime-800); border-color: var(--op-goal-lime-800); }
+.mg-dots .g-6[data-state="planned"] { border-color: var(--op-goal-lime-700); background: var(--seed-color-palette-gray-00); }
+.g-6.plan-block { border-color: var(--op-goal-lime-700); background: var(--op-goal-lime-200); }
+.g-6.plan-block[data-state="done"] { background: var(--op-goal-lime-800); border-color: var(--op-goal-lime-800); color: var(--seed-color-palette-gray-00); }
+.g-6 .swatch { background: var(--op-goal-lime-700); }
+
+/* 7 yellow · 노랑 */
+.g-7.gu-soft { background: var(--seed-color-palette-yellow-200); }
+.g-7.glyph-badge.gu-ink { color: var(--seed-color-palette-yellow-800); }
+.g-7.glyph-badge.gu-tint { --tint: var(--seed-color-palette-yellow-400); }
+.g-7.goal-check i { border-color: var(--seed-color-palette-yellow-800); }
+.g-7.goal-check i[data-on="true"] { background: var(--seed-color-palette-yellow-800); }
+.g-7.meter .rng { stroke: var(--seed-color-palette-yellow-700); }
+.g-7.cell[data-state="done"] { background: var(--seed-color-palette-yellow-800); border-color: var(--seed-color-palette-yellow-800); }
+.g-7.cell[data-state="planned"] { border-color: var(--seed-color-palette-yellow-700); background: var(--seed-color-palette-gray-00); }
+.mg-dots .g-7[data-state="done"] { background: var(--seed-color-palette-yellow-800); border-color: var(--seed-color-palette-yellow-800); }
+.mg-dots .g-7[data-state="planned"] { border-color: var(--seed-color-palette-yellow-700); background: var(--seed-color-palette-gray-00); }
+.g-7.plan-block { border-color: var(--seed-color-palette-yellow-700); background: var(--seed-color-palette-yellow-200); }
+.g-7.plan-block[data-state="done"] { background: var(--seed-color-palette-yellow-800); border-color: var(--seed-color-palette-yellow-800); color: var(--seed-color-palette-gray-00); }
+.g-7 .swatch { background: var(--seed-color-palette-yellow-700); }
+
+/* 8 blue · 파랑 */
+.g-8.gu-soft { background: var(--seed-color-palette-blue-200); }
+.g-8.glyph-badge.gu-ink { color: var(--seed-color-palette-blue-800); }
+.g-8.glyph-badge.gu-tint { --tint: var(--seed-color-palette-blue-400); }
+.g-8.goal-check i { border-color: var(--seed-color-palette-blue-800); }
+.g-8.goal-check i[data-on="true"] { background: var(--seed-color-palette-blue-800); }
+.g-8.meter .rng { stroke: var(--seed-color-palette-blue-700); }
+.g-8.cell[data-state="done"] { background: var(--seed-color-palette-blue-800); border-color: var(--seed-color-palette-blue-800); }
+.g-8.cell[data-state="planned"] { border-color: var(--seed-color-palette-blue-700); background: var(--seed-color-palette-gray-00); }
+.mg-dots .g-8[data-state="done"] { background: var(--seed-color-palette-blue-800); border-color: var(--seed-color-palette-blue-800); }
+.mg-dots .g-8[data-state="planned"] { border-color: var(--seed-color-palette-blue-700); background: var(--seed-color-palette-gray-00); }
+.g-8.plan-block { border-color: var(--seed-color-palette-blue-700); background: var(--seed-color-palette-blue-200); }
+.g-8.plan-block[data-state="done"] { background: var(--seed-color-palette-blue-800); border-color: var(--seed-color-palette-blue-800); color: var(--seed-color-palette-gray-00); }
+.g-8 .swatch { background: var(--seed-color-palette-blue-700); }
+
+/* 놓침은 목표 색이 아니라 따뜻한 중립(yellow-700 점선 + yellow-200 면) — 목표 색보다 뒤에 둔다 */
+.plan-block[data-state="missed"], .plan-block[data-state][data-state="missed"] { background: var(--seed-color-palette-yellow-200); border-color: var(--seed-color-palette-yellow-700); border-style: dashed; }
+.cell[data-state="missed"] { background: var(--seed-color-palette-yellow-200); border-color: var(--seed-color-palette-yellow-700); border-style: dashed; }
+.stack-s .cell[data-state="missed"], .mg-dots .cell[data-state="missed"] { border-style: solid; background: repeating-linear-gradient(135deg, var(--seed-color-palette-yellow-700) 0 var(--seed-dimension-x0_5), var(--seed-color-palette-yellow-200) var(--seed-dimension-x0_5) var(--seed-dimension-x1)); }
+
+/* ═══ 수정 라운드 32 — 분야 칩 줄 (design-rules 24.3 ①②) ═══ */
+.cat-chips { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--seed-dimension-x1); }
+.cat-chip { min-height: var(--seed-dimension-x13); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--seed-dimension-x1); padding: var(--seed-dimension-x2) 0; border-radius: var(--seed-radius-r3); border: calc(var(--seed-dimension-x0_5) / 2) solid var(--seed-color-palette-yellow-300); background: var(--seed-color-palette-gray-00); color: var(--seed-color-fg-neutral); font-size: var(--seed-font-size-t3); line-height: var(--seed-line-height-t3); font-weight: var(--seed-font-weight-medium); white-space: nowrap; }
+.cat-chip .glyph { color: var(--seed-color-fg-neutral); --tint: var(--seed-color-palette-yellow-300); }
+.cat-chip[aria-checked="true"] { background: var(--seed-color-palette-yellow-200); border-color: var(--seed-color-palette-yellow-800); font-weight: var(--seed-font-weight-bold); }
+.cat-chip[aria-checked="true"] .glyph { --tint: var(--seed-color-palette-gray-00); }
+.cat-chip:active { transform: scale(0.96); }
+.cat-chip:focus-visible { outline: var(--seed-dimension-x0_5) solid var(--seed-color-palette-carrot-1000); outline-offset: var(--seed-dimension-x0_5); }
+.cat-note { display: flex; align-items: flex-start; gap: var(--seed-dimension-x1); margin-top: var(--seed-dimension-x2); font-size: var(--seed-font-size-t3); line-height: var(--seed-line-height-t3); font-weight: var(--seed-font-weight-medium); color: var(--seed-color-fg-critical); word-break: keep-all; }
+.cat-note .glyph { color: var(--seed-color-palette-red-800); --tint: var(--seed-color-palette-red-200); }
+.cat-note .glyph-wrap { flex: none; margin-top: calc(var(--seed-dimension-x0_5) / 2); }
+.gd-category { color: var(--seed-color-fg-neutral-muted); font-size: var(--seed-font-size-t3); line-height: var(--seed-line-height-t3); font-weight: var(--seed-font-weight-medium); white-space: nowrap; }
+.gc-meta { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--seed-dimension-x1); word-break: keep-all; }
+.gc-dot { flex: none; width: calc(var(--seed-dimension-x0_5) * 1.5); height: calc(var(--seed-dimension-x0_5) * 1.5); border-radius: var(--seed-radius-full); background: var(--seed-color-fg-neutral-muted); }

@@ -1,0 +1,22 @@
+{
+  "script": "check-phase",
+  "gate": "status",
+  "verdict": "FAIL",
+  "exitCode": 1,
+  "passed": 5,
+  "total": 6,
+  "failed": [
+    {
+      "label": "G5 👤 G5 승인 기록",
+      "errors": [
+        "승인 뒤 G5 산출물이 바뀜 — 다시 /approve G5",
+        "바뀐 파일: design/05-review/review.json — 내용 변경",
+        "바뀐 파일: design/04-build/captures/index.json — 내용 변경"
+      ]
+    }
+  ],
+  "waiting": [],
+  "held": [],
+  "unverified": 0,
+  "at": "2026-12-24T22:58:24+09:00"
+}

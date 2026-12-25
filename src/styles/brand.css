@@ -1,0 +1,13 @@
+/* 프로젝트 색 변수 — SEED 팔레트에 없는 목표 색 3가지(청록 · 분홍 · 연두)의 -200 · -700 · -800.
+   값 근거 · 대비는 design-rules 5절. 이 파일에서만 정의하고 다른 파일은 var(--op-goal-…) 로만 쓴다 (design/stack.json projectVars) */
+:root {
+  --op-goal-teal-200: #d8f2fb;
+  --op-goal-teal-700: #0089b6;
+  --op-goal-teal-800: #006d92;
+  --op-goal-pink-200: #ffe8f3;
+  --op-goal-pink-700: #d34d93;
+  --op-goal-pink-800: #b03577;
+  --op-goal-lime-200: #e8f1db;
+  --op-goal-lime-700: #638b34;
+  --op-goal-lime-800: #506e2c;
+}

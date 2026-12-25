@@ -1,0 +1,76 @@
+/* A안 · 종이 상자 테마 — SEED 시맨틱 변수를 팔레트로 다시 연결 (design-rules 5절). 시트 · 다이얼로그가 portal 로 body 에 붙으므로 :root 에 둔다.
+   SEED 의 :root[data-seed-color-mode="light-only"](0,2,0) 이 :root(0,1,0) 재정의를 덮으므로 속성 선택자를 더해 우선순위를 (0,3,0) 으로 올린다 */
+:root,
+:root[data-seed-color-mode],
+:root[data-seed-color-mode][data-seed-user-color-scheme] {
+  --seed-color-bg-layer-basement: var(--seed-color-palette-yellow-100);
+  --seed-color-bg-layer-default: var(--seed-color-palette-gray-00);
+  --seed-color-fg-neutral: var(--seed-color-palette-yellow-900); /* 글자 2순위 — 본문 · 항목 이름 · 카드 제목 · 섹션 제목 (제목 · 핵심 숫자 · 주 버튼 글만 carrot-1000, 5절) */
+  --seed-color-fg-neutral-muted: var(--seed-color-palette-yellow-800);
+  --seed-color-fg-neutral-subtle: var(--seed-color-palette-yellow-800);
+  --seed-color-fg-brand: var(--seed-color-palette-carrot-1000);
+  --seed-color-fg-critical: var(--seed-color-palette-red-800);
+  --seed-color-bg-brand-solid: var(--seed-color-palette-carrot-1000);
+  --seed-color-bg-brand-solid-pressed: var(--seed-color-palette-yellow-800);
+  --seed-color-bg-neutral-weak: var(--seed-color-palette-yellow-200);
+  --seed-color-bg-neutral-weak-alpha: var(--seed-color-palette-yellow-200);
+  --seed-color-stroke-neutral-muted: var(--seed-color-palette-yellow-800);
+  --tint: var(--seed-color-palette-yellow-300);
+}
+html { font-family: var(--seed-font-family); text-rendering: optimizeLegibility; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--seed-color-bg-layer-basement);
+  color: var(--seed-color-fg-neutral);
+  font-family: var(--seed-font-family);
+  -webkit-font-smoothing: antialiased;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+*, *::before, *::after { box-sizing: border-box; word-break: keep-all; overflow-wrap: break-word; }
+h1, h2, p, ul, dl, dd { margin: 0; padding: 0; }
+ul { list-style: none; }
+button { font: inherit; color: inherit; }
+:where(button:not([class*="seed-"])) { cursor: pointer; background: none; border: 0; padding: 0; }
+.num { font-variant-numeric: tabular-nums; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* 모션 — 값은 모두 SEED duration · timing-function 토큰 (design-rules 10절) */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+body { text-wrap: pretty; }
+
+/* ── SEED 부품 변수 재연결 (design-rules 14절 예외 목록 · 해당 부품 범위에서만) ── */
+/* 탭(SegmentedControl) 선택 = 선 없는 밝은 알약 (1.1) */
+.seed-segmented-control__indicator { box-shadow: none; background-color: var(--seed-color-palette-gray-00); }
+.seed-segmented-control__item { white-space: nowrap; min-width: 0; padding-inline: var(--seed-dimension-x4); }
+.seed-segmented-control__item:is(:checked, [data-checked]) { color: var(--seed-color-palette-carrot-1000); }
+/* 토스트 — 짙은 갈색 면 + 크림 글자 + 행동 글자 yellow-300 (11.3) */
+.seed-snackbar__root {
+  --seed-color-bg-neutral-inverted: var(--seed-color-palette-carrot-1000);
+  --seed-color-fg-neutral-inverted: var(--seed-color-palette-yellow-100);
+  --seed-color-fg-brand: var(--seed-color-palette-yellow-300);
+  border-radius: var(--seed-radius-r4);
+}
+.seed-snackbar__actionButton { min-height: var(--seed-dimension-x12); }
+.seed-snackbar__actionButton::after { min-height: var(--seed-dimension-x12); inset-inline: calc(var(--seed-dimension-x3) * -1); }
+/* 입력칸 — 1px yellow-700 · 입력 중 2px carrot-1000 · 오류 red-800 (11.4) */
+.seed-text-input__root {
+  --seed-color-stroke-neutral-weak: var(--seed-color-palette-yellow-700);
+  --seed-color-stroke-neutral-contrast: var(--seed-color-palette-carrot-1000);
+  --seed-color-stroke-critical-solid: var(--seed-color-palette-red-800);
+  background: var(--seed-color-palette-gray-00);
+}
+/* 달력 선택색 — 크림 면 + 1px carrot-1000 + 굵은 carrot-1000 글자 (11.4) */
+.seed-date-picker__root {
+  --seed-color-bg-neutral-inverted: var(--seed-color-palette-yellow-200);
+  --seed-color-fg-neutral-inverted: var(--seed-color-palette-carrot-1000);
+}
+/* rv-50 선택 원은 시작 · 끝에만 — 사이 날짜는 SEED 가 칠하는 범위 면만 */
+.seed-date-picker__dateButton:is([data-range-start], [data-range-end]):is([aria-selected="true"], [data-selected])::before { box-shadow: inset 0 0 0 calc(var(--seed-dimension-x0_5) / 2) var(--seed-color-palette-carrot-1000); }
+.seed-date-picker__dateButton:is([data-range-start], [data-range-end]):is([aria-selected="true"], [data-selected]) { font-weight: var(--seed-font-weight-bold); }
+/* rv-62 위험 행동 버튼 면 — criticalSolid 버튼 범위에서만 SEED 변수를 빨강 800 · 900 으로 다시 연결 (design-rules 5절 · 14절). 다른 부품의 critical 색은 그대로 */
+.seed-action-button--variant_criticalSolid { --seed-color-bg-critical-solid: var(--seed-color-palette-red-800); --seed-color-bg-critical-solid-pressed: var(--seed-color-palette-red-900); }

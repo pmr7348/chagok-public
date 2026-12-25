@@ -1,0 +1,2057 @@
+{
+  "codeHash": "sha256:54aadb834b88fc01434af2b20cd923c32481fec9783d662b9c866e82b610b4a9",
+  "capturedAt": "2026-12-24T17:48:29.798Z",
+  "viewports": {
+    "mobile": {
+      "width": 360,
+      "height": 800
+    },
+    "tablet": {
+      "width": 820,
+      "height": 1180
+    }
+  },
+  "baseUrl": "http://localhost:5797",
+  "captures": [
+    {
+      "screen": "start",
+      "state": "default",
+      "url": "/start?state=default",
+      "file": "design/04-build/captures/start--default@mobile.png",
+      "viewport": "mobile",
+      "motion": "reduce"
+    },
+    {
+      "screen": "start",
+      "state": "default",
+      "overlay": "terms-sheet",
+      "kind": "sheet",
+      "url": "/start?state=default",
+      "file": "design/04-build/captures/start--default--terms-sheet@mobile.png",
+      "viewport": "mobile",
+      "motion": "reduce"
+    },
+    {
+      "screen": "start",
+      "state": "default",
+      "url": "/start?state=default",
+      "file": "design/04-build/captures/start--default@tablet.png",
+      "viewport": "tablet",
+      "motion": "reduce"
+    },
+    {
+      "screen": "start",
+      "state": "default",
+      "overlay": "terms-sheet",
+      "kind": "sheet",
+      "url": "/start?state=default",
+      "file": "design/04-build/captures/start--default--terms-sheet@tablet.png",
+      "viewport": "tablet",
+      "motion": "reduce"
+    },
+    {
+      "screen": "start",
+      "state": "loading",
+      "url": "/start?state=loading",
+      "file": "design/04-build/captures/start--loading@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "start",
+      "state": "loading",
+      "url": "/start?state=loading",
+      "file": "design/04-build/captures/start--loading@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "start",
+      "state": "error",
+      "url": "/start?state=error",
+      "file": "design/04-build/captures/start--error@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "start",
+      "state": "error",
+      "url": "/start?state=error",
+      "file": "design/04-build/captures/start--error@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "start",
+      "state": "save-error",
+      "url": "/start?state=save-error",
+      "file": "design/04-build/captures/start--save-error@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "start",
+      "state": "save-error",
+      "url": "/start?state=save-error",
+      "file": "design/04-build/captures/start--save-error@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "start",
+      "state": "goal-select",
+      "url": "/start?state=goal-select",
+      "file": "design/04-build/captures/start--goal-select@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "start",
+      "state": "goal-select",
+      "url": "/start?state=goal-select",
+      "file": "design/04-build/captures/start--goal-select@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "start",
+      "state": "goal-select-filtered",
+      "url": "/start?state=goal-select-filtered",
+      "file": "design/04-build/captures/start--goal-select-filtered@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "start",
+      "state": "goal-select-filtered",
+      "url": "/start?state=goal-select-filtered",
+      "file": "design/04-build/captures/start--goal-select-filtered@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "start",
+      "state": "goal-select-direct",
+      "url": "/start?state=goal-select-direct",
+      "file": "design/04-build/captures/start--goal-select-direct@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "start",
+      "state": "goal-select-direct",
+      "overlay": "category-picker",
+      "kind": "popover",
+      "url": "/start?state=goal-select-direct",
+      "file": "design/04-build/captures/start--goal-select-direct--category-picker@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "start",
+      "state": "goal-select-direct",
+      "overlay": "category-required-picker",
+      "kind": "popover",
+      "url": "/start?state=goal-select-direct",
+      "file": "design/04-build/captures/start--goal-select-direct--category-required-picker@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "start",
+      "state": "goal-select-direct",
+      "url": "/start?state=goal-select-direct",
+      "file": "design/04-build/captures/start--goal-select-direct@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "start",
+      "state": "goal-select-direct",
+      "overlay": "category-picker",
+      "kind": "popover",
+      "url": "/start?state=goal-select-direct",
+      "file": "design/04-build/captures/start--goal-select-direct--category-picker@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "start",
+      "state": "goal-select-direct",
+      "overlay": "category-required-picker",
+      "kind": "popover",
+      "url": "/start?state=goal-select-direct",
+      "file": "design/04-build/captures/start--goal-select-direct--category-required-picker@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "start",
+      "state": "period",
+      "url": "/start?state=period",
+      "file": "design/04-build/captures/start--period@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "start",
+      "state": "period",
+      "overlay": "period-calendar",
+      "kind": "sheet",
+      "url": "/start?state=period",
+      "file": "design/04-build/captures/start--period--period-calendar@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "start",
+      "state": "period",
+      "url": "/start?state=period",
+      "file": "design/04-build/captures/start--period@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "start",
+      "state": "period",
+      "overlay": "period-calendar",
+      "kind": "sheet",
+      "url": "/start?state=period",
+      "file": "design/04-build/captures/start--period--period-calendar@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "start",
+      "state": "sub-goals",
+      "url": "/start?state=sub-goals",
+      "file": "design/04-build/captures/start--sub-goals@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "start",
+      "state": "sub-goals",
+      "url": "/start?state=sub-goals",
+      "file": "design/04-build/captures/start--sub-goals@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "start",
+      "state": "sub-goals-custom",
+      "url": "/start?state=sub-goals-custom",
+      "file": "design/04-build/captures/start--sub-goals-custom@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "start",
+      "state": "sub-goals-custom",
+      "url": "/start?state=sub-goals-custom",
+      "file": "design/04-build/captures/start--sub-goals-custom@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "start",
+      "state": "checklists",
+      "url": "/start?state=checklists",
+      "file": "design/04-build/captures/start--checklists@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "start",
+      "state": "checklists",
+      "url": "/start?state=checklists",
+      "file": "design/04-build/captures/start--checklists@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "start",
+      "state": "checklists-custom",
+      "url": "/start?state=checklists-custom",
+      "file": "design/04-build/captures/start--checklists-custom@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "start",
+      "state": "checklists-custom",
+      "url": "/start?state=checklists-custom",
+      "file": "design/04-build/captures/start--checklists-custom@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "start",
+      "state": "week-days",
+      "url": "/start?state=week-days",
+      "file": "design/04-build/captures/start--week-days@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "start",
+      "state": "week-days",
+      "url": "/start?state=week-days",
+      "file": "design/04-build/captures/start--week-days@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "start",
+      "state": "week-days-late",
+      "url": "/start?state=week-days-late",
+      "file": "design/04-build/captures/start--week-days-late@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "start",
+      "state": "week-days-late",
+      "url": "/start?state=week-days-late",
+      "file": "design/04-build/captures/start--week-days-late@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "start",
+      "state": "summary",
+      "url": "/start?state=summary",
+      "file": "design/04-build/captures/start--summary@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "start",
+      "state": "summary",
+      "url": "/start?state=summary",
+      "file": "design/04-build/captures/start--summary@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "today",
+      "state": "default",
+      "url": "/today?state=default",
+      "file": "design/04-build/captures/today--default@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "today",
+      "state": "default",
+      "overlay": "save-failed-toast",
+      "kind": "toast",
+      "url": "/today?state=default",
+      "file": "design/04-build/captures/today--default--save-failed-toast@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "today",
+      "state": "default",
+      "url": "/today?state=default",
+      "file": "design/04-build/captures/today--default@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "today",
+      "state": "default",
+      "overlay": "save-failed-toast",
+      "kind": "toast",
+      "url": "/today?state=default",
+      "file": "design/04-build/captures/today--default--save-failed-toast@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "today",
+      "state": "loading",
+      "url": "/today?state=loading",
+      "file": "design/04-build/captures/today--loading@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "today",
+      "state": "loading",
+      "url": "/today?state=loading",
+      "file": "design/04-build/captures/today--loading@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "today",
+      "state": "not-started",
+      "url": "/today?state=not-started",
+      "file": "design/04-build/captures/today--not-started@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "today",
+      "state": "not-started",
+      "url": "/today?state=not-started",
+      "file": "design/04-build/captures/today--not-started@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "today",
+      "state": "empty",
+      "url": "/today?state=empty",
+      "file": "design/04-build/captures/today--empty@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "today",
+      "state": "empty",
+      "url": "/today?state=empty",
+      "file": "design/04-build/captures/today--empty@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "today",
+      "state": "error",
+      "url": "/today?state=error",
+      "file": "design/04-build/captures/today--error@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "today",
+      "state": "error",
+      "url": "/today?state=error",
+      "file": "design/04-build/captures/today--error@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "today",
+      "state": "missed",
+      "url": "/today?state=missed",
+      "file": "design/04-build/captures/today--missed@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "today",
+      "state": "missed",
+      "overlay": "reschedule-sheet",
+      "kind": "sheet",
+      "url": "/today?state=missed",
+      "file": "design/04-build/captures/today--missed--reschedule-sheet@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "today",
+      "state": "missed",
+      "overlay": "moved-toast",
+      "kind": "toast",
+      "url": "/today?state=missed",
+      "file": "design/04-build/captures/today--missed--moved-toast@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "today",
+      "state": "missed",
+      "overlay": "save-failed-toast",
+      "kind": "toast",
+      "url": "/today?state=missed",
+      "file": "design/04-build/captures/today--missed--save-failed-toast@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "today",
+      "state": "missed",
+      "overlay": "next-week-toast",
+      "kind": "toast",
+      "url": "/today?state=missed",
+      "file": "design/04-build/captures/today--missed--next-week-toast@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "today",
+      "state": "missed",
+      "url": "/today?state=missed",
+      "file": "design/04-build/captures/today--missed@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "today",
+      "state": "missed",
+      "overlay": "reschedule-sheet",
+      "kind": "sheet",
+      "url": "/today?state=missed",
+      "file": "design/04-build/captures/today--missed--reschedule-sheet@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "today",
+      "state": "missed",
+      "overlay": "moved-toast",
+      "kind": "toast",
+      "url": "/today?state=missed",
+      "file": "design/04-build/captures/today--missed--moved-toast@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "today",
+      "state": "missed",
+      "overlay": "save-failed-toast",
+      "kind": "toast",
+      "url": "/today?state=missed",
+      "file": "design/04-build/captures/today--missed--save-failed-toast@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "today",
+      "state": "missed",
+      "overlay": "next-week-toast",
+      "kind": "toast",
+      "url": "/today?state=missed",
+      "file": "design/04-build/captures/today--missed--next-week-toast@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "today",
+      "state": "past-day",
+      "url": "/today?state=past-day",
+      "file": "design/04-build/captures/today--past-day@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "today",
+      "state": "past-day",
+      "overlay": "save-failed-toast",
+      "kind": "toast",
+      "url": "/today?state=past-day",
+      "file": "design/04-build/captures/today--past-day--save-failed-toast@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "today",
+      "state": "past-day",
+      "url": "/today?state=past-day",
+      "file": "design/04-build/captures/today--past-day@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "today",
+      "state": "past-day",
+      "overlay": "save-failed-toast",
+      "kind": "toast",
+      "url": "/today?state=past-day",
+      "file": "design/04-build/captures/today--past-day--save-failed-toast@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "today",
+      "state": "past-week-day",
+      "url": "/today?state=past-week-day",
+      "file": "design/04-build/captures/today--past-week-day@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "today",
+      "state": "past-week-day",
+      "overlay": "save-failed-toast",
+      "kind": "toast",
+      "url": "/today?state=past-week-day",
+      "file": "design/04-build/captures/today--past-week-day--save-failed-toast@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "today",
+      "state": "past-week-day",
+      "url": "/today?state=past-week-day",
+      "file": "design/04-build/captures/today--past-week-day@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "today",
+      "state": "past-week-day",
+      "overlay": "save-failed-toast",
+      "kind": "toast",
+      "url": "/today?state=past-week-day",
+      "file": "design/04-build/captures/today--past-week-day--save-failed-toast@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "today",
+      "state": "future-day",
+      "url": "/today?state=future-day",
+      "file": "design/04-build/captures/today--future-day@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "today",
+      "state": "future-day",
+      "url": "/today?state=future-day",
+      "file": "design/04-build/captures/today--future-day@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "today",
+      "state": "all-done",
+      "url": "/today?state=all-done",
+      "file": "design/04-build/captures/today--all-done@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "today",
+      "state": "all-done",
+      "url": "/today?state=all-done",
+      "file": "design/04-build/captures/today--all-done@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "week-plan",
+      "state": "default",
+      "url": "/week-plan?state=default",
+      "file": "design/04-build/captures/week-plan--default@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "week-plan",
+      "state": "default",
+      "overlay": "place-sheet",
+      "kind": "sheet",
+      "url": "/week-plan?state=default",
+      "file": "design/04-build/captures/week-plan--default--place-sheet@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "week-plan",
+      "state": "default",
+      "overlay": "item-edit-sheet",
+      "kind": "sheet",
+      "url": "/week-plan?state=default",
+      "file": "design/04-build/captures/week-plan--default--item-edit-sheet@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "week-plan",
+      "state": "default",
+      "overlay": "placed-toast",
+      "kind": "toast",
+      "url": "/week-plan?state=default",
+      "file": "design/04-build/captures/week-plan--default--placed-toast@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "week-plan",
+      "state": "default",
+      "overlay": "moved-toast",
+      "kind": "toast",
+      "url": "/week-plan?state=default",
+      "file": "design/04-build/captures/week-plan--default--moved-toast@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "week-plan",
+      "state": "default",
+      "overlay": "save-failed-toast",
+      "kind": "toast",
+      "url": "/week-plan?state=default",
+      "file": "design/04-build/captures/week-plan--default--save-failed-toast@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "week-plan",
+      "state": "default",
+      "url": "/week-plan?state=default",
+      "file": "design/04-build/captures/week-plan--default@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "week-plan",
+      "state": "default",
+      "overlay": "place-sheet",
+      "kind": "sheet",
+      "url": "/week-plan?state=default",
+      "file": "design/04-build/captures/week-plan--default--place-sheet@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "week-plan",
+      "state": "default",
+      "overlay": "item-edit-sheet",
+      "kind": "sheet",
+      "url": "/week-plan?state=default",
+      "file": "design/04-build/captures/week-plan--default--item-edit-sheet@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "week-plan",
+      "state": "default",
+      "overlay": "placed-toast",
+      "kind": "toast",
+      "url": "/week-plan?state=default",
+      "file": "design/04-build/captures/week-plan--default--placed-toast@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "week-plan",
+      "state": "default",
+      "overlay": "moved-toast",
+      "kind": "toast",
+      "url": "/week-plan?state=default",
+      "file": "design/04-build/captures/week-plan--default--moved-toast@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "week-plan",
+      "state": "default",
+      "overlay": "save-failed-toast",
+      "kind": "toast",
+      "url": "/week-plan?state=default",
+      "file": "design/04-build/captures/week-plan--default--save-failed-toast@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "week-plan",
+      "state": "loading",
+      "url": "/week-plan?state=loading",
+      "file": "design/04-build/captures/week-plan--loading@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "week-plan",
+      "state": "loading",
+      "url": "/week-plan?state=loading",
+      "file": "design/04-build/captures/week-plan--loading@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "week-plan",
+      "state": "empty",
+      "url": "/week-plan?state=empty",
+      "file": "design/04-build/captures/week-plan--empty@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "week-plan",
+      "state": "empty",
+      "url": "/week-plan?state=empty",
+      "file": "design/04-build/captures/week-plan--empty@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "week-plan",
+      "state": "error",
+      "url": "/week-plan?state=error",
+      "file": "design/04-build/captures/week-plan--error@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "week-plan",
+      "state": "error",
+      "url": "/week-plan?state=error",
+      "file": "design/04-build/captures/week-plan--error@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "week-plan",
+      "state": "fresh-week",
+      "url": "/week-plan?state=fresh-week",
+      "file": "design/04-build/captures/week-plan--fresh-week@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "week-plan",
+      "state": "fresh-week",
+      "overlay": "place-sheet",
+      "kind": "sheet",
+      "url": "/week-plan?state=fresh-week",
+      "file": "design/04-build/captures/week-plan--fresh-week--place-sheet@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "week-plan",
+      "state": "fresh-week",
+      "overlay": "placed-toast",
+      "kind": "toast",
+      "url": "/week-plan?state=fresh-week",
+      "file": "design/04-build/captures/week-plan--fresh-week--placed-toast@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "week-plan",
+      "state": "fresh-week",
+      "overlay": "save-failed-toast",
+      "kind": "toast",
+      "url": "/week-plan?state=fresh-week",
+      "file": "design/04-build/captures/week-plan--fresh-week--save-failed-toast@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "week-plan",
+      "state": "fresh-week",
+      "url": "/week-plan?state=fresh-week",
+      "file": "design/04-build/captures/week-plan--fresh-week@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "week-plan",
+      "state": "fresh-week",
+      "overlay": "place-sheet",
+      "kind": "sheet",
+      "url": "/week-plan?state=fresh-week",
+      "file": "design/04-build/captures/week-plan--fresh-week--place-sheet@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "week-plan",
+      "state": "fresh-week",
+      "overlay": "placed-toast",
+      "kind": "toast",
+      "url": "/week-plan?state=fresh-week",
+      "file": "design/04-build/captures/week-plan--fresh-week--placed-toast@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "week-plan",
+      "state": "fresh-week",
+      "overlay": "save-failed-toast",
+      "kind": "toast",
+      "url": "/week-plan?state=fresh-week",
+      "file": "design/04-build/captures/week-plan--fresh-week--save-failed-toast@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "week-plan",
+      "state": "auto-only",
+      "url": "/week-plan?state=auto-only",
+      "file": "design/04-build/captures/week-plan--auto-only@mobile.png",
+      "viewport": "mobile",
+      "motion": "reduce"
+    },
+    {
+      "screen": "week-plan",
+      "state": "auto-only",
+      "overlay": "plan-confirmed-toast",
+      "kind": "toast",
+      "url": "/week-plan?state=auto-only",
+      "file": "design/04-build/captures/week-plan--auto-only--plan-confirmed-toast@mobile.png",
+      "viewport": "mobile",
+      "motion": "reduce"
+    },
+    {
+      "screen": "week-plan",
+      "state": "auto-only",
+      "url": "/week-plan?state=auto-only",
+      "file": "design/04-build/captures/week-plan--auto-only@tablet.png",
+      "viewport": "tablet",
+      "motion": "reduce"
+    },
+    {
+      "screen": "week-plan",
+      "state": "auto-only",
+      "overlay": "plan-confirmed-toast",
+      "kind": "toast",
+      "url": "/week-plan?state=auto-only",
+      "file": "design/04-build/captures/week-plan--auto-only--plan-confirmed-toast@tablet.png",
+      "viewport": "tablet",
+      "motion": "reduce"
+    },
+    {
+      "screen": "goal-list",
+      "state": "default",
+      "url": "/goal-list?state=default",
+      "file": "design/04-build/captures/goal-list--default@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "goal-list",
+      "state": "default",
+      "overlay": "goal-form-sheet",
+      "kind": "sheet",
+      "url": "/goal-list?state=default",
+      "file": "design/04-build/captures/goal-list--default--goal-form-sheet@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "goal-list",
+      "state": "default",
+      "overlay": "goal-menu",
+      "kind": "popover",
+      "url": "/goal-list?state=default",
+      "file": "design/04-build/captures/goal-list--default--goal-menu@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "goal-list",
+      "state": "default",
+      "overlay": "delete-confirm-sheet",
+      "kind": "sheet",
+      "url": "/goal-list?state=default",
+      "file": "design/04-build/captures/goal-list--default--delete-confirm-sheet@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "goal-list",
+      "state": "default",
+      "overlay": "form-save-error",
+      "kind": "sheet",
+      "url": "/goal-list?state=default",
+      "file": "design/04-build/captures/goal-list--default--form-save-error@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "goal-list",
+      "state": "default",
+      "overlay": "delete-failed-toast",
+      "kind": "toast",
+      "url": "/goal-list?state=default",
+      "file": "design/04-build/captures/goal-list--default--delete-failed-toast@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "goal-list",
+      "state": "default",
+      "overlay": "period-calendar",
+      "kind": "sheet",
+      "url": "/goal-list?state=default",
+      "file": "design/04-build/captures/goal-list--default--period-calendar@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "goal-list",
+      "state": "default",
+      "overlay": "goal-edit-sheet",
+      "kind": "sheet",
+      "url": "/goal-list?state=default",
+      "file": "design/04-build/captures/goal-list--default--goal-edit-sheet@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "goal-list",
+      "state": "default",
+      "overlay": "category-required-note",
+      "kind": "sheet",
+      "url": "/goal-list?state=default",
+      "file": "design/04-build/captures/goal-list--default--category-required-note@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "goal-list",
+      "state": "default",
+      "url": "/goal-list?state=default",
+      "file": "design/04-build/captures/goal-list--default@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "goal-list",
+      "state": "default",
+      "overlay": "goal-form-sheet",
+      "kind": "sheet",
+      "url": "/goal-list?state=default",
+      "file": "design/04-build/captures/goal-list--default--goal-form-sheet@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "goal-list",
+      "state": "default",
+      "overlay": "goal-menu",
+      "kind": "popover",
+      "url": "/goal-list?state=default",
+      "file": "design/04-build/captures/goal-list--default--goal-menu@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "goal-list",
+      "state": "default",
+      "overlay": "delete-confirm-sheet",
+      "kind": "sheet",
+      "url": "/goal-list?state=default",
+      "file": "design/04-build/captures/goal-list--default--delete-confirm-sheet@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "goal-list",
+      "state": "default",
+      "overlay": "form-save-error",
+      "kind": "sheet",
+      "url": "/goal-list?state=default",
+      "file": "design/04-build/captures/goal-list--default--form-save-error@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "goal-list",
+      "state": "default",
+      "overlay": "delete-failed-toast",
+      "kind": "toast",
+      "url": "/goal-list?state=default",
+      "file": "design/04-build/captures/goal-list--default--delete-failed-toast@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "goal-list",
+      "state": "default",
+      "overlay": "period-calendar",
+      "kind": "sheet",
+      "url": "/goal-list?state=default",
+      "file": "design/04-build/captures/goal-list--default--period-calendar@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "goal-list",
+      "state": "default",
+      "overlay": "goal-edit-sheet",
+      "kind": "sheet",
+      "url": "/goal-list?state=default",
+      "file": "design/04-build/captures/goal-list--default--goal-edit-sheet@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "goal-list",
+      "state": "default",
+      "overlay": "category-required-note",
+      "kind": "sheet",
+      "url": "/goal-list?state=default",
+      "file": "design/04-build/captures/goal-list--default--category-required-note@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "goal-list",
+      "state": "loading",
+      "url": "/goal-list?state=loading",
+      "file": "design/04-build/captures/goal-list--loading@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "goal-list",
+      "state": "loading",
+      "url": "/goal-list?state=loading",
+      "file": "design/04-build/captures/goal-list--loading@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "goal-list",
+      "state": "empty",
+      "url": "/goal-list?state=empty",
+      "file": "design/04-build/captures/goal-list--empty@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "goal-list",
+      "state": "empty",
+      "overlay": "goal-form-sheet",
+      "kind": "sheet",
+      "url": "/goal-list?state=empty",
+      "file": "design/04-build/captures/goal-list--empty--goal-form-sheet@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "goal-list",
+      "state": "empty",
+      "overlay": "form-save-error",
+      "kind": "sheet",
+      "url": "/goal-list?state=empty",
+      "file": "design/04-build/captures/goal-list--empty--form-save-error@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "goal-list",
+      "state": "empty",
+      "overlay": "period-calendar",
+      "kind": "sheet",
+      "url": "/goal-list?state=empty",
+      "file": "design/04-build/captures/goal-list--empty--period-calendar@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "goal-list",
+      "state": "empty",
+      "url": "/goal-list?state=empty",
+      "file": "design/04-build/captures/goal-list--empty@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "goal-list",
+      "state": "empty",
+      "overlay": "goal-form-sheet",
+      "kind": "sheet",
+      "url": "/goal-list?state=empty",
+      "file": "design/04-build/captures/goal-list--empty--goal-form-sheet@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "goal-list",
+      "state": "empty",
+      "overlay": "form-save-error",
+      "kind": "sheet",
+      "url": "/goal-list?state=empty",
+      "file": "design/04-build/captures/goal-list--empty--form-save-error@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "goal-list",
+      "state": "empty",
+      "overlay": "period-calendar",
+      "kind": "sheet",
+      "url": "/goal-list?state=empty",
+      "file": "design/04-build/captures/goal-list--empty--period-calendar@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "goal-list",
+      "state": "error",
+      "url": "/goal-list?state=error",
+      "file": "design/04-build/captures/goal-list--error@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "goal-list",
+      "state": "error",
+      "url": "/goal-list?state=error",
+      "file": "design/04-build/captures/goal-list--error@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "goal-detail",
+      "state": "default",
+      "url": "/goal-detail?state=default",
+      "file": "design/04-build/captures/goal-detail--default@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "goal-detail",
+      "state": "default",
+      "overlay": "sub-goal-form-sheet",
+      "kind": "sheet",
+      "url": "/goal-detail?state=default",
+      "file": "design/04-build/captures/goal-detail--default--sub-goal-form-sheet@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "goal-detail",
+      "state": "default",
+      "overlay": "checklist-form-sheet",
+      "kind": "sheet",
+      "url": "/goal-detail?state=default",
+      "file": "design/04-build/captures/goal-detail--default--checklist-form-sheet@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "goal-detail",
+      "state": "default",
+      "overlay": "period-calendar",
+      "kind": "sheet",
+      "url": "/goal-detail?state=default",
+      "file": "design/04-build/captures/goal-detail--default--period-calendar@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "goal-detail",
+      "state": "default",
+      "overlay": "item-menu",
+      "kind": "popover",
+      "url": "/goal-detail?state=default",
+      "file": "design/04-build/captures/goal-detail--default--item-menu@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "goal-detail",
+      "state": "default",
+      "overlay": "deleted-toast",
+      "kind": "toast",
+      "url": "/goal-detail?state=default",
+      "file": "design/04-build/captures/goal-detail--default--deleted-toast@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "goal-detail",
+      "state": "default",
+      "overlay": "form-save-error",
+      "kind": "sheet",
+      "url": "/goal-detail?state=default",
+      "file": "design/04-build/captures/goal-detail--default--form-save-error@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "goal-detail",
+      "state": "default",
+      "overlay": "delete-failed-toast",
+      "kind": "toast",
+      "url": "/goal-detail?state=default",
+      "file": "design/04-build/captures/goal-detail--default--delete-failed-toast@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "goal-detail",
+      "state": "default",
+      "url": "/goal-detail?state=default",
+      "file": "design/04-build/captures/goal-detail--default@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "goal-detail",
+      "state": "default",
+      "overlay": "sub-goal-form-sheet",
+      "kind": "sheet",
+      "url": "/goal-detail?state=default",
+      "file": "design/04-build/captures/goal-detail--default--sub-goal-form-sheet@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "goal-detail",
+      "state": "default",
+      "overlay": "checklist-form-sheet",
+      "kind": "sheet",
+      "url": "/goal-detail?state=default",
+      "file": "design/04-build/captures/goal-detail--default--checklist-form-sheet@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "goal-detail",
+      "state": "default",
+      "overlay": "period-calendar",
+      "kind": "sheet",
+      "url": "/goal-detail?state=default",
+      "file": "design/04-build/captures/goal-detail--default--period-calendar@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "goal-detail",
+      "state": "default",
+      "overlay": "item-menu",
+      "kind": "popover",
+      "url": "/goal-detail?state=default",
+      "file": "design/04-build/captures/goal-detail--default--item-menu@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "goal-detail",
+      "state": "default",
+      "overlay": "deleted-toast",
+      "kind": "toast",
+      "url": "/goal-detail?state=default",
+      "file": "design/04-build/captures/goal-detail--default--deleted-toast@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "goal-detail",
+      "state": "default",
+      "overlay": "form-save-error",
+      "kind": "sheet",
+      "url": "/goal-detail?state=default",
+      "file": "design/04-build/captures/goal-detail--default--form-save-error@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "goal-detail",
+      "state": "default",
+      "overlay": "delete-failed-toast",
+      "kind": "toast",
+      "url": "/goal-detail?state=default",
+      "file": "design/04-build/captures/goal-detail--default--delete-failed-toast@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "goal-detail",
+      "state": "loading",
+      "url": "/goal-detail?state=loading",
+      "file": "design/04-build/captures/goal-detail--loading@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "goal-detail",
+      "state": "loading",
+      "url": "/goal-detail?state=loading",
+      "file": "design/04-build/captures/goal-detail--loading@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "goal-detail",
+      "state": "empty",
+      "url": "/goal-detail?state=empty",
+      "file": "design/04-build/captures/goal-detail--empty@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "goal-detail",
+      "state": "empty",
+      "overlay": "sub-goal-form-sheet",
+      "kind": "sheet",
+      "url": "/goal-detail?state=empty",
+      "file": "design/04-build/captures/goal-detail--empty--sub-goal-form-sheet@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "goal-detail",
+      "state": "empty",
+      "overlay": "form-save-error",
+      "kind": "sheet",
+      "url": "/goal-detail?state=empty",
+      "file": "design/04-build/captures/goal-detail--empty--form-save-error@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "goal-detail",
+      "state": "empty",
+      "overlay": "period-calendar",
+      "kind": "sheet",
+      "url": "/goal-detail?state=empty",
+      "file": "design/04-build/captures/goal-detail--empty--period-calendar@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "goal-detail",
+      "state": "empty",
+      "url": "/goal-detail?state=empty",
+      "file": "design/04-build/captures/goal-detail--empty@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "goal-detail",
+      "state": "empty",
+      "overlay": "sub-goal-form-sheet",
+      "kind": "sheet",
+      "url": "/goal-detail?state=empty",
+      "file": "design/04-build/captures/goal-detail--empty--sub-goal-form-sheet@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "goal-detail",
+      "state": "empty",
+      "overlay": "form-save-error",
+      "kind": "sheet",
+      "url": "/goal-detail?state=empty",
+      "file": "design/04-build/captures/goal-detail--empty--form-save-error@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "goal-detail",
+      "state": "empty",
+      "overlay": "period-calendar",
+      "kind": "sheet",
+      "url": "/goal-detail?state=empty",
+      "file": "design/04-build/captures/goal-detail--empty--period-calendar@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "goal-detail",
+      "state": "error",
+      "url": "/goal-detail?state=error",
+      "file": "design/04-build/captures/goal-detail--error@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "goal-detail",
+      "state": "error",
+      "url": "/goal-detail?state=error",
+      "file": "design/04-build/captures/goal-detail--error@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "month-view",
+      "state": "default",
+      "url": "/month-view?state=default",
+      "file": "design/04-build/captures/month-view--default@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "month-view",
+      "state": "default",
+      "overlay": "day-preview-sheet",
+      "kind": "sheet",
+      "url": "/month-view?state=default",
+      "file": "design/04-build/captures/month-view--default--day-preview-sheet@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "month-view",
+      "state": "default",
+      "url": "/month-view?state=default",
+      "file": "design/04-build/captures/month-view--default@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "month-view",
+      "state": "default",
+      "overlay": "day-preview-sheet",
+      "kind": "sheet",
+      "url": "/month-view?state=default",
+      "file": "design/04-build/captures/month-view--default--day-preview-sheet@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "month-view",
+      "state": "loading",
+      "url": "/month-view?state=loading",
+      "file": "design/04-build/captures/month-view--loading@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "month-view",
+      "state": "loading",
+      "url": "/month-view?state=loading",
+      "file": "design/04-build/captures/month-view--loading@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "month-view",
+      "state": "empty",
+      "url": "/month-view?state=empty",
+      "file": "design/04-build/captures/month-view--empty@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "month-view",
+      "state": "empty",
+      "url": "/month-view?state=empty",
+      "file": "design/04-build/captures/month-view--empty@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "month-view",
+      "state": "error",
+      "url": "/month-view?state=error",
+      "file": "design/04-build/captures/month-view--error@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "month-view",
+      "state": "error",
+      "url": "/month-view?state=error",
+      "file": "design/04-build/captures/month-view--error@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "review",
+      "state": "default",
+      "url": "/review?state=default",
+      "file": "design/04-build/captures/review--default@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "review",
+      "state": "default",
+      "url": "/review?state=default",
+      "file": "design/04-build/captures/review--default@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "review",
+      "state": "loading",
+      "url": "/review?state=loading",
+      "file": "design/04-build/captures/review--loading@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "review",
+      "state": "loading",
+      "url": "/review?state=loading",
+      "file": "design/04-build/captures/review--loading@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "review",
+      "state": "empty",
+      "url": "/review?state=empty",
+      "file": "design/04-build/captures/review--empty@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "review",
+      "state": "empty",
+      "url": "/review?state=empty",
+      "file": "design/04-build/captures/review--empty@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "review",
+      "state": "gap-week",
+      "url": "/review?state=gap-week",
+      "file": "design/04-build/captures/review--gap-week@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "review",
+      "state": "gap-week",
+      "url": "/review?state=gap-week",
+      "file": "design/04-build/captures/review--gap-week@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "review",
+      "state": "error",
+      "url": "/review?state=error",
+      "file": "design/04-build/captures/review--error@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "review",
+      "state": "error",
+      "url": "/review?state=error",
+      "file": "design/04-build/captures/review--error@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "review",
+      "state": "week-planned",
+      "url": "/review?state=week-planned",
+      "file": "design/04-build/captures/review--week-planned@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "review",
+      "state": "week-planned",
+      "url": "/review?state=week-planned",
+      "file": "design/04-build/captures/review--week-planned@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "week-picker",
+      "state": "default",
+      "url": "/week-picker?state=default",
+      "file": "design/04-build/captures/week-picker--default@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "week-picker",
+      "state": "default",
+      "url": "/week-picker?state=default",
+      "file": "design/04-build/captures/week-picker--default@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "week-picker",
+      "state": "loading",
+      "url": "/week-picker?state=loading",
+      "file": "design/04-build/captures/week-picker--loading@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "week-picker",
+      "state": "loading",
+      "url": "/week-picker?state=loading",
+      "file": "design/04-build/captures/week-picker--loading@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "week-picker",
+      "state": "year-loading",
+      "url": "/week-picker?state=year-loading",
+      "file": "design/04-build/captures/week-picker--year-loading@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "week-picker",
+      "state": "year-loading",
+      "url": "/week-picker?state=year-loading",
+      "file": "design/04-build/captures/week-picker--year-loading@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "week-picker",
+      "state": "error",
+      "url": "/week-picker?state=error",
+      "file": "design/04-build/captures/week-picker--error@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "week-picker",
+      "state": "error",
+      "url": "/week-picker?state=error",
+      "file": "design/04-build/captures/week-picker--error@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "week-picker",
+      "state": "long-history",
+      "url": "/week-picker?state=long-history",
+      "file": "design/04-build/captures/week-picker--long-history@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "week-picker",
+      "state": "long-history",
+      "url": "/week-picker?state=long-history",
+      "file": "design/04-build/captures/week-picker--long-history@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "week-picker",
+      "state": "gap-year",
+      "url": "/week-picker?state=gap-year",
+      "file": "design/04-build/captures/week-picker--gap-year@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "week-picker",
+      "state": "gap-year",
+      "url": "/week-picker?state=gap-year",
+      "file": "design/04-build/captures/week-picker--gap-year@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "past-goals",
+      "state": "default",
+      "url": "/past-goals?state=default",
+      "file": "design/04-build/captures/past-goals--default@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "past-goals",
+      "state": "default",
+      "url": "/past-goals?state=default",
+      "file": "design/04-build/captures/past-goals--default@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "past-goals",
+      "state": "loading",
+      "url": "/past-goals?state=loading",
+      "file": "design/04-build/captures/past-goals--loading@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "past-goals",
+      "state": "loading",
+      "url": "/past-goals?state=loading",
+      "file": "design/04-build/captures/past-goals--loading@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "past-goals",
+      "state": "empty",
+      "url": "/past-goals?state=empty",
+      "file": "design/04-build/captures/past-goals--empty@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "past-goals",
+      "state": "empty",
+      "url": "/past-goals?state=empty",
+      "file": "design/04-build/captures/past-goals--empty@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "past-goals",
+      "state": "error",
+      "url": "/past-goals?state=error",
+      "file": "design/04-build/captures/past-goals--error@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "past-goals",
+      "state": "error",
+      "url": "/past-goals?state=error",
+      "file": "design/04-build/captures/past-goals--error@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "past-goals",
+      "state": "detail",
+      "url": "/past-goals?state=detail",
+      "file": "design/04-build/captures/past-goals--detail@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "past-goals",
+      "state": "detail",
+      "overlay": "restart-form-sheet",
+      "kind": "sheet",
+      "url": "/past-goals?state=detail",
+      "file": "design/04-build/captures/past-goals--detail--restart-form-sheet@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "past-goals",
+      "state": "detail",
+      "overlay": "period-calendar",
+      "kind": "sheet",
+      "url": "/past-goals?state=detail",
+      "file": "design/04-build/captures/past-goals--detail--period-calendar@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "past-goals",
+      "state": "detail",
+      "overlay": "restart-save-error",
+      "kind": "sheet",
+      "url": "/past-goals?state=detail",
+      "file": "design/04-build/captures/past-goals--detail--restart-save-error@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "past-goals",
+      "state": "detail",
+      "overlay": "restarted-toast",
+      "kind": "toast",
+      "url": "/past-goals?state=detail",
+      "file": "design/04-build/captures/past-goals--detail--restarted-toast@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "past-goals",
+      "state": "detail",
+      "overlay": "past-goal-menu",
+      "kind": "popover",
+      "url": "/past-goals?state=detail",
+      "file": "design/04-build/captures/past-goals--detail--past-goal-menu@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "past-goals",
+      "state": "detail",
+      "overlay": "delete-confirm-sheet",
+      "kind": "sheet",
+      "url": "/past-goals?state=detail",
+      "file": "design/04-build/captures/past-goals--detail--delete-confirm-sheet@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "past-goals",
+      "state": "detail",
+      "overlay": "delete-failed-toast",
+      "kind": "toast",
+      "url": "/past-goals?state=detail",
+      "file": "design/04-build/captures/past-goals--detail--delete-failed-toast@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "past-goals",
+      "state": "detail",
+      "url": "/past-goals?state=detail",
+      "file": "design/04-build/captures/past-goals--detail@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "past-goals",
+      "state": "detail",
+      "overlay": "restart-form-sheet",
+      "kind": "sheet",
+      "url": "/past-goals?state=detail",
+      "file": "design/04-build/captures/past-goals--detail--restart-form-sheet@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "past-goals",
+      "state": "detail",
+      "overlay": "period-calendar",
+      "kind": "sheet",
+      "url": "/past-goals?state=detail",
+      "file": "design/04-build/captures/past-goals--detail--period-calendar@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "past-goals",
+      "state": "detail",
+      "overlay": "restart-save-error",
+      "kind": "sheet",
+      "url": "/past-goals?state=detail",
+      "file": "design/04-build/captures/past-goals--detail--restart-save-error@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "past-goals",
+      "state": "detail",
+      "overlay": "restarted-toast",
+      "kind": "toast",
+      "url": "/past-goals?state=detail",
+      "file": "design/04-build/captures/past-goals--detail--restarted-toast@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "past-goals",
+      "state": "detail",
+      "overlay": "past-goal-menu",
+      "kind": "popover",
+      "url": "/past-goals?state=detail",
+      "file": "design/04-build/captures/past-goals--detail--past-goal-menu@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "past-goals",
+      "state": "detail",
+      "overlay": "delete-confirm-sheet",
+      "kind": "sheet",
+      "url": "/past-goals?state=detail",
+      "file": "design/04-build/captures/past-goals--detail--delete-confirm-sheet@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "past-goals",
+      "state": "detail",
+      "overlay": "delete-failed-toast",
+      "kind": "toast",
+      "url": "/past-goals?state=detail",
+      "file": "design/04-build/captures/past-goals--detail--delete-failed-toast@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "settings",
+      "state": "default",
+      "url": "/settings?state=default",
+      "file": "design/04-build/captures/settings--default@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "settings",
+      "state": "default",
+      "overlay": "week-start-sheet",
+      "kind": "sheet",
+      "url": "/settings?state=default",
+      "file": "design/04-build/captures/settings--default--week-start-sheet@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "settings",
+      "state": "default",
+      "overlay": "week-start-saved-toast",
+      "kind": "toast",
+      "url": "/settings?state=default",
+      "file": "design/04-build/captures/settings--default--week-start-saved-toast@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "settings",
+      "state": "default",
+      "overlay": "save-failed-toast",
+      "kind": "toast",
+      "url": "/settings?state=default",
+      "file": "design/04-build/captures/settings--default--save-failed-toast@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "settings",
+      "state": "default",
+      "overlay": "logout-confirm-dialog",
+      "kind": "dialog",
+      "url": "/settings?state=default",
+      "file": "design/04-build/captures/settings--default--logout-confirm-dialog@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "settings",
+      "state": "default",
+      "url": "/settings?state=default",
+      "file": "design/04-build/captures/settings--default@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "settings",
+      "state": "default",
+      "overlay": "week-start-sheet",
+      "kind": "sheet",
+      "url": "/settings?state=default",
+      "file": "design/04-build/captures/settings--default--week-start-sheet@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "settings",
+      "state": "default",
+      "overlay": "week-start-saved-toast",
+      "kind": "toast",
+      "url": "/settings?state=default",
+      "file": "design/04-build/captures/settings--default--week-start-saved-toast@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "settings",
+      "state": "default",
+      "overlay": "save-failed-toast",
+      "kind": "toast",
+      "url": "/settings?state=default",
+      "file": "design/04-build/captures/settings--default--save-failed-toast@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "settings",
+      "state": "default",
+      "overlay": "logout-confirm-dialog",
+      "kind": "dialog",
+      "url": "/settings?state=default",
+      "file": "design/04-build/captures/settings--default--logout-confirm-dialog@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "settings",
+      "state": "loading",
+      "url": "/settings?state=loading",
+      "file": "design/04-build/captures/settings--loading@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "settings",
+      "state": "loading",
+      "url": "/settings?state=loading",
+      "file": "design/04-build/captures/settings--loading@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "settings",
+      "state": "error",
+      "url": "/settings?state=error",
+      "file": "design/04-build/captures/settings--error@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "settings",
+      "state": "error",
+      "url": "/settings?state=error",
+      "file": "design/04-build/captures/settings--error@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "withdraw",
+      "state": "default",
+      "url": "/withdraw?state=default",
+      "file": "design/04-build/captures/withdraw--default@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "withdraw",
+      "state": "default",
+      "url": "/withdraw?state=default",
+      "file": "design/04-build/captures/withdraw--default@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "withdraw",
+      "state": "loading",
+      "url": "/withdraw?state=loading",
+      "file": "design/04-build/captures/withdraw--loading@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "withdraw",
+      "state": "loading",
+      "url": "/withdraw?state=loading",
+      "file": "design/04-build/captures/withdraw--loading@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "withdraw",
+      "state": "error",
+      "url": "/withdraw?state=error",
+      "file": "design/04-build/captures/withdraw--error@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "withdraw",
+      "state": "error",
+      "url": "/withdraw?state=error",
+      "file": "design/04-build/captures/withdraw--error@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "withdraw",
+      "state": "confirm",
+      "url": "/withdraw?state=confirm",
+      "file": "design/04-build/captures/withdraw--confirm@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "withdraw",
+      "state": "confirm",
+      "url": "/withdraw?state=confirm",
+      "file": "design/04-build/captures/withdraw--confirm@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "withdraw",
+      "state": "submitting",
+      "url": "/withdraw?state=submitting",
+      "file": "design/04-build/captures/withdraw--submitting@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "withdraw",
+      "state": "submitting",
+      "url": "/withdraw?state=submitting",
+      "file": "design/04-build/captures/withdraw--submitting@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "withdraw",
+      "state": "withdraw-error",
+      "url": "/withdraw?state=withdraw-error",
+      "file": "design/04-build/captures/withdraw--withdraw-error@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "withdraw",
+      "state": "withdraw-error",
+      "url": "/withdraw?state=withdraw-error",
+      "file": "design/04-build/captures/withdraw--withdraw-error@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "withdraw",
+      "state": "done",
+      "url": "/withdraw?state=done",
+      "file": "design/04-build/captures/withdraw--done@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "withdraw",
+      "state": "done",
+      "url": "/withdraw?state=done",
+      "file": "design/04-build/captures/withdraw--done@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "terms",
+      "state": "default",
+      "url": "/terms?state=default",
+      "file": "design/04-build/captures/terms--default@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "terms",
+      "state": "default",
+      "url": "/terms?state=default",
+      "file": "design/04-build/captures/terms--default@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "terms",
+      "state": "privacy",
+      "url": "/terms?state=privacy",
+      "file": "design/04-build/captures/terms--privacy@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "terms",
+      "state": "privacy",
+      "url": "/terms?state=privacy",
+      "file": "design/04-build/captures/terms--privacy@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "terms",
+      "state": "loading",
+      "url": "/terms?state=loading",
+      "file": "design/04-build/captures/terms--loading@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "terms",
+      "state": "loading",
+      "url": "/terms?state=loading",
+      "file": "design/04-build/captures/terms--loading@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "terms",
+      "state": "error",
+      "url": "/terms?state=error",
+      "file": "design/04-build/captures/terms--error@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "terms",
+      "state": "error",
+      "url": "/terms?state=error",
+      "file": "design/04-build/captures/terms--error@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "notice",
+      "state": "default",
+      "url": "/notice?state=default",
+      "file": "design/04-build/captures/notice--default@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "notice",
+      "state": "default",
+      "url": "/notice?state=default",
+      "file": "design/04-build/captures/notice--default@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "notice",
+      "state": "session-expired",
+      "url": "/notice?state=session-expired",
+      "file": "design/04-build/captures/notice--session-expired@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "notice",
+      "state": "session-expired",
+      "url": "/notice?state=session-expired",
+      "file": "design/04-build/captures/notice--session-expired@tablet.png",
+      "viewport": "tablet"
+    },
+    {
+      "screen": "notice",
+      "state": "maintenance",
+      "url": "/notice?state=maintenance",
+      "file": "design/04-build/captures/notice--maintenance@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "notice",
+      "state": "maintenance",
+      "url": "/notice?state=maintenance",
+      "file": "design/04-build/captures/notice--maintenance@tablet.png",
+      "viewport": "tablet"
+    }
+  ]
+}

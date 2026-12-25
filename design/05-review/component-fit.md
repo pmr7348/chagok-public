@@ -1,0 +1,36 @@
+# 기능별 컴포넌트 적합성 검토
+- 대상: 코드 해시 sha256:b37e142092815fdac06b29c0374bbd1a110a296fb4037af8d25e11c7a9c07c05 · 검수 회차 16 (수정 라운드 23 재검수) · 검토일 2026-12-18
+- 앞 판(회차 15 · 해시 sha256:410dcf3c…)에서 바뀐 줄: 오늘 — 놓친 일 정리 · 오늘 칩 · 미배치 트레이 · 놓기 시트 · 시간 지정 · 월간 보기 · 목표 목록 · 목표 편집 · 시작 흐름 · 탈퇴 · 주간 보드(등록 사유)
+- 본 것: seed-map.json · custom-registry.json · design-rules 20절 · src(화면 코드 · lib/timeField.tsx · lib/checkIcon.tsx · lib/legend.tsx · components/custom) · 캡처 240장 · 직접 조작(dev 서버 localhost:5797, mobile 360×800 · tablet 820×1180)
+- 대안은 **설치된 SEED 만** 든다: `@seed-design/react` 2.6.1 (`node_modules/@seed-design/react/lib/components` 에 있는 것 — TimePicker(12시간제만) · WheelPicker · DatePicker/WeekDatePicker(`renderDateCellSupplement`) · SegmentedControl · Tabs · ChipTabs · ControlChip · ToggleButton · Checkbox · RadioGroup · SelectBox · Menu · MenuSheet · ActionSheet · ResponsiveDialog · BottomSheet · Snackbar · Skeleton · ProgressCircle · ScrollFog · FieldButton · TextField · InlineBanner · List 등)
+- 판정: **유지** (지금 부품이 맞다) · **고침** (부품 · 쓰는 법을 바꾼다 — review.json 지적으로 올림) · **정리** (화면은 맞지만 계약 · 등록부와 코드가 어긋남)
+
+| 기능 | 사용자가 하려는 것 (UX 맥락) | 지금 쓴 컴포넌트 | 더 맞는 SEED 컴포넌트 · 패턴 | 판정 | 근거 태그 · 지적 |
+|---|---|---|---|---|---|
+| 오늘 체크 | 오늘 할 일을 한 번 눌러 했다/안 했다를 빠르게 바꾸고, 달성률이 바로 오르는 것을 본다 | Custom `GoalCheck`(목표 색 원 체크) + SEED `ListItem` 행 · Custom `AchievementMeter` 링 · SEED `Snackbar`(되돌리기) | SEED `Checkbox` 는 brand/neutral 두 색뿐이라 목표 색 · 잠김 표현 불가 · `ProgressCircle` 은 가운데 숫자 · 목표 색 없음 → 대안 없음 | 유지 | usability:피드백 · law:유사의 법칙 |
+| 오늘 — 놓친 일 정리 | 지난 날 못 한 일을 「했어요」 또는 다른 날로 옮긴다 | Custom `MissedSummaryRow` · 옮기기 시트(SEED `ResponsiveDialog`) 안 요일 칸 = Custom `DayChip`(`button.chip-day`) · 다음 주로 넘기기 SEED `ActionButton` | 요일+날짜 두 줄 칸은 `ControlChip`(한 줄 라벨)로 그릴 수 없음 → Custom `DayChip` 등록 · seed-map 매핑 완료(라운드 23) | 유지 | usability:일관성 · prd — rv-97 해당 칸 해결 |
+| 주간 보드 (요일 띠) | 한 주 7일에 무엇이 얼마나 쌓였는지(완료/배치/놓침) 한눈에 본다 | Custom `WeekStrip` | `WeekDatePicker` 의 `renderDateCellSupplement` 는 검토됨 — 선택 부품 · 셀 높이 고정이라 칸 쌓기 · 보기 전용에 맞지 않음(등록 사유 사실대로 고쳐짐 · rv-98 해결). 등록 spec 의 놓침 색이 옛 red-800 | 유지 · 등록부 정리 | law:유사의 법칙 · usability:일관성 — rv-104 |
+| 보기 전환 [주][월] | 같은 계획을 주 단위 ↔ 달 단위로 바꿔 본다 | SEED `SegmentedControl` (머리 줄 오른쪽 끝 고정 · [오늘] 칩은 그 왼쪽) | 부품 · 자리 모두 맞다 — mobile x 160 · tablet 두 화면 같은 자리(rv-95 해결) | 유지 | usability:일관성 · law:제이콥의 법칙 |
+| 오늘 칩 | 다른 주 · 달을 보다가 오늘로 돌아온다 | SEED `ActionButton` neutralWeak xsmall (seed-map 도 ActionButton 으로 맞춤) | 선택 상태 없는 이동 한 번이라 `ActionChip`(필터 · 토글 뜻)보다 맞다 | 유지 | usability:일관성 — rv-97 해당 칸 해결 |
+| 미배치 트레이 | 이번 주에 아직 안 놓은 체크리스트를 훑고 하나 골라 놓는다 | Custom `TrayItem`(카드 = 보기 전용 · 누르는 곳은 SEED `ActionButton` [놓기] 하나) · 풀블리드 가로 줄 + scroll-snap | SEED 에 캐러셀 없음 · `ScrollFog` 는 19절 그라데이션 금지와 충돌. 지금 패턴(풀블리드 · 카드 단위 멈춤 · 누르는 곳 하나)이 맞다(rv-88 · rv-92 해결). 카드 바탕에 눌림 효과가 남은 것만 정리 | 유지 (눌림 효과만 고침) | ui-detail:M · usability:행동유도성 · usability:피드백 — rv-101 |
+| 놓기 시트 | 고른 항목을 놓을 요일(여러 날)을 고르고 놓는다 | mobile SEED `ResponsiveDialog`(아래 시트) · tablet Custom `PlaceSheetPanel`(트레이 칸 176 교체) · 요일 칸 Custom `DayChip` · 주 버튼 Custom `BrandActionButton` | 시트 · 패널 선택은 맞다(격자 폭 유지 — flows 원칙 b). tablet 패널은 새 FieldButton · TimePicker 가 칸 폭을 넘쳐 닫기 × 가 격자에 덮임 — 부품이 아니라 폭 처리 문제. 휠이 안쪽 148 에 안 들어가면 칸 폭(design-rules 2절)을 다시 정한다 | 고침 (tablet 폭) | ui-detail:G · usability:사용자 통제 — rv-99 |
+| 놓기 · 옮기기 — 요일 칸 매핑 | 블록을 다른 요일로 옮긴다(배치 수정 시트) | `button.chip-day` (= DayChip 모양) | 화면은 DayChip 과 같지만 seed-map 의 item-edit-sheet 에 요소가 없음 | 정리 | usability:일관성 · prd — rv-97 |
+| 시간 지정 | (선택) 놓을 시각을 정한다 — 대부분 30분 · 10분 단위 | SEED `FieldButton` 한 줄(라벨 + 값 + chevron) → 시트 본문 안 SEED `TimePicker`(minuteStep 10 · ko-KR) · 「시간 미정」 글자 버튼 | 맞다(rv-87 · rv-89 해결 — 브라우저 기본 선택기 0). SEED TimePicker 는 12시간제만이라 값 줄(24시간제 「09:00」)과 휠(「오전 9 00」)의 표기가 섞임 — 값 표기 결정 필요 | 유지 · 표기 정리 | ui-detail:L · usability:일관성 — rv-102 |
+| 타임라인 (주간 격자 · 블록) | 시간대별로 놓인 블록을 보고 눌러 옮기거나 배치 취소한다 | Custom `WeekGrid` · `PlanBlock` · 옮기기 시트(SEED `ResponsiveDialog`) · 배치 취소 Custom 버튼 | SEED 에 시간표 · 캘린더 격자 없음 | 유지 | law:유사의 법칙 · usability:피드백 |
+| 월간 보기 | 한 달 동안 어느 날 얼마나 했는지/놓쳤는지 보고, 날을 눌러 그날을 연다 | Custom `MonthGrid`(둥근 사각 칸 · 놓침 빗금 · +n) · 공통 `GridLegend`(small) · 날짜 미리보기 SEED `ResponsiveDialog` + 행(놓침 행 = 점선 · 빗금 칸 · 「놓침」) | 주간과 같은 시각 언어로 맞춰짐(rv-90 · rv-91 · rv-93 해결). `DatePicker` 는 선택 부품이라 Custom 유지가 맞다 | 유지 | ui-detail:J · law:유사의 법칙 · usability:정확성 |
+| 목표 목록 | 진행 중 목표를 훑고, 더하거나 메뉴로 고치고 지운다 | Custom `GoalCard` + `AchievementMeter` · 진행 중/지난 목표 SEED `SegmentedControl` · ⋮ SEED `Menu`(팝오버 · 트리거 44 × 44) · 삭제 확인 `ResponsiveDialog` | 메뉴 항목 둘이라 팝오버 `Menu` 가 적합 · 트리거 크기 해결(rv-96) | 유지 | usability:접근성 · law:피츠의 법칙 |
+| 목표 상세 | 세부목표 · 체크리스트 구조를 보고 더한다 | Custom `GoalCard` 머리 · SEED `List` · `ActionButton`(+ 추가) · `Menu` | 대안 필요 없음 | 유지 | usability:일관성 |
+| 목표 편집 (추가 · 수정 · 기간) | 이름 · 색 · 기간 · 반복을 정해 저장한다 | SEED `TextField` · `FieldButton` + `DatePicker`(기간) · Custom `ColorSwatchPicker` · 반복 = SEED `SegmentedControl` + 요일 칸 / 주 횟수 칸(둘 다 `button.chip-day`) · 저장 실패 SEED `InlineBanner` | 색 선택기는 SEED 에 없음 → Custom 유지. 반복 요일 칸은 DayChip 매핑만 빠짐. 주 횟수 칸(1~7 숫자 하나)은 한 줄 라벨이라 SEED `ControlChip` 이 뜻에 더 맞다 — DayChip 확장인지 ControlChip 인지 결정 | 정리 | usability:일관성 — rv-97 |
+| 돌아보기 | 지난 주를 골라 주간 · 요일별 · 목표별 달성률을 본다 | 주 고르기 SEED `FieldButton` + `ResponsiveDialog` + `RadioGroup` · Custom `WeekBars` · `AchievementMeter` | 지금 방식이 기간 설명 줄을 담기 좋음 · 차트는 SEED 에 없음. `WeekBars` 등록 spec 의 놓침 색이 옛 red | 유지 · 등록부 정리 | ui-detail:J · usability:일관성 — rv-104 |
+| 지난 목표 | 끝난 목표 결과를 보고 다시 시작하거나 지운다 | Custom `GoalCard` · SEED `Menu` · `ResponsiveDialog` · `DatePicker` | 대안 필요 없음 | 유지 | usability:일관성 |
+| 시작 흐름 | 로그인 → 목표 고르기 → 쪼개기 → 요일에 놓기를 6단계로 끝낸다 | 분야 SEED `ControlChip`(풀블리드 칩 줄) · 목표 카드 SEED `RadioSelectBox` · 세부목표/체크리스트 `CheckSelectBox` · 기간 `FieldButton` + `DatePicker` · 진행 Custom `StepProgress` · 약관 SEED `Checkbox`(+ `Checkbox.Indicator`) · 요일 칸 Custom `DayChip` | 부품 · 쓰는 법 모두 맞다(rv-94 해결 — 체크 표시 보임). 약관 체크 줄 누르는 높이 32 | 유지 (누르는 높이만) | ui-detail:L · usability:접근성 — rv-103 |
+| 설정 | 주 시작 요일 · 약관 · 로그아웃 · 탈퇴로 간다 | SEED `List` · `Avatar` · 주 시작 요일 `ResponsiveDialog` + `RadioGroup` · 로그아웃 SEED `Dialog` | 「다음 주부터 적용」 안내를 함께 보여야 해 시트가 맞음 | 유지 | usability:예측가능성 |
+| 탈퇴 | 지워지는 것을 확인하고 되돌릴 수 없는 탈퇴를 한다 | SEED `InlineBanner` · `List` · `Checkbox`(+ `Checkbox.Indicator`) · `ActionButton` criticalSolid(loading) | 부품 · 쓰는 법 맞다(rv-94 해결). 확인 체크 줄 누르는 높이 32 | 유지 (누르는 높이만) | usability:접근성 · law:피츠의 법칙 — rv-103 |
+| 안내 화면 (없는 페이지 · 세션 만료 · 점검) | 무슨 일인지 알고 한 번 눌러 빠져나간다 | Custom `BrandMark` · `StateArt` · `BrandActionButton` | SEED `ContentPlaceholder` 는 회색 자리표시뿐이라 3D 한 점 방향과 맞지 않음 | 유지 | usability:오류 복구 · law:심미적 사용성 효과 |
+| 공통 — 시트 · 토스트 · 불러오는 중 | 겹침 화면 열고 닫기 · 결과 알림 · 기다림 | SEED `ResponsiveDialog`(mobile 아래 시트 · tablet 다이얼로그) · `Snackbar` · `Skeleton` | 대안 필요 없음. 아래 시트의 흰 연장 면(::after 200vh)은 끌어 올릴 때를 위한 SEED 기본 — 실제 화면에선 화면 밖 | 유지 | usability:피드백 · usability:사용자 통제 |
+
+## 요약
+- 회차 15 의 고침 4묶음(시간 지정 · 트레이 · 월간 · Checkbox)은 모두 맞는 부품 · 쓰는 법으로 바뀌었다. 보기 전환 자리도 해결.
+- 고침 남은 것: tablet 놓기 패널의 폭 처리(rv-99 · Major — 부품은 맞고 칸 폭 안에 담지 못함) · 트레이 카드 눌림 효과(rv-101) · Checkbox 누르는 높이(rv-103).
+- 정리 남은 것(화면 영향 없음 · 계약 ↔ 코드): DayChip 매핑 빠진 칸(배치 수정 시트 요일 · 목표 편집 반복 요일 · 주 횟수 — rv-97) · 등록부 놓침 색 옛 red(rv-104) · 시간 값 12/24시간제 표기(rv-102) — 모두 rules-builder 결정.
+- Custom 부품 가운데 SEED 로 바꿔야 할 것은 없다. 브라우저 기본 컨트롤(`<input type="time">`)은 0개. 주 횟수 칸만 SEED `ControlChip` 이 더 맞을 수 있다(rv-97 에서 결정).

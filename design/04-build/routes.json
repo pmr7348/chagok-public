@@ -1,0 +1,1605 @@
+{
+  "baseUrl": "http://localhost:5797",
+  "routes": [
+    {
+      "screen": "start",
+      "state": "default",
+      "url": "/start?state=default",
+      "scenario": "start.default",
+      "viewport": [
+        "mobile",
+        "tablet"
+      ],
+      "overlays": [
+        {
+          "id": "terms-sheet",
+          "kind": "sheet",
+          "open": {
+            "steps": [
+              {
+                "click": "kakao-login-button"
+              }
+            ],
+            "waitFor": "terms-sheet"
+          }
+        }
+      ],
+      "reducedMotion": true
+    },
+    {
+      "screen": "start",
+      "state": "loading",
+      "url": "/start?state=loading",
+      "scenario": "start.loading",
+      "viewport": [
+        "mobile",
+        "tablet"
+      ]
+    },
+    {
+      "screen": "start",
+      "state": "error",
+      "url": "/start?state=error",
+      "scenario": "start.error",
+      "viewport": [
+        "mobile",
+        "tablet"
+      ]
+    },
+    {
+      "screen": "start",
+      "state": "save-error",
+      "url": "/start?state=save-error",
+      "scenario": "start.save-error",
+      "viewport": [
+        "mobile",
+        "tablet"
+      ]
+    },
+    {
+      "screen": "start",
+      "state": "goal-select",
+      "url": "/start?state=goal-select",
+      "scenario": "start.goal-select",
+      "viewport": [
+        "mobile",
+        "tablet"
+      ]
+    },
+    {
+      "screen": "start",
+      "state": "goal-select-filtered",
+      "url": "/start?state=goal-select-filtered",
+      "scenario": "start.goal-select-filtered",
+      "viewport": [
+        "mobile",
+        "tablet"
+      ]
+    },
+    {
+      "screen": "start",
+      "state": "goal-select-direct",
+      "url": "/start?state=goal-select-direct",
+      "scenario": "start.goal-select-direct",
+      "viewport": [
+        "mobile",
+        "tablet"
+      ],
+      "overlays": [
+        {
+          "id": "category-picker",
+          "kind": "popover",
+          "open": {
+            "steps": [
+              {
+                "click": "goal-category-change-button"
+              }
+            ],
+            "waitFor": "goal-category-picker"
+          }
+        },
+        {
+          "id": "category-required-picker",
+          "kind": "popover",
+          "open": {
+            "steps": [
+              {
+                "click": "goal-category-chip-all"
+              },
+              {
+                "click": "next-button"
+              }
+            ],
+            "waitFor": "goal-category-required-note"
+          }
+        }
+      ]
+    },
+    {
+      "screen": "start",
+      "state": "period",
+      "url": "/start?state=period",
+      "scenario": "start.period",
+      "viewport": [
+        "mobile",
+        "tablet"
+      ],
+      "overlays": [
+        {
+          "id": "period-calendar",
+          "kind": "sheet",
+          "open": {
+            "steps": [
+              {
+                "click": "period-field"
+              }
+            ],
+            "waitFor": "period-calendar"
+          }
+        }
+      ]
+    },
+    {
+      "screen": "start",
+      "state": "sub-goals",
+      "url": "/start?state=sub-goals",
+      "scenario": "start.sub-goals",
+      "viewport": [
+        "mobile",
+        "tablet"
+      ]
+    },
+    {
+      "screen": "start",
+      "state": "sub-goals-custom",
+      "url": "/start?state=sub-goals-custom",
+      "scenario": "start.sub-goals-custom",
+      "viewport": [
+        "mobile",
+        "tablet"
+      ]
+    },
+    {
+      "screen": "start",
+      "state": "checklists",
+      "url": "/start?state=checklists",
+      "scenario": "start.checklists",
+      "viewport": [
+        "mobile",
+        "tablet"
+      ]
+    },
+    {
+      "screen": "start",
+      "state": "checklists-custom",
+      "url": "/start?state=checklists-custom",
+      "scenario": "start.checklists-custom",
+      "viewport": [
+        "mobile",
+        "tablet"
+      ]
+    },
+    {
+      "screen": "start",
+      "state": "week-days",
+      "url": "/start?state=week-days",
+      "scenario": "start.week-days",
+      "viewport": [
+        "mobile",
+        "tablet"
+      ]
+    },
+    {
+      "screen": "start",
+      "state": "week-days-late",
+      "url": "/start?state=week-days-late",
+      "scenario": "start.week-days-late",
+      "viewport": [
+        "mobile",
+        "tablet"
+      ]
+    },
+    {
+      "screen": "start",
+      "state": "summary",
+      "url": "/start?state=summary",
+      "scenario": "start.summary",
+      "viewport": [
+        "mobile",
+        "tablet"
+      ]
+    },
+    {
+      "screen": "today",
+      "state": "default",
+      "url": "/today?state=default",
+      "scenario": "today.default",
+      "viewport": [
+        "mobile",
+        "tablet"
+      ],
+      "overlays": [
+        {
+          "id": "save-failed-toast",
+          "kind": "toast",
+          "open": {
+            "steps": [
+              {
+                "click": "check-item-button"
+              }
+            ],
+            "waitFor": "save-failed-toast"
+          }
+        }
+      ]
+    },
+    {
+      "screen": "today",
+      "state": "loading",
+      "url": "/today?state=loading",
+      "scenario": "today.loading",
+      "viewport": [
+        "mobile",
+        "tablet"
+      ]
+    },
+    {
+      "screen": "today",
+      "state": "not-started",
+      "url": "/today?state=not-started",
+      "scenario": "today.not-started",
+      "viewport": [
+        "mobile",
+        "tablet"
+      ]
+    },
+    {
+      "screen": "today",
+      "state": "empty",
+      "url": "/today?state=empty",
+      "scenario": "today.empty",
+      "viewport": [
+        "mobile",
+        "tablet"
+      ]
+    },
+    {
+      "screen": "today",
+      "state": "error",
+      "url": "/today?state=error",
+      "scenario": "today.error",
+      "viewport": [
+        "mobile",
+        "tablet"
+      ]
+    },
+    {
+      "screen": "today",
+      "state": "missed",
+      "url": "/today?state=missed",
+      "scenario": "today.missed",
+      "viewport": [
+        "mobile",
+        "tablet"
+      ],
+      "overlays": [
+        {
+          "id": "reschedule-sheet",
+          "kind": "sheet",
+          "open": {
+            "steps": [
+              {
+                "click": "missed-move-button"
+              }
+            ],
+            "waitFor": "reschedule-sheet"
+          }
+        },
+        {
+          "id": "moved-toast",
+          "kind": "toast",
+          "open": {
+            "steps": [
+              {
+                "click": "missed-move-button"
+              },
+              {
+                "click": "reschedule-day-option"
+              },
+              {
+                "click": "toast-action-button"
+              }
+            ],
+            "waitFor": "moved-toast"
+          }
+        },
+        {
+          "id": "save-failed-toast",
+          "kind": "toast",
+          "open": {
+            "steps": [
+              {
+                "click": "missed-move-button"
+              },
+              {
+                "click": "reschedule-day-option"
+              }
+            ],
+            "waitFor": "save-failed-toast"
+          }
+        },
+        {
+          "id": "next-week-toast",
+          "kind": "toast",
+          "open": {
+            "steps": [
+              {
+                "click": "missed-move-button"
+              },
+              {
+                "click": "reschedule-next-week-option"
+              },
+              {
+                "click": "toast-action-button"
+              }
+            ],
+            "waitFor": "next-week-toast"
+          }
+        }
+      ]
+    },
+    {
+      "screen": "today",
+      "state": "past-day",
+      "url": "/today?state=past-day",
+      "scenario": "today.past-day",
+      "viewport": [
+        "mobile",
+        "tablet"
+      ],
+      "overlays": [
+        {
+          "id": "save-failed-toast",
+          "kind": "toast",
+          "open": {
+            "steps": [
+              {
+                "click": "past-day-tab"
+              },
+              {
+                "click": "check-item-button"
+              }
+            ],
+            "waitFor": "save-failed-toast"
+          }
+        }
+      ]
+    },
+    {
+      "screen": "today",
+      "state": "past-week-day",
+      "url": "/today?state=past-week-day",
+      "scenario": "today.past-week-day",
+      "viewport": [
+        "mobile",
+        "tablet"
+      ],
+      "overlays": [
+        {
+          "id": "save-failed-toast",
+          "kind": "toast",
+          "open": {
+            "steps": [
+              {
+                "click": "check-item-button"
+              }
+            ],
+            "waitFor": "save-failed-toast"
+          }
+        }
+      ]
+    },
+    {
+      "screen": "today",
+      "state": "future-day",
+      "url": "/today?state=future-day",
+      "scenario": "today.future-day",
+      "viewport": [
+        "mobile",
+        "tablet"
+      ]
+    },
+    {
+      "screen": "today",
+      "state": "all-done",
+      "url": "/today?state=all-done",
+      "scenario": "today.all-done",
+      "viewport": [
+        "mobile",
+        "tablet"
+      ]
+    },
+    {
+      "screen": "week-plan",
+      "state": "default",
+      "url": "/week-plan?state=default",
+      "scenario": "week-plan.default",
+      "viewport": [
+        "mobile",
+        "tablet"
+      ],
+      "overlays": [
+        {
+          "id": "place-sheet",
+          "kind": "sheet",
+          "open": {
+            "steps": [
+              {
+                "click": "tray-item"
+              }
+            ],
+            "waitFor": "place-sheet"
+          }
+        },
+        {
+          "id": "item-edit-sheet",
+          "kind": "sheet",
+          "open": {
+            "steps": [
+              {
+                "click": "grid-block"
+              }
+            ],
+            "waitFor": "item-edit-sheet"
+          }
+        },
+        {
+          "id": "placed-toast",
+          "kind": "toast",
+          "open": {
+            "steps": [
+              {
+                "click": "tray-item"
+              },
+              {
+                "click": "place-day-option"
+              },
+              {
+                "click": "place-confirm-button"
+              },
+              {
+                "click": "toast-action-button"
+              }
+            ],
+            "waitFor": "placed-toast"
+          }
+        },
+        {
+          "id": "moved-toast",
+          "kind": "toast",
+          "open": {
+            "steps": [
+              {
+                "click": "grid-block"
+              },
+              {
+                "click": "edit-day-option"
+              }
+            ],
+            "waitFor": "moved-toast"
+          }
+        },
+        {
+          "id": "save-failed-toast",
+          "kind": "toast",
+          "open": {
+            "steps": [
+              {
+                "click": "tray-item"
+              },
+              {
+                "click": "place-day-option"
+              },
+              {
+                "click": "place-confirm-button"
+              }
+            ],
+            "waitFor": "save-failed-toast"
+          }
+        }
+      ]
+    },
+    {
+      "screen": "week-plan",
+      "state": "loading",
+      "url": "/week-plan?state=loading",
+      "scenario": "week-plan.loading",
+      "viewport": [
+        "mobile",
+        "tablet"
+      ]
+    },
+    {
+      "screen": "week-plan",
+      "state": "empty",
+      "url": "/week-plan?state=empty",
+      "scenario": "week-plan.empty",
+      "viewport": [
+        "mobile",
+        "tablet"
+      ]
+    },
+    {
+      "screen": "week-plan",
+      "state": "error",
+      "url": "/week-plan?state=error",
+      "scenario": "week-plan.error",
+      "viewport": [
+        "mobile",
+        "tablet"
+      ]
+    },
+    {
+      "screen": "week-plan",
+      "state": "fresh-week",
+      "url": "/week-plan?state=fresh-week",
+      "scenario": "week-plan.fresh-week",
+      "viewport": [
+        "mobile",
+        "tablet"
+      ],
+      "overlays": [
+        {
+          "id": "place-sheet",
+          "kind": "sheet",
+          "open": {
+            "steps": [
+              {
+                "click": "tray-item"
+              }
+            ],
+            "waitFor": "place-sheet"
+          }
+        },
+        {
+          "id": "placed-toast",
+          "kind": "toast",
+          "open": {
+            "steps": [
+              {
+                "click": "tray-item"
+              },
+              {
+                "click": "place-day-option"
+              },
+              {
+                "click": "place-confirm-button"
+              },
+              {
+                "click": "toast-action-button"
+              }
+            ],
+            "waitFor": "placed-toast"
+          }
+        },
+        {
+          "id": "save-failed-toast",
+          "kind": "toast",
+          "open": {
+            "steps": [
+              {
+                "click": "tray-item"
+              },
+              {
+                "click": "place-day-option"
+              },
+              {
+                "click": "place-confirm-button"
+              }
+            ],
+            "waitFor": "save-failed-toast"
+          }
+        }
+      ]
+    },
+    {
+      "screen": "week-plan",
+      "state": "auto-only",
+      "url": "/week-plan?state=auto-only",
+      "scenario": "week-plan.auto-only",
+      "viewport": [
+        "mobile",
+        "tablet"
+      ],
+      "overlays": [
+        {
+          "id": "plan-confirmed-toast",
+          "kind": "toast",
+          "open": {
+            "steps": [
+              {
+                "click": "confirm-plan-button"
+              }
+            ],
+            "waitFor": "plan-confirmed-toast"
+          }
+        }
+      ],
+      "reducedMotion": true
+    },
+    {
+      "screen": "goal-list",
+      "state": "default",
+      "url": "/goal-list?state=default",
+      "scenario": "goal-list.default",
+      "viewport": [
+        "mobile",
+        "tablet"
+      ],
+      "overlays": [
+        {
+          "id": "goal-form-sheet",
+          "kind": "sheet",
+          "open": {
+            "steps": [
+              {
+                "click": "add-goal-button"
+              }
+            ],
+            "waitFor": "goal-form-sheet"
+          }
+        },
+        {
+          "id": "goal-menu",
+          "kind": "popover",
+          "open": {
+            "steps": [
+              {
+                "click": "goal-menu-button"
+              }
+            ],
+            "waitFor": "goal-menu"
+          }
+        },
+        {
+          "id": "delete-confirm-sheet",
+          "kind": "sheet",
+          "open": {
+            "steps": [
+              {
+                "click": "goal-menu-button"
+              },
+              {
+                "click": "goal-delete-button"
+              }
+            ],
+            "waitFor": "delete-confirm-sheet"
+          }
+        },
+        {
+          "id": "form-save-error",
+          "kind": "sheet",
+          "open": {
+            "steps": [
+              {
+                "click": "add-goal-button"
+              },
+              {
+                "fill": "goal-name-input",
+                "value": "목표"
+              },
+              {
+                "click": "goal-category-option-study"
+              },
+              {
+                "click": "goal-save-button"
+              }
+            ],
+            "waitFor": "form-save-error"
+          }
+        },
+        {
+          "id": "delete-failed-toast",
+          "kind": "toast",
+          "open": {
+            "steps": [
+              {
+                "click": "goal-menu-button"
+              },
+              {
+                "click": "goal-delete-button"
+              },
+              {
+                "click": "delete-confirm-button"
+              }
+            ],
+            "waitFor": "delete-failed-toast"
+          }
+        },
+        {
+          "id": "period-calendar",
+          "kind": "sheet",
+          "open": {
+            "steps": [
+              {
+                "click": "add-goal-button"
+              },
+              {
+                "click": "goal-period-field"
+              }
+            ],
+            "waitFor": "period-calendar"
+          }
+        },
+        {
+          "id": "goal-edit-sheet",
+          "kind": "sheet",
+          "open": {
+            "steps": [
+              {
+                "click": "goal-menu-button"
+              },
+              {
+                "click": "goal-edit-button"
+              }
+            ],
+            "waitFor": "goal-edit-sheet"
+          }
+        },
+        {
+          "id": "category-required-note",
+          "kind": "sheet",
+          "open": {
+            "steps": [
+              {
+                "click": "add-goal-button"
+              },
+              {
+                "fill": "goal-name-input",
+                "value": "목표"
+              },
+              {
+                "click": "goal-save-button"
+              }
+            ],
+            "waitFor": "goal-category-required-note"
+          }
+        }
+      ]
+    },
+    {
+      "screen": "goal-list",
+      "state": "loading",
+      "url": "/goal-list?state=loading",
+      "scenario": "goal-list.loading",
+      "viewport": [
+        "mobile",
+        "tablet"
+      ]
+    },
+    {
+      "screen": "goal-list",
+      "state": "empty",
+      "url": "/goal-list?state=empty",
+      "scenario": "goal-list.empty",
+      "viewport": [
+        "mobile",
+        "tablet"
+      ],
+      "overlays": [
+        {
+          "id": "goal-form-sheet",
+          "kind": "sheet",
+          "open": {
+            "steps": [
+              {
+                "click": "create-goal-button"
+              }
+            ],
+            "waitFor": "goal-form-sheet"
+          }
+        },
+        {
+          "id": "form-save-error",
+          "kind": "sheet",
+          "open": {
+            "steps": [
+              {
+                "click": "create-goal-button"
+              },
+              {
+                "fill": "goal-name-input",
+                "value": "목표"
+              },
+              {
+                "click": "goal-category-option-study"
+              },
+              {
+                "click": "goal-save-button"
+              }
+            ],
+            "waitFor": "form-save-error"
+          }
+        },
+        {
+          "id": "period-calendar",
+          "kind": "sheet",
+          "open": {
+            "steps": [
+              {
+                "click": "create-goal-button"
+              },
+              {
+                "click": "goal-period-field"
+              }
+            ],
+            "waitFor": "period-calendar"
+          }
+        }
+      ]
+    },
+    {
+      "screen": "goal-list",
+      "state": "error",
+      "url": "/goal-list?state=error",
+      "scenario": "goal-list.error",
+      "viewport": [
+        "mobile",
+        "tablet"
+      ]
+    },
+    {
+      "screen": "goal-detail",
+      "state": "default",
+      "url": "/goal-detail?state=default",
+      "scenario": "goal-detail.default",
+      "viewport": [
+        "mobile",
+        "tablet"
+      ],
+      "overlays": [
+        {
+          "id": "sub-goal-form-sheet",
+          "kind": "sheet",
+          "open": {
+            "steps": [
+              {
+                "click": "add-sub-goal-button"
+              }
+            ],
+            "waitFor": "sub-goal-form-sheet"
+          }
+        },
+        {
+          "id": "checklist-form-sheet",
+          "kind": "sheet",
+          "open": {
+            "steps": [
+              {
+                "click": "add-checklist-button"
+              }
+            ],
+            "waitFor": "checklist-form-sheet"
+          }
+        },
+        {
+          "id": "period-calendar",
+          "kind": "sheet",
+          "open": {
+            "steps": [
+              {
+                "click": "add-checklist-button"
+              },
+              {
+                "click": "checklist-period-field"
+              }
+            ],
+            "waitFor": "period-calendar"
+          }
+        },
+        {
+          "id": "item-menu",
+          "kind": "popover",
+          "open": {
+            "steps": [
+              {
+                "click": "item-menu-button"
+              }
+            ],
+            "waitFor": "item-menu"
+          }
+        },
+        {
+          "id": "deleted-toast",
+          "kind": "toast",
+          "open": {
+            "steps": [
+              {
+                "click": "item-menu-button"
+              },
+              {
+                "click": "item-delete-button"
+              },
+              {
+                "click": "toast-action-button"
+              }
+            ],
+            "waitFor": "deleted-toast"
+          }
+        },
+        {
+          "id": "form-save-error",
+          "kind": "sheet",
+          "open": {
+            "steps": [
+              {
+                "click": "add-checklist-button"
+              },
+              {
+                "fill": "checklist-name-input",
+                "value": "체크리스트"
+              },
+              {
+                "click": "checklist-save-button"
+              }
+            ],
+            "waitFor": "form-save-error"
+          }
+        },
+        {
+          "id": "delete-failed-toast",
+          "kind": "toast",
+          "open": {
+            "steps": [
+              {
+                "click": "item-menu-button"
+              },
+              {
+                "click": "item-delete-button"
+              }
+            ],
+            "waitFor": "delete-failed-toast"
+          }
+        }
+      ]
+    },
+    {
+      "screen": "goal-detail",
+      "state": "loading",
+      "url": "/goal-detail?state=loading",
+      "scenario": "goal-detail.loading",
+      "viewport": [
+        "mobile",
+        "tablet"
+      ]
+    },
+    {
+      "screen": "goal-detail",
+      "state": "empty",
+      "url": "/goal-detail?state=empty",
+      "scenario": "goal-detail.empty",
+      "viewport": [
+        "mobile",
+        "tablet"
+      ],
+      "overlays": [
+        {
+          "id": "sub-goal-form-sheet",
+          "kind": "sheet",
+          "open": {
+            "steps": [
+              {
+                "click": "add-sub-goal-button"
+              }
+            ],
+            "waitFor": "sub-goal-form-sheet"
+          }
+        },
+        {
+          "id": "form-save-error",
+          "kind": "sheet",
+          "open": {
+            "steps": [
+              {
+                "click": "add-sub-goal-button"
+              },
+              {
+                "fill": "sub-goal-name-input",
+                "value": "세부목표"
+              },
+              {
+                "click": "sub-goal-save-button"
+              }
+            ],
+            "waitFor": "form-save-error"
+          }
+        },
+        {
+          "id": "period-calendar",
+          "kind": "sheet",
+          "open": {
+            "steps": [
+              {
+                "click": "add-sub-goal-button"
+              },
+              {
+                "click": "sub-goal-period-field"
+              }
+            ],
+            "waitFor": "period-calendar"
+          }
+        }
+      ]
+    },
+    {
+      "screen": "goal-detail",
+      "state": "error",
+      "url": "/goal-detail?state=error",
+      "scenario": "goal-detail.error",
+      "viewport": [
+        "mobile",
+        "tablet"
+      ]
+    },
+    {
+      "screen": "month-view",
+      "state": "default",
+      "url": "/month-view?state=default",
+      "scenario": "month-view.default",
+      "viewport": [
+        "mobile",
+        "tablet"
+      ],
+      "overlays": [
+        {
+          "id": "day-preview-sheet",
+          "kind": "sheet",
+          "open": {
+            "steps": [
+              {
+                "click": "month-date-cell"
+              }
+            ],
+            "waitFor": "day-preview-sheet"
+          }
+        }
+      ]
+    },
+    {
+      "screen": "month-view",
+      "state": "loading",
+      "url": "/month-view?state=loading",
+      "scenario": "month-view.loading",
+      "viewport": [
+        "mobile",
+        "tablet"
+      ]
+    },
+    {
+      "screen": "month-view",
+      "state": "empty",
+      "url": "/month-view?state=empty",
+      "scenario": "month-view.empty",
+      "viewport": [
+        "mobile",
+        "tablet"
+      ]
+    },
+    {
+      "screen": "month-view",
+      "state": "error",
+      "url": "/month-view?state=error",
+      "scenario": "month-view.error",
+      "viewport": [
+        "mobile",
+        "tablet"
+      ]
+    },
+    {
+      "screen": "review",
+      "state": "default",
+      "url": "/review?state=default",
+      "scenario": "review.default",
+      "viewport": [
+        "mobile",
+        "tablet"
+      ]
+    },
+    {
+      "screen": "review",
+      "state": "loading",
+      "url": "/review?state=loading",
+      "scenario": "review.loading",
+      "viewport": [
+        "mobile",
+        "tablet"
+      ]
+    },
+    {
+      "screen": "review",
+      "state": "empty",
+      "url": "/review?state=empty",
+      "scenario": "review.empty",
+      "viewport": [
+        "mobile",
+        "tablet"
+      ]
+    },
+    {
+      "screen": "review",
+      "state": "gap-week",
+      "url": "/review?state=gap-week",
+      "scenario": "review.gap-week",
+      "viewport": [
+        "mobile",
+        "tablet"
+      ]
+    },
+    {
+      "screen": "review",
+      "state": "error",
+      "url": "/review?state=error",
+      "scenario": "review.error",
+      "viewport": [
+        "mobile",
+        "tablet"
+      ]
+    },
+    {
+      "screen": "review",
+      "state": "week-planned",
+      "url": "/review?state=week-planned",
+      "scenario": "review.week-planned",
+      "viewport": [
+        "mobile",
+        "tablet"
+      ]
+    },
+    {
+      "screen": "week-picker",
+      "state": "default",
+      "url": "/week-picker?state=default",
+      "scenario": "week-picker.default",
+      "viewport": [
+        "mobile",
+        "tablet"
+      ]
+    },
+    {
+      "screen": "week-picker",
+      "state": "loading",
+      "url": "/week-picker?state=loading",
+      "scenario": "week-picker.loading",
+      "viewport": [
+        "mobile",
+        "tablet"
+      ]
+    },
+    {
+      "screen": "week-picker",
+      "state": "year-loading",
+      "url": "/week-picker?state=year-loading",
+      "scenario": "week-picker.year-loading",
+      "viewport": [
+        "mobile",
+        "tablet"
+      ]
+    },
+    {
+      "screen": "week-picker",
+      "state": "error",
+      "url": "/week-picker?state=error",
+      "scenario": "week-picker.error",
+      "viewport": [
+        "mobile",
+        "tablet"
+      ]
+    },
+    {
+      "screen": "week-picker",
+      "state": "long-history",
+      "url": "/week-picker?state=long-history",
+      "scenario": "week-picker.long-history",
+      "viewport": [
+        "mobile",
+        "tablet"
+      ]
+    },
+    {
+      "screen": "week-picker",
+      "state": "gap-year",
+      "url": "/week-picker?state=gap-year",
+      "scenario": "week-picker.gap-year",
+      "viewport": [
+        "mobile",
+        "tablet"
+      ]
+    },
+    {
+      "screen": "past-goals",
+      "state": "default",
+      "url": "/past-goals?state=default",
+      "scenario": "past-goals.default",
+      "viewport": [
+        "mobile",
+        "tablet"
+      ]
+    },
+    {
+      "screen": "past-goals",
+      "state": "loading",
+      "url": "/past-goals?state=loading",
+      "scenario": "past-goals.loading",
+      "viewport": [
+        "mobile",
+        "tablet"
+      ]
+    },
+    {
+      "screen": "past-goals",
+      "state": "empty",
+      "url": "/past-goals?state=empty",
+      "scenario": "past-goals.empty",
+      "viewport": [
+        "mobile",
+        "tablet"
+      ]
+    },
+    {
+      "screen": "past-goals",
+      "state": "error",
+      "url": "/past-goals?state=error",
+      "scenario": "past-goals.error",
+      "viewport": [
+        "mobile",
+        "tablet"
+      ]
+    },
+    {
+      "screen": "past-goals",
+      "state": "detail",
+      "url": "/past-goals?state=detail",
+      "scenario": "past-goals.detail",
+      "viewport": [
+        "mobile",
+        "tablet"
+      ],
+      "overlays": [
+        {
+          "id": "restart-form-sheet",
+          "kind": "sheet",
+          "open": {
+            "steps": [
+              {
+                "click": "restart-button"
+              }
+            ],
+            "waitFor": "restart-form-sheet"
+          }
+        },
+        {
+          "id": "period-calendar",
+          "kind": "sheet",
+          "open": {
+            "steps": [
+              {
+                "click": "restart-button"
+              },
+              {
+                "click": "restart-period-field"
+              }
+            ],
+            "waitFor": "period-calendar"
+          }
+        },
+        {
+          "id": "restart-save-error",
+          "kind": "sheet",
+          "open": {
+            "steps": [
+              {
+                "click": "restart-button"
+              },
+              {
+                "click": "restart-save-button"
+              }
+            ],
+            "waitFor": "restart-save-error"
+          }
+        },
+        {
+          "id": "restarted-toast",
+          "kind": "toast",
+          "open": {
+            "steps": [
+              {
+                "click": "restart-button"
+              },
+              {
+                "click": "restart-save-button"
+              },
+              {
+                "click": "restart-save-button"
+              }
+            ],
+            "waitFor": "restarted-toast"
+          }
+        },
+        {
+          "id": "past-goal-menu",
+          "kind": "popover",
+          "open": {
+            "steps": [
+              {
+                "click": "past-goal-menu-button"
+              }
+            ],
+            "waitFor": "past-goal-menu"
+          }
+        },
+        {
+          "id": "delete-confirm-sheet",
+          "kind": "sheet",
+          "open": {
+            "steps": [
+              {
+                "click": "past-goal-menu-button"
+              },
+              {
+                "click": "past-goal-delete-button"
+              }
+            ],
+            "waitFor": "delete-confirm-sheet"
+          }
+        },
+        {
+          "id": "delete-failed-toast",
+          "kind": "toast",
+          "open": {
+            "steps": [
+              {
+                "click": "past-goal-menu-button"
+              },
+              {
+                "click": "past-goal-delete-button"
+              },
+              {
+                "click": "delete-confirm-button"
+              }
+            ],
+            "waitFor": "delete-failed-toast"
+          }
+        }
+      ]
+    },
+    {
+      "screen": "settings",
+      "state": "default",
+      "url": "/settings?state=default",
+      "scenario": "settings.default",
+      "viewport": [
+        "mobile",
+        "tablet"
+      ],
+      "overlays": [
+        {
+          "id": "week-start-sheet",
+          "kind": "sheet",
+          "open": {
+            "steps": [
+              {
+                "click": "week-start-row"
+              }
+            ],
+            "waitFor": "week-start-sheet"
+          }
+        },
+        {
+          "id": "week-start-saved-toast",
+          "kind": "toast",
+          "open": {
+            "steps": [
+              {
+                "click": "week-start-row"
+              },
+              {
+                "click": "week-start-option"
+              },
+              {
+                "click": "toast-action-button"
+              }
+            ],
+            "waitFor": "week-start-saved-toast"
+          }
+        },
+        {
+          "id": "save-failed-toast",
+          "kind": "toast",
+          "open": {
+            "steps": [
+              {
+                "click": "week-start-row"
+              },
+              {
+                "click": "week-start-option"
+              }
+            ],
+            "waitFor": "save-failed-toast"
+          }
+        },
+        {
+          "id": "logout-confirm-dialog",
+          "kind": "dialog",
+          "open": {
+            "steps": [
+              {
+                "click": "logout-row"
+              }
+            ],
+            "waitFor": "logout-confirm-dialog"
+          }
+        }
+      ]
+    },
+    {
+      "screen": "settings",
+      "state": "loading",
+      "url": "/settings?state=loading",
+      "scenario": "settings.loading",
+      "viewport": [
+        "mobile",
+        "tablet"
+      ]
+    },
+    {
+      "screen": "settings",
+      "state": "error",
+      "url": "/settings?state=error",
+      "scenario": "settings.error",
+      "viewport": [
+        "mobile",
+        "tablet"
+      ]
+    },
+    {
+      "screen": "withdraw",
+      "state": "default",
+      "url": "/withdraw?state=default",
+      "scenario": "withdraw.default",
+      "viewport": [
+        "mobile",
+        "tablet"
+      ]
+    },
+    {
+      "screen": "withdraw",
+      "state": "loading",
+      "url": "/withdraw?state=loading",
+      "scenario": "withdraw.loading",
+      "viewport": [
+        "mobile",
+        "tablet"
+      ]
+    },
+    {
+      "screen": "withdraw",
+      "state": "error",
+      "url": "/withdraw?state=error",
+      "scenario": "withdraw.error",
+      "viewport": [
+        "mobile",
+        "tablet"
+      ]
+    },
+    {
+      "screen": "withdraw",
+      "state": "confirm",
+      "url": "/withdraw?state=confirm",
+      "scenario": "withdraw.confirm",
+      "viewport": [
+        "mobile",
+        "tablet"
+      ]
+    },
+    {
+      "screen": "withdraw",
+      "state": "submitting",
+      "url": "/withdraw?state=submitting",
+      "scenario": "withdraw.submitting",
+      "viewport": [
+        "mobile",
+        "tablet"
+      ]
+    },
+    {
+      "screen": "withdraw",
+      "state": "withdraw-error",
+      "url": "/withdraw?state=withdraw-error",
+      "scenario": "withdraw.withdraw-error",
+      "viewport": [
+        "mobile",
+        "tablet"
+      ]
+    },
+    {
+      "screen": "withdraw",
+      "state": "done",
+      "url": "/withdraw?state=done",
+      "scenario": "withdraw.done",
+      "viewport": [
+        "mobile",
+        "tablet"
+      ]
+    },
+    {
+      "screen": "terms",
+      "state": "default",
+      "url": "/terms?state=default",
+      "scenario": "terms.default",
+      "viewport": [
+        "mobile",
+        "tablet"
+      ]
+    },
+    {
+      "screen": "terms",
+      "state": "privacy",
+      "url": "/terms?state=privacy",
+      "scenario": "terms.privacy",
+      "viewport": [
+        "mobile",
+        "tablet"
+      ]
+    },
+    {
+      "screen": "terms",
+      "state": "loading",
+      "url": "/terms?state=loading",
+      "scenario": "terms.loading",
+      "viewport": [
+        "mobile",
+        "tablet"
+      ]
+    },
+    {
+      "screen": "terms",
+      "state": "error",
+      "url": "/terms?state=error",
+      "scenario": "terms.error",
+      "viewport": [
+        "mobile",
+        "tablet"
+      ]
+    },
+    {
+      "screen": "notice",
+      "state": "default",
+      "url": "/notice?state=default",
+      "scenario": "notice.default",
+      "viewport": [
+        "mobile",
+        "tablet"
+      ]
+    },
+    {
+      "screen": "notice",
+      "state": "session-expired",
+      "url": "/notice?state=session-expired",
+      "scenario": "notice.session-expired",
+      "viewport": [
+        "mobile",
+        "tablet"
+      ]
+    },
+    {
+      "screen": "notice",
+      "state": "maintenance",
+      "url": "/notice?state=maintenance",
+      "scenario": "notice.maintenance",
+      "viewport": [
+        "mobile",
+        "tablet"
+      ]
+    }
+  ]
+}

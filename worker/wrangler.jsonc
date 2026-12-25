@@ -1,0 +1,24 @@
+// 차곡 Worker 운영 설정 — (worker) npx wrangler deploy
+// 화면은 ../dist-live (VITE_API_MODE=live 로 빌드한 것). 아래 YOUR_… 값은 자기 프로젝트 값으로 바꾼다. 비밀 키는 여기에 쓰지 않는다 — `npx wrangler secret put` 으로만.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "chagok",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "../dist-live",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "vars": {
+    "SUPABASE_URL": "https://YOUR-PROJECT.supabase.co",
+    // 공개 키 — 화면에도 들어가는 키라 여기 적어도 된다
+    "SUPABASE_PUBLISHABLE_KEY": "sb_publishable_YOUR_KEY",
+    // 카카오 REST API 키 — 로그인 주소에 그대로 실리는 공개 값. 클라이언트 시크릿은 여기 쓰지 않는다
+    "KAKAO_REST_KEY": "YOUR_KAKAO_REST_KEY",
+    // 카카오 앱 id — 공개 값 (연결 끊기 알림 확인용)
+    "KAKAO_APP_ID": "YOUR_KAKAO_APP_ID"
+  },
+  "observability": { "enabled": true }
+}
