@@ -15,10 +15,10 @@ export class ApiError extends Error {
 
 const EXPIRED_CODES = new Set(["no-session", "session-expired", "bad-token"]);
 
-/** 세션을 지우고 시작 화면의 로그인 오류 상태로 보낸다 (처음부터 다시 그려 상태를 비운다) */
+/** 세션을 지우고 「로그인이 끝났어요」 안내로 보낸다 (처음부터 다시 그려 상태를 비운다 · QA C-17) */
 function expire(reason: string): never {
   clearSession();
-  location.replace(`/start?login=error&reason=${encodeURIComponent(reason)}`);
+  location.replace(`/notice?reason=${encodeURIComponent(reason)}`);
   throw new ApiError(401, reason);
 }
 
@@ -48,9 +48,19 @@ function refreshSession(): Promise<boolean> {
   return refreshing;
 }
 
-/** 모든 /api 요청의 입구 — live 에서는 Authorization 을 붙이고 만료 · 401 을 처리한다 */
+/** 점검 중(503 maintenance)이면 점검 안내로 — 안내의 [새로고침]이 보던 화면으로 돌아올 수 있게 주소를 함께 둔다 (QA C-18) */
+async function orMaintenance(res: Response): Promise<Response> {
+  if (res.status !== 503) return res;
+  const code = ((await res.clone().json().catch(() => null)) as { error?: string } | null)?.error;
+  if (code !== "maintenance") return res;
+  if (location.pathname !== "/notice") location.replace(`/notice?reason=maintenance&from=${encodeURIComponent(location.pathname + location.search)}`);
+  // 화면을 옮기는 중이므로 이 요청은 끝내지 않는다 (오류 화면이 잠깐 비치지 않게)
+  return new Promise<Response>(() => {});
+}
+
+/** 모든 /api 요청의 입구 — 점검을 가리고, live 에서는 Authorization 을 붙이고 만료 · 401 을 처리한다 */
 async function apiFetch(url: string, init: RequestInit = {}, retried = false): Promise<Response> {
-  if (!API_LIVE) return fetch(url, init);
+  if (!API_LIVE) return orMaintenance(await fetch(url, init));
   let s = getSession();
   // 만료 1분 전이면 미리 갱신
   if (s && s.expiresAt * 1000 - Date.now() < 60_000) {
@@ -59,7 +69,7 @@ async function apiFetch(url: string, init: RequestInit = {}, retried = false): P
   }
   const headers = new Headers(init.headers);
   if (s) headers.set("Authorization", `Bearer ${s.access}`);
-  const res = await fetch(url, { ...init, headers });
+  const res = await orMaintenance(await fetch(url, { ...init, headers }));
   if (res.status === 401) {
     const code = ((await res.clone().json().catch(() => null)) as { error?: string } | null)?.error;
     if (code && EXPIRED_CODES.has(code)) {
@@ -112,6 +122,8 @@ function primedData<T>(url: string | null): T | null {
 export type Fetched<T> = {
   data: T | null;
   error: boolean;
+  /** 실패한 응답의 상태 코드 (연결 실패면 null) — 404 는 「없는 것」으로 따로 안내한다 */
+  status: number | null;
   loading: boolean;
   reload: () => void;
   set: (next: T | ((prev: T) => T)) => void;
@@ -121,6 +133,7 @@ export type Fetched<T> = {
 export function useFetch<T>(url: string | null): Fetched<T> {
   const [data, setData] = useState<T | null>(() => primedData<T>(url));
   const [error, setError] = useState(false);
+  const [status, setStatus] = useState<number | null>(null);
   const [loading, setLoading] = useState(true);
   const [tick, setTick] = useState(0);
 
@@ -140,8 +153,9 @@ export function useFetch<T>(url: string | null): Fetched<T> {
           setLoading(false);
         }
       })
-      .catch(() => {
+      .catch((e) => {
         if (alive) {
+          setStatus(e instanceof ApiError ? e.status : null);
           setError(true);
           setLoading(false);
         }
@@ -155,5 +169,5 @@ export function useFetch<T>(url: string | null): Fetched<T> {
   const set = useCallback((next: T | ((prev: T) => T)) => {
     setData((prev) => (typeof next === "function" ? (next as (p: T) => T)(prev as T) : next));
   }, []);
-  return { data, error, loading, reload, set };
+  return { data, error, status, loading, reload, set };
 }

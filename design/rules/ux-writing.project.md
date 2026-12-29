@@ -88,3 +88,7 @@ core §2.2 말투 표와 다르게 쓰는 자리만.
 | 예시 체크리스트 | 구체 행동 + 분량("러닝 30분"), 같은 목표 안에서 겹치지 않게. 세부목표는 명사형 | common.sample-goal.* |
 | 주 고르기 칸 | 칸 글자는 「{n}주」 + 달성률(숫자 먼저), 읽기 이름은 전체 주 이름 · 기간 · 달성률을 가운뎃점으로 잇는다. 이번 주 · 지난주 버튼은 토 · 일 「이번 주로」, 월~금 「지난주로」 | week-picker.default.cell-aria · current-this · current-last |
 | 필수 선택 안내 | 저장 · 다음을 막지 않고 고르지 않은 이유 + 할 일 한 줄 (「분야를 골라 주세요」) | goal-list.*.category-required-note · start.goal-select-direct.category-required-note |
+| 되돌리기 실패 | "되돌리지 못했어요" + 다시 시도 | common.toast.undo-failed |
+| 빈 날 | 지난 날은 "이 날은 놓은 일이 없었어요", 오늘 뒤의 날은 "없어요". 체크 안내를 대신한다 | today.past-day · past-week-day · future-day empty-note |
+| 상태 범례 | 낱말만 쓴다 (완료 · 배치 · 놓침). 모양 설명은 화면의 그림이 맡는다 | common.legend |
+| 시각 뒤 조사 | 분에 따라 조사가 달라지면 조사를 붙이지 않고 가운뎃점으로 잇는다 ("옮겼어요 · 토요일 오전 10:00") | week-plan.moved-toast-time |

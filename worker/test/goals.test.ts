@@ -117,16 +117,16 @@ test("POST /api/goals/:id/sub-goals — 기간 없으면 null(목표 기간) →
 test("PUT /api/sub-goals/:id → sub_goal_update", async () => {
   const { call, rpcCalls } = await setup();
   await call("PUT", `/api/sub-goals/${S}`, { name: "단어 500개", start: "2026-12-14", end: "2027-01-31" });
-  assert.deepEqual(rpcCalls(), [{ fn: "sub_goal_update", args: { p_sub: S, p: { name: "단어 500개", start: "2026-12-14", end: "2027-01-31" } } }]);
+  assert.deepEqual(rpcCalls(), [{ fn: "sub_goal_update", args: { p_sub: S, p: { name: "단어 500개", start: "2026-12-14", end: "2027-01-31" }, p_today: "2026-12-22" } }]);
 });
 
-test("POST /api/sub-goals/:id/checklists — 요일 고정: 횟수 = 요일 수 · 겹침 정리 · 화면의 기간은 안 넘김", async () => {
+test("POST /api/sub-goals/:id/checklists — 요일 고정: 횟수 = 요일 수 · 겹침 정리 · 고른 기간을 넘김 (QA C-01)", async () => {
   const { call, rpcCalls } = await setup();
   await call("POST", `/api/sub-goals/${S}/checklists`, { name: "10쪽 읽기", repeat: "days", days: ["mon", "fri", "mon"], count: 3, start: "2026-12-14", end: "2027-01-31" });
   await call("POST", `/api/sub-goals/${S}/checklists`, { name: "서평", repeat: "count", days: ["wed"], count: 2 });
   assert.deepEqual(rpcCalls(), [
-    { fn: "checklist_create", args: { p_sub: S, p: { name: "10쪽 읽기", repeat: "days", days: ["mon", "fri"], count: 2 }, p_today: "2026-12-22" } },
-    { fn: "checklist_create", args: { p_sub: S, p: { name: "서평", repeat: "count", days: [], count: 2 }, p_today: "2026-12-22" } },
+    { fn: "checklist_create", args: { p_sub: S, p: { name: "10쪽 읽기", repeat: "days", days: ["mon", "fri"], count: 2, start: "2026-12-14", end: "2027-01-31" }, p_today: "2026-12-22" } },
+    { fn: "checklist_create", args: { p_sub: S, p: { name: "서평", repeat: "count", days: [], count: 2, start: null, end: null }, p_today: "2026-12-22" } },
   ]);
 });
 
@@ -145,7 +145,7 @@ test("체크리스트 — 요일 0개 · 없는 요일 · 횟수 범위 밖 · �
 test("PUT /api/checklists/:id → checklist_update · 오늘", async () => {
   const { call, rpcCalls } = await setup();
   await call("PUT", `/api/checklists/${C}`, { name: "쉐도잉 30분", repeat: "days", days: ["sat", "mon"], count: 3 });
-  assert.deepEqual(rpcCalls(), [{ fn: "checklist_update", args: { p_checklist: C, p: { name: "쉐도잉 30분", repeat: "days", days: ["sat", "mon"], count: 2 }, p_today: "2026-12-22" } }]);
+  assert.deepEqual(rpcCalls(), [{ fn: "checklist_update", args: { p_checklist: C, p: { name: "쉐도잉 30분", repeat: "days", days: ["sat", "mon"], count: 2, start: null, end: null }, p_today: "2026-12-22" } }]);
 });
 
 test("DELETE /api/items/:id · POST /api/items/:id/restore", async () => {

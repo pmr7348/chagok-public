@@ -101,6 +101,10 @@
         "summaryList": {
           "value": "6/6 요약 = 제목 줄 오른쪽 새싹 80 · 요약 면(1px --seed-color-palette-yellow-600 선 · 행 줄 1px yellow-600 · r3) · 라벨 열 72 t3 medium muted / 값 열 t5 medium fg-neutral(목표만 bold) · 세부목표 한 줄에 하나 · 체크리스트 = 이름 + 아래 DayTag 한 줄(이름↔칩 x1_5 · 항목↔항목 x4) · 첫 배치 안내 띠(yellow-200 · t4 medium) 요약 면 아래 x4 (design-rules 22.3; 이전: 줄 yellow-200 2px · 라벨 t4 regular muted / 값 t4 · 요일 small 글자 · 첫 배치 t3 muted 떠 있음)",
           "source": "ui-detail:A"
+        },
+        "summaryGroups": {
+          "value": "요약은 세부목표 아래 체크리스트 묶음 · 새싹 위 정렬 · 분야 미선택 점선 원 줄 (26.3)",
+          "source": "custom-spec"
         }
       },
       "components": {
@@ -519,6 +523,14 @@
         "weekStrip": {
           "value": "이번 주 칸 쌓기 영역은 층 1 면 안 층 2(yellow-100) 칸. 요일 띠 바깥은 굵은 선 없음 · 오늘 열 yellow-200 면",
           "source": "ui-detail:H"
+        },
+        "emptyDayCard": {
+          "value": "빈 날은 「오늘 할 일」 자리의 surface 카드(그림 x1×24 · 한 줄 · 버튼) · 틀은 유지 (design-rules 26.2)",
+          "source": "custom-spec"
+        },
+        "doneCardAndSprout": {
+          "value": "메달 카드는 할 일 목록 아래(x6) · phone 새싹은 달성률 링 카드 오른쪽 위 x12 (26.2)",
+          "source": "custom-spec"
         }
       },
       "components": {
@@ -966,6 +978,14 @@
         "viewSwitch": {
           "value": "보기 전환 SegmentedControl = 머리 줄 오른쪽 끝 고정 · 오늘 칩 그 왼쪽 · 월간 보기와 같은 자리 · tablet 본문 폭 같음 (design-rules 20절)",
           "source": "ui-detail:M"
+        },
+        "stacking": {
+          "value": "같은 칸은 위아래 쌓기(블록 phone x12 · tablet x14 · 간격 x1) · 빈 시간 접힘 줄 44 · 현재 시각선 x0_5 carrot-1000 (26.1)",
+          "source": "custom-spec"
+        },
+        "sheets": {
+          "value": "편집 시트 보통 · 놓침 · 완료 세 모양 · 칩 아래 개수 · 좁은 칸 휠 t6 (26.4)",
+          "source": "custom-spec"
         }
       },
       "components": {
@@ -1315,6 +1335,10 @@
         "mobileHeader": {
           "value": "두 줄 머리 아랫줄 이전 · 다음 · 아바타 원 버튼은 선 없는 yellow-200 면",
           "source": "ui-detail:H"
+        },
+        "formAndDelete": {
+          "value": "폼 시트 내용 높이 · 이유 줄 고정 · 삭제 시트 목표 줄 · 전환 단추 맨 위 (26.7 · 26.9 · 26.10)",
+          "source": "custom-spec"
         }
       },
       "components": {
@@ -1961,6 +1985,10 @@
         "viewSwitch": {
           "value": "보기 전환 SegmentedControl = 머리 줄 오른쪽 끝 고정 · 오늘 칩 그 왼쪽 · 주간 계획과 같은 자리 (design-rules 20절)",
           "source": "ui-detail:M"
+        },
+        "tabletRows": {
+          "value": "tablet 줄 높이 x1×20~28 · 칸 점 5개 · 오른쪽 요약 같은 높이 (26.6)",
+          "source": "custom-spec"
         }
       },
       "components": {
@@ -2177,6 +2205,10 @@
         "list": {
           "value": "행 하나 = 층 1 둥근 칸(--seed-color-palette-gray-00 · --seed-radius-r3 · 선 없음 또는 1px --seed-color-palette-yellow-300) · 행 사이 --seed-dimension-x2 · 구분선 방식 폐지 (design-rules 3절)",
           "source": "ui-detail:B"
+        },
+        "missedList": {
+          "value": "놓친 일 보기 전용 목록 5개 + 더 보기 · tablet 왼쪽 열 (26.6)",
+          "source": "custom-spec"
         }
       },
       "components": {
@@ -2742,6 +2774,10 @@
         "list": {
           "value": "행 하나 = 층 1 둥근 칸(--seed-color-palette-gray-00 · --seed-radius-r3 · 선 없음 또는 1px --seed-color-palette-yellow-300) · 행 사이 --seed-dimension-x2 · 구분선 방식 폐지 (design-rules 3절)",
           "source": "ui-detail:B"
+        },
+        "ringAndSwitch": {
+          "value": "링 안 숫자 + 「최종 달성률」 ring-cap · 전환 단추 맨 위 (26.9 · 26.10)",
+          "source": "custom-spec"
         }
       },
       "components": {
@@ -2995,6 +3031,10 @@
         "list": {
           "value": "행 하나 = 층 1 둥근 칸(--seed-color-palette-gray-00 · --seed-radius-r3 · 선 없음 또는 1px --seed-color-palette-yellow-300) · 행 사이 --seed-dimension-x2 · 구분선 방식 폐지 (design-rules 3절)",
           "source": "ui-detail:B"
+        },
+        "groups": {
+          "value": "설정 / 약관·소개 / 계정 묶음(x6) · 탈퇴 글자 버튼 (26.8)",
+          "source": "custom-spec"
         }
       },
       "components": {

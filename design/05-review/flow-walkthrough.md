@@ -5,7 +5,7 @@
 - 대상: http://localhost:5797/ (개발 서버 · msw 모의 서버) · 검수일 2026-12-16 · 기준 화면 mobile 360×800 · tablet 820×1180 · 코드 해시 sha256:f5de991a470d4e21b12237dd6b9bd09d7e993e2406ab80a0290fe9bcd20e31ce (`code-hash` 결과 = build-log 라운드 8 = measure 기록)
 - 지난 회차: `design/05-review/history/flow-walkthrough-r2.md` (회차 2 · Critical 0 · Major 5 · Minor 10). 그 뒤 build-log 라운드 7 · 8 을 반영한 코드를 다시 조작했다.
 - 방법: Playwright(프로젝트 `node_modules/playwright`)로 실제 클릭 · 입력 · 키보드(Tab · Shift+Tab · Enter · Space · ESC) · 마우스 끌기 · 딤(어두운 바탕) 누르기 · 브라우저 뒤로/앞으로를 조작했다. `?state=` 주소는 시작점에만 썼고 그 뒤는 화면 안 조작으로만 옮겼다. 축소 모션 선호(reduced-motion)도 한 번 켜 봤다. 기준 계약: `design/02-structure/flows.md` F1~F10, 겹침 화면 여는 방법 `design/04-build/routes.json`.
-- 단계별 스크린샷 · 조작 로그: `{임시 폴더}\r3\shots\` · `{임시 폴더}\r3\log-{기능}.txt` (기능 흐름 f1a ~ f10 · 회귀 점검 k3 · k3b · k3d · k3e · 토스트 toastcover)
+- 단계별 스크린샷 · 조작 로그: `(로컬 임시 폴더)\r3\shots\` · `(로컬 임시 폴더)\r3\log-{기능}.txt` (기능 흐름 f1a ~ f10 · 회귀 점검 k3 · k3b · k3d · k3e · 토스트 toastcover)
 - 수치는 measure 측정값만 적었다: `design/04-build/evidence/wk3-48--today--default--save-failed-toast@mobile--audit.json` · `wk3-47--goal-detail--default@mobile--audit.json` · `wk3-47--goal-detail--default@tablet--audit.json` · `wk3-52--today--missed@mobile--audit.json` · `wk3-nav--today--past-day@mobile--audit.json`. 초점 테두리 · 스크롤 위치 같은 조작 결과는 조작 로그 값(참고)이고, 크기 · 위치 판정 근거는 위 측정 파일이다.
 - 이 파일은 review.json · fix-list.md 와 별개다 (판정 · 점수를 바꾸지 않음).
 - 모의 서버 특성: 화면을 옮길 때마다 저장 · 삭제 종류별 첫 요청 한 번은 일부러 실패한다(`src/mocks/store.ts`). 이 특성 자체는 지적하지 않았다.

@@ -126,6 +126,22 @@
 .gs-line-name .gs-chev { flex: none; width: var(--seed-dimension-x3); height: var(--seed-dimension-x3); }
 .gs-line-name .glyph { color: var(--seed-color-palette-carrot-1000); }
 
+/* ═══ 수정 라운드 57 — 발의 이유 줄 고정 자리(26.7) · 요일 칸 점선 · 기간 밖(26.3) · 제목 윗선 · 요약 묶음(A-12) ═══ */
+.start-foot .reason.reason-slot { min-height: var(--seed-line-height-t3); margin: 0 0 calc(var(--seed-dimension-x1) * -1); }
+.start-title-row { align-items: flex-start; }
+.day-notes { display: grid; gap: var(--seed-dimension-x1_5); }
+.past-note .past-swatch { border-color: var(--seed-color-palette-yellow-700); }
+.past-note .out-swatch { border-style: solid; border-color: transparent; background: var(--seed-color-bg-disabled); }
+.day-row { scroll-margin-block: var(--seed-dimension-x10); }
+.start-frame .chip-day[data-past] { background: transparent; border-style: dashed; border-color: var(--seed-color-palette-yellow-700); color: var(--seed-color-fg-neutral); }
+.start-frame .chip-day[data-past][aria-pressed="true"] { background: var(--seed-color-palette-yellow-200); border-color: var(--seed-color-palette-carrot-1000); color: var(--seed-color-palette-carrot-1000); }
+.start-frame .chip-day[data-outside]:disabled { background: var(--seed-color-bg-disabled); border-color: transparent; color: var(--seed-color-fg-disabled); }
+.start-frame .sum-list > div.sum-plan { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--seed-dimension-x3); }
+.sum-plan > dd { display: grid; gap: var(--seed-dimension-x5); }
+.sum-group { display: grid; gap: var(--seed-dimension-x2); }
+.sum-sub-name { margin: 0; font-size: var(--seed-font-size-t5); line-height: var(--seed-line-height-t5); font-weight: var(--seed-font-weight-bold); color: var(--seed-color-fg-neutral); word-break: keep-all; }
+.sum-group .sum-checks { gap: var(--seed-dimension-x3); padding-inline-start: var(--seed-dimension-x3); }
+
 .stage-group { display: flex; flex-direction: column; gap: var(--seed-dimension-x5); }
 .picked-summary, .period-facts { display: none; }
 
@@ -190,6 +206,7 @@
 
 /* ═══ 수정 라운드 32 — 온보딩 직접 입력의 「분야」 한 줄 · 선택 창 (design-rules 24.3 ③④) ═══ */
 .gs-cat { display: flex; align-items: center; gap: var(--seed-dimension-x2); min-height: calc(var(--seed-dimension-x1) * 11); margin-bottom: var(--seed-dimension-x2); padding-inline: var(--seed-dimension-x3); background: var(--seed-color-palette-yellow-100); border-radius: var(--seed-radius-r3); font-size: var(--seed-font-size-t4); line-height: var(--seed-line-height-t4); }
+.gs-cat:not([data-empty]) { padding-inline: var(--seed-dimension-x4); }
 .gs-cat .glyph { color: var(--seed-color-fg-neutral); --tint: var(--seed-color-palette-yellow-300); }
 .gs-cat-text { flex: 1; min-width: 0; display: flex; align-items: center; gap: var(--seed-dimension-x1); white-space: nowrap; }
 .gs-cat-label { color: var(--seed-color-fg-neutral-muted); }
@@ -199,7 +216,11 @@
 @media (prefers-reduced-motion: reduce) { .gs-cat-name[data-flash] { animation: none; } }
 .gs-cat-change { flex: none; min-height: calc(var(--seed-dimension-x1) * 11); color: var(--seed-color-fg-neutral); font-weight: var(--seed-font-weight-medium); margin-inline-end: calc(var(--seed-dimension-x2) * -1); }
 .gs-cat[data-empty] { padding-inline: 0; }
-.gs-cat-pick { flex: 1; align-self: stretch; min-height: calc(var(--seed-dimension-x1) * 11); padding: 0 var(--seed-dimension-x3) 0 calc(var(--seed-dimension-x3) + var(--seed-dimension-x5) + var(--seed-dimension-x2)); border: 0; background: none; border-radius: var(--seed-radius-r3); text-align: left; font: inherit; }
+/* 분야 미선택 — 고른 뒤와 같은 짜임: 점선 원 · 글자 · 오른쪽 「고르기 ›」 (A-09 · 24.3 ③). 왼쪽 선은 입력 칸 안쪽 여백 */
+.gs-cat-pick { flex: 1; display: flex; align-items: center; gap: var(--seed-dimension-x2); align-self: stretch; min-height: calc(var(--seed-dimension-x1) * 11); padding: 0 var(--seed-dimension-x4); border: 0; background: none; border-radius: var(--seed-radius-r3); text-align: left; font: inherit; cursor: pointer; }
+.gs-cat-hole { flex: none; width: var(--seed-dimension-x5); height: var(--seed-dimension-x5); border: calc(var(--seed-dimension-x0_5) / 2) dashed var(--seed-color-palette-yellow-700); border-radius: var(--seed-radius-full); }
+.gs-cat-pick .gs-cat-label { flex: 1; min-width: 0; }
+.gs-cat-act { flex: none; display: inline-flex; align-items: center; gap: var(--seed-dimension-x1); font-weight: var(--seed-font-weight-medium); color: var(--seed-color-fg-neutral); }
 .gs-cat-pop { min-width: calc(var(--seed-dimension-x1) * 50); background: var(--seed-color-bg-layer-default); border-radius: var(--seed-radius-r4); }
 .gs-cat-item { min-height: calc(var(--seed-dimension-x1) * 11); padding-inline: var(--seed-dimension-x4); display: flex; align-items: center; gap: var(--seed-dimension-x3); font-size: var(--seed-font-size-t4); font-weight: var(--seed-font-weight-medium); color: var(--seed-color-fg-neutral); }
 .gs-cat-item .glyph { color: var(--seed-color-fg-neutral); --tint: var(--seed-color-palette-yellow-300); }

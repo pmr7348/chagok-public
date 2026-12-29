@@ -86,7 +86,7 @@ export function AchievementMeter({
           </span>
         ) : null}
       </span>
-      {caption ? <small className="ring-cap">{caption}</small> : null}
+      {caption ? <small className="ring-cap" data-none={none || undefined}>{caption}</small> : null}
       </span>
       {size === "large" ? (
         <span className="meter-tx">

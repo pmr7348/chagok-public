@@ -1,20 +1,20 @@
 import { rateText } from "../../lib/rate.ts";
-import { useEffect, useState } from "react";
-import { ActionButton } from "@seed-design/react";
-import { getJson, prime, send, useFetch } from "../../lib/api.ts";
+import { useEffect, useRef, useState } from "react";
+import { ApiError, getJson, prime, send, useFetch } from "../../lib/api.ts";
 import { t } from "../../lib/content.ts";
 import { TODAY, addDays, dateShort, monthOf, yearOf } from "../../lib/dates.ts";
-import { FormSheet, PeriodField, TextInput, type Period } from "../../lib/forms.tsx";
+import { FormSheet, NAME_MAX, nameLength, PeriodField, TextInput, type Period } from "../../lib/forms.tsx";
 import { MoreMenu } from "../../lib/menu.tsx";
 import { navigate, useLocation } from "../../lib/router.tsx";
 import { AppShell, ErrorState, SkeletonRows, SkeletonScreen } from "../../lib/shell.tsx";
-import { Sheet } from "../../lib/sheet.tsx";
+import { closeThen } from "../../lib/sheet.tsx";
 import { useToast } from "../../lib/toast.tsx";
-import { useSaveBeat } from "../../lib/motion.ts";
+import { reducedMotion, useSaveBeat } from "../../lib/motion.ts";
 import { useIsTablet } from "../../lib/useIsTablet.ts";
 import { BrandActionButton } from "../../components/custom/BrandActionButton/index.tsx";
 import { GoalCard, type GoalInfo } from "../../components/custom/GoalCard/index.tsx";
-import { ProgressToggle } from "../_shared/goals.tsx";
+import { DeleteSheet, GoneGoal, ProgressToggle, deleteOnce, useToggleIn } from "../_shared/goals.tsx";
+import { RowCollapse } from "../../components/custom/RowCollapse/index.tsx";
 import { StateArt } from "../../components/custom/StateArt/index.tsx";
 import { SurfacePanel } from "../../components/custom/SurfacePanel/index.tsx";
 
@@ -29,15 +29,17 @@ type PastDetail = {
 const b = "screens.past-goals";
 const endedLabel = (end: string) => t(`${b}.default.past-goal-ended`, { year: yearOf(end), month: monthOf(end) });
 
-function PastDetailPane({ id, onGone }: { id: string; onGone: () => void }) {
+function PastDetailPane({ id, onGone }: { id: string; onGone: (id: string) => void }) {
   const q = useFetch<PastDetail>(`/api/past-goals/${id}`);
   const toast = useToast();
   const tabletNow = useIsTablet();
   const [restart, setRestart] = useState(false);
   const [name, setName] = useState("");
   const [period, setPeriod] = useState<Period>({ start: null, end: null });
-  const [err, setErr] = useState(false);
+  const [err, setErr] = useState<unknown>(null);
   const [del, setDel] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const busyRef = useRef(false);
   const d = q.data;
 
   useEffect(() => {
@@ -52,7 +54,7 @@ function PastDetailPane({ id, onGone }: { id: string; onGone: () => void }) {
   const [saved, beat] = useSaveBeat();
   // 저장이 끝난 뒤에만 성공을 알린다 (wk-14) — 실패하면 시트는 열린 채 오류 한 줄 + 입력값이 남는다
   const doRestart = () => {
-    setErr(false);
+    setErr(null);
     setSaving(true);
     send("POST", `/api/past-goals/${id}/restart`, { name, ...period })
       .then(async (res) => {
@@ -67,26 +69,32 @@ function PastDetailPane({ id, onGone }: { id: string; onGone: () => void }) {
         await new Promise<void>((done) => requestAnimationFrame(() => requestAnimationFrame(() => done())));
         // 성공하면 목표 목록으로 가서 새 목표를 보인다 (F8 4단계)
         navigate(tabletNow && newId ? `/goal-detail?goal=${newId}` : "/goal-list");
-        toast.show({ message: t(`${b}.detail.restarted-toast`), testid: "restarted-toast" });
+        // 다시 시작한 목표는 바로 배치로 이어진다 (QA C-20)
+        toast.show({ message: t(`${b}.detail.restarted-toast`), action: { label: t(`${b}.detail.restarted-action`), onClick: () => navigate("/week-plan") }, testid: "restarted-toast" });
       })
-      .catch(() => {
+      .catch((e) => {
         setSaving(false);
-        setErr(true);
+        setErr(e);
       });
   };
-  const doDelete = () => {
-    send("DELETE", `/api/past-goals/${id}`)
-      .then(() => {
-        setDel(false);
-        onGone();
-      })
-      .catch(() => {
-        setDel(false);
-        toast.show({ message: t(`${b}.detail.delete-failed-toast`), action: { label: t("common.action.retry"), onClick: doDelete }, testid: "delete-failed-toast" });
-      });
+  const doDelete = async () => {
+    if (busyRef.current) return;
+    busyRef.current = true;
+    setBusy(true);
+    try {
+      await deleteOnce(`/api/past-goals/${id}`);
+      await closeThen(() => setDel(false));
+      onGone(id);
+    } catch {
+      setDel(false);
+      toast.show({ message: t(`${b}.detail.delete-failed-toast`), action: { label: t("common.action.retry"), onClick: () => void doDelete() }, testid: "delete-failed-toast" });
+    } finally {
+      busyRef.current = false;
+      setBusy(false);
+    }
   };
 
-  if (q.error) return <ErrorState screen="past-goals" onRetry={q.reload} />;
+  if (q.error) return q.status === 404 ? <GoneGoal to="/past-goals" /> : <ErrorState screen="past-goals" onRetry={q.reload} />;
   if (!d) return <SkeletonRows label={t(`${b}.loading.label`)} panels={[2, 2]} className="sk-detail" />;
   const g = d.goal;
   const keys = `${b}.detail.restart-form-sheet`;
@@ -119,7 +127,7 @@ function PastDetailPane({ id, onGone }: { id: string; onGone: () => void }) {
           </SurfacePanel>
         ))}
       </section>
-      <BrandActionButton size="large" className="gd-restart" onClick={() => { setErr(false); setRestart(true); }} data-testid="restart-button">
+      <BrandActionButton size="large" className="gd-restart" onClick={() => { setErr(null); setRestart(true); }} data-testid="restart-button">
         {t(`${b}.detail.restart-button`)}
       </BrandActionButton>
       <FormSheet
@@ -132,7 +140,9 @@ function PastDetailPane({ id, onGone }: { id: string; onGone: () => void }) {
         onSave={doRestart}
         saving={saving}
         saved={saved}
-        errorText={err ? t(`${keys}.restart-save-error`) : null}
+        disabled={!name.trim() || !period.start || !period.end}
+        disabledReason={!name.trim() ? t(`${keys}.name-required-reason`) : t("common.reason.period-required")}
+        errorText={err ? (err instanceof ApiError && err.status === 400 && nameLength(name) > NAME_MAX ? t("common.reason.name-too-long", { max: NAME_MAX }) : t(`${keys}.restart-save-error`)) : null}
         errorTestid="restart-save-error"
       >
         <p className="sec-sub">{t(`${keys}.description`)}</p>
@@ -147,19 +157,17 @@ function PastDetailPane({ id, onGone }: { id: string; onGone: () => void }) {
           futureOnly
         />
       </FormSheet>
-      <Sheet
+      <DeleteSheet
         open={del}
-        onOpenChange={setDel}
-        testid="delete-confirm-sheet"
+        busy={busy}
+        target={del ? g : null}
+        onClose={() => setDel(false)}
         title={t(`${b}.detail.delete-confirm-sheet.title`)}
         description={t(`${b}.detail.delete-confirm-sheet.description`)}
         counts={t(`${b}.detail.delete-confirm-sheet.description-counts`, d.counts)}
-        footer={
-          <div className="sheet-actions">
-            <ActionButton variant="neutralWeak" size="large" onClick={() => setDel(false)}>{t(`${b}.detail.delete-confirm-sheet.cancel`)}</ActionButton>
-            <ActionButton variant="criticalSolid" size="large" onClick={doDelete} data-testid="delete-confirm-button">{t(`${b}.detail.delete-confirm-sheet.delete-confirm-button`)}</ActionButton>
-          </div>
-        }
+        cancel={t(`${b}.detail.delete-confirm-sheet.cancel`)}
+        confirm={t(`${b}.detail.delete-confirm-sheet.delete-confirm-button`)}
+        onConfirm={() => void doDelete()}
       />
     </section>
   );
@@ -170,7 +178,26 @@ export default function PastGoalsScreen() {
   const loc = useLocation();
   const tablet = useIsTablet();
   const items = q.data?.items ?? [];
-  const chosen = loc.params.get("goal") ?? q.data?.selected ?? (tablet ? (items[0]?.id ?? null) : null);
+  const toast = useToast();
+  const toggleIn = useToggleIn();
+  const [exiting, setExiting] = useState<string | null>(null);
+  const selected = q.data?.selected !== exiting ? q.data?.selected : null;
+  const chosen = loc.params.get("goal") ?? selected ?? (tablet ? (items.find((x) => x.id !== exiting)?.id ?? null) : null);
+
+  const finishExit = (id: string) => {
+    q.set((p) => ({ items: p.items.filter((x) => x.id !== id), selected: null }));
+    setExiting(null);
+    q.reload();
+  };
+  // 지운 목표는 목록에서 접혀 사라지고 알린다 (QA C-04). 지운 상세 주소는 기록에서 바꿔치기한다 (C-23)
+  const onGone = (id: string) => {
+    const at = items.findIndex((x) => x.id === id);
+    const next = tablet ? (items[at + 1] ?? items[at - 1])?.id : undefined;
+    if (reducedMotion()) finishExit(id);
+    else setExiting(id);
+    navigate(next ? `/past-goals?goal=${next}` : "/past-goals", { replace: true });
+    toast.show({ message: t(`${b}.detail.deleted-toast`), testid: "past-goal-deleted-toast" });
+  };
 
   const shell = (children: React.ReactNode, back?: { label: string; to: string }) => (
     <AppShell current="goal-list" title={t(`${b}.default.screen-title`)} back={back}>
@@ -181,6 +208,7 @@ export default function PastGoalsScreen() {
   if (!q.data) {
     const listSk = (
       <SkeletonScreen title={t(`${b}.default.screen-title`)}>
+        {toggleIn ? <ProgressToggle current="past" /> : null}
         <SkeletonRows label={t(`${b}.loading.label`)} panels={[2, 2, 2]} className="sk-goals" />
       </SkeletonScreen>
     );
@@ -194,40 +222,50 @@ export default function PastGoalsScreen() {
   }
   if (items.length === 0)
     return shell(
-      <SkeletonScreen title={t(`${b}.default.screen-title`)}>
-      <div className="td-state">
-        <StateArt
-          kind="empty"
-          asset="hero-empty-box"
-          title={t(`${b}.empty.state-title`)}
-          description={t(`${b}.empty.state-desc`)}
-          action={
-            <BrandActionButton size="large" onClick={() => navigate("/goal-list")} data-testid="go-goal-list-button">
-              {t(`${b}.empty.go-goal-list`)}
-            </BrandActionButton>
-          }
-        />
-      </div>
-      </SkeletonScreen>,
+      // 지난 목표가 없어도 전환은 채워진 목록과 같은 자리에 — 방금 누른 단추가 사라지지 않게 (26.10 · rv-166)
+      <section className="gl-list gl-empty">
+        <h1 className="h1 h1-tab">{t(`${b}.default.screen-title`)}</h1>
+        <ProgressToggle current="past" />
+        <div className="gl-cards" data-toggle-in={toggleIn}>
+          <StateArt
+            kind="empty"
+            asset="hero-empty-box"
+            title={t(`${b}.empty.state-title`)}
+            description={t(`${b}.empty.state-desc`)}
+            action={
+              <BrandActionButton size="large" onClick={() => navigate("/goal-list")} data-testid="go-goal-list-button">
+                {t(`${b}.empty.go-goal-list`)}
+              </BrandActionButton>
+            }
+          />
+        </div>
+      </section>,
     );
 
   const list = (
     <section className="gl-list">
-      <div className="gl-head"><h1 className="h1 h1-tab">{t(`${b}.default.screen-title`)}</h1></div>
+      <h1 className="h1 h1-tab">{t(`${b}.default.screen-title`)}</h1>
       <ProgressToggle current="past" />
-      <div className="gl-cards">
-        {items.map((g) => (
-          <GoalCard
-            key={g.id}
-            variant="list"
-            goal={g}
-            period={endedLabel(g.end)}
-            rateLabel={rateText(g.rate, t("common.rate-period.final"), (n) => t(`${b}.default.past-goal-rate`, { n }))}
-            selected={chosen === g.id}
-            onOpen={() => navigate(`/past-goals?goal=${g.id}`)}
-            testid="past-goal-card"
-          />
-        ))}
+      <div className="gl-cards rows-collapse" data-toggle-in={toggleIn}>
+        {items.map((g) => {
+          const rate = rateText(g.rate, t("common.rate-period.final"), (n) => t(`${b}.default.past-goal-rate`, { n }));
+          return (
+            <RowCollapse key={g.id} present={exiting !== g.id} onExited={() => finishExit(g.id)}>
+              <GoalCard
+                variant="list"
+                goal={g}
+                period={endedLabel(g.end)}
+                // 링 안 숫자 + 아래 라벨 (D-02)
+                rateLabel={rate}
+                rateCaption={t(`${b}.default.past-goal-rate-label`)}
+                rateAria={rate}
+                selected={chosen === g.id}
+                onOpen={() => navigate(`/past-goals?goal=${g.id}`)}
+                testid="past-goal-card"
+              />
+            </RowCollapse>
+          );
+        })}
       </div>
     </section>
   );
@@ -235,13 +273,13 @@ export default function PastGoalsScreen() {
     return shell(
       <div className="gl-split">
         <div className="gl-left">{list}</div>
-        <div className="gl-right">{chosen ? <PastDetailPane key={chosen} id={chosen} onGone={() => navigate("/past-goals")} /> : null}</div>
+        <div className="gl-right" data-toggle-in={toggleIn}>{chosen ? <PastDetailPane key={chosen} id={chosen} onGone={onGone} /> : null}</div>
       </div>,
     );
   if (chosen)
     return shell(
       <div className="gl-single">
-        <PastDetailPane key={chosen} id={chosen} onGone={() => navigate("/past-goals")} />
+        <PastDetailPane key={chosen} id={chosen} onGone={onGone} />
       </div>,
       { label: t(`${b}.detail.back`), to: "/past-goals" },
     );

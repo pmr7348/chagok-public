@@ -7,7 +7,7 @@ import { kakaoCallback, kakaoStart } from "./kakao.ts";
 import { debugPage } from "./debug.ts";
 import { kakaoUnlinked } from "./unlink.ts";
 import { baseWeek, history, isWeekend, pickerMonths, pickerYears, reviewBody, type Planned, type ReviewWeek, type Tally } from "./review.ts";
-import { WEEKDAYS, addDays, changeWeekStart, isDate, kstToday, nextWeekStart, weekDates, weekRange, weekStart, type StartDay, type Weekday, type WeekRule } from "./dates.ts";
+import { WEEKDAYS, addDays, changeWeekStart, isDate, kstToday, nextWeekStart, prevWeekStart, weekDates, weekRange, weekStart, type StartDay, type Weekday, type WeekRule } from "./dates.ts";
 
 export type Profile = {
   id: string;
@@ -124,8 +124,10 @@ Object.assign(routes, {
     const date = c.url.searchParams.get("date") ?? c.today;
     if (!isDate(date)) throw new HttpError(400, "bad-request");
     const [from, to] = weekRange(date, rule);
+    // 주 첫날에는 지난주 놓친 일도 옮길 수 있게 함께 보인다 (flows F4 · QA D-01)
+    const missedFrom = date === c.today && c.today === from ? prevWeekStart(from, rule) : null;
     const firstTo = p.first_date && p.first_date > c.today ? weekRange(p.first_date, rule)[1] : null;
-    return json(await c.db.rpc("today_view", { p_date: date, p_from: from, p_to: to, p_today: c.today, p_first_to: firstTo }));
+    return json(await c.db.rpc("today_view", { p_date: date, p_from: from, p_to: to, p_today: c.today, p_first_to: firstTo, p_missed_from: missedFrom }));
   },
 
   /** 체크 · 체크 취소 — 화면은 체크리스트 id(item)를 보낸다. 칸 id(id)를 함께 보내면 그 칸을 바꾼다 */
@@ -138,9 +140,9 @@ Object.assign(routes, {
 
   /** 놓친 일 — done(완료로) · move(다른 날로 · target) · next-week(다음 주 트레이로) · undo(되돌리기) */
   "POST /api/today/missed": async (c) => {
-    const b = await body<{ date?: unknown; item?: unknown; action?: unknown; target?: unknown }>(c.req);
+    const b = await body<{ date?: unknown; item?: unknown; action?: unknown; target?: unknown; id?: unknown }>(c.req);
     const actions = ["done", "move", "next-week", "undo"];
-    if (!isDate(b.date) || !isId(b.item) || typeof b.action !== "string" || !actions.includes(b.action)) throw new HttpError(400, "bad-request");
+    if (!isDate(b.date) || !isId(b.item) || typeof b.action !== "string" || !actions.includes(b.action) || (b.id !== undefined && !isId(b.id))) throw new HttpError(400, "bad-request");
     if (b.action === "move" && !isDate(b.target)) throw new HttpError(400, "bad-request");
     const p = await profileOf(c.db, c.user);
     const rule = ruleOf(p);
@@ -151,6 +153,7 @@ Object.assign(routes, {
       p_target: b.action === "move" ? b.target : null,
       p_next_week: nextWeekStart(weekStart(c.today, rule), rule),
       p_today: c.today,
+      p_block: b.id ?? null,
     });
     return json({});
   },
@@ -170,7 +173,7 @@ Object.assign(routes, {
     return json(await c.db.rpc("week_view", { p_from: from, p_to: to, p_today: c.today }));
   },
 
-  /** 트레이 항목을 고른 날들에 놓기 — 시간이 없으면 그 날 빈 시간 · 돌려주는 값 { ids } */
+  /** 트레이 항목을 고른 날들에 놓기 — 시간이 없으면 시간 미정 · 돌려주는 값 { ids } */
   "POST /api/week-plan/place": async (c) => {
     const b = await body<{ tray?: unknown; item?: unknown; dates?: unknown; time?: unknown; week?: unknown }>(c.req);
     const dates = b.dates;
@@ -191,13 +194,15 @@ Object.assign(routes, {
     return json({ ids: res.ids });
   },
 
-  /** 칸을 같은 주 다른 날로 (undo: 원래 날로) */
+  /** 칸을 같은 주 다른 날 · 다른 시간으로 (time 키가 있을 때만 시간을 바꾼다 · null = 시간 미정 · undo: 원래 날 · 시간으로) */
   "POST /api/week-plan/move": async (c) => {
-    const b = await body<{ block?: unknown; date?: unknown; undo?: unknown }>(c.req);
+    const b = await body<{ block?: unknown; date?: unknown; time?: unknown; undo?: unknown }>(c.req);
     if (!isId(b.block) || !isDate(b.date)) throw new HttpError(400, "bad-request");
+    const setTime = b.time !== undefined;
+    if (setTime && b.time !== null && !isTime(String(b.time).slice(0, 5))) throw new HttpError(400, "bad-request");
     const p = await profileOf(c.db, c.user);
     const [from, to] = weekRange(b.date, ruleOf(p));
-    await c.db.rpc("week_move", { p_block: b.block, p_date: b.date, p_undo: b.undo === true, p_from: from, p_to: to, p_today: c.today });
+    await c.db.rpc("week_move", { p_block: b.block, p_date: b.date, p_undo: b.undo === true, p_from: from, p_to: to, p_today: c.today, p_set_time: setTime, p_time: setTime && b.time !== null ? String(b.time).slice(0, 5) : null });
     return json({});
   },
 
@@ -222,7 +227,7 @@ Object.assign(routes, {
 
 // ── 입력 확인 (데이터베이스도 한 번 더 막지만, 여기서 먼저 400 으로) ─────────
 const CATEGORIES = ["health", "study", "reading", "life", "other"];
-const text = (v: unknown, max = 60): v is string => typeof v === "string" && v.trim().length > 0 && v.length <= max;
+const text = (v: unknown, max = 60): v is string => typeof v === "string" && v.trim().length > 0 && [...v].length <= max;
 
 // ── ④ 목표 ──────────────────────────────────────────────────────
 type GoalBody = { name?: unknown; n?: unknown; category?: unknown; start?: unknown; end?: unknown };
@@ -250,8 +255,8 @@ function checklistInput(b: ItemBody) {
   if (days.some((d) => !WEEKDAYS.includes(d as Weekday))) throw bad();
   if (b.repeat === "days" && days.length === 0) throw bad();
   if (b.repeat === "count" && (!Number.isInteger(b.count) || (b.count as number) < 1 || (b.count as number) > 7)) throw bad();
-  // 체크리스트 기간은 세부목표 기간을 따른다 — 화면이 보내는 start · end 는 쓰지 않는다
-  return { name: b.name.trim(), repeat: b.repeat, days: b.repeat === "days" ? days : [], count: b.repeat === "count" ? b.count : days.length };
+  // 기간은 세부목표 기간 안에서만 (데이터베이스가 확인) · 보내지 않으면 세부목표 기간을 따른다
+  return { name: b.name.trim(), repeat: b.repeat, days: b.repeat === "days" ? days : [], count: b.repeat === "count" ? b.count : days.length, ...period(b, false) };
 }
 
 Object.assign(routes, {
@@ -287,7 +292,7 @@ Object.assign(routes, {
     const id = needId(c.id);
     const b = await body<ItemBody>(c.req);
     if (!text(b.name)) throw bad();
-    await c.db.rpc("sub_goal_update", { p_sub: id, p: { name: b.name.trim(), ...period(b, false) } });
+    await c.db.rpc("sub_goal_update", { p_sub: id, p: { name: b.name.trim(), ...period(b, false) }, p_today: c.today });
     return json({});
   },
   "POST /api/sub-goals/:id/checklists": async (c) => {
@@ -395,7 +400,7 @@ Object.assign(routes, {
   "POST /api/past-goals/:id/restart": async (c) => {
     const id = needId(c.id);
     const b = await body<RestartBody>(c.req);
-    if (b.name !== undefined && b.name !== null && (typeof b.name !== "string" || b.name.length > 60)) throw bad();
+    if (b.name !== undefined && b.name !== null && (typeof b.name !== "string" || [...b.name].length > 60)) throw bad();
     const p = period(b, true);
     return json(await c.db.rpc("goal_restart", { p_goal: id, p: { name: typeof b.name === "string" ? b.name.trim() : "", ...p }, p_today: c.today }));
   },
@@ -438,16 +443,35 @@ async function kakaoIdOf(c: Ctx, fetcher: typeof fetch): Promise<string | null> 
 }
 
 // ── 로그인 없이 여는 것: 약관 · 안내(점검) ─────────────────────────
-/** 점검 중이면 { kind: "maintenance", endTime: "HH:MM"(한국 시간) } · 아니면 「없는 페이지」 안내 */
-async function notice(env: Env, fetcher: typeof fetch, now: number): Promise<Response> {
-  const at = new Date(now).toISOString();
+/** 지금 진행 중인 점검의 끝나는 시각 (없거나 확인하지 못하면 null — 확인 실패로 서비스를 막지 않는다) */
+async function maintenanceEnd(env: Env, fetcher: typeof fetch, now: number): Promise<string | null> {
+  const at = encodeURIComponent(new Date(now).toISOString());
   const res = await fetcher(
-    `${env.SUPABASE_URL}/rest/v1/notices?kind=eq.maintenance&starts_at=lte.${encodeURIComponent(at)}&ends_at=gt.${encodeURIComponent(at)}&select=ends_at&order=ends_at.desc&limit=1`,
+    `${env.SUPABASE_URL}/rest/v1/notices?kind=eq.maintenance&starts_at=lte.${at}&ends_at=gt.${at}&select=ends_at&order=ends_at.desc&limit=1`,
     { headers: { apikey: env.SUPABASE_PUBLISHABLE_KEY } },
   ).catch(() => null);
   const rows = res && res.ok ? ((await res.json().catch(() => [])) as { ends_at: string }[]) : [];
-  if (rows[0]) {
-    const end = new Date(Date.parse(rows[0].ends_at) + 9 * 3_600_000).toISOString().slice(11, 16);
+  return rows[0]?.ends_at ?? null;
+}
+
+/** 요청마다 묻지 않도록 30초 동안 기억한다 */
+const MAINTENANCE_TTL = 30_000;
+let maintenance: { at: number; on: boolean } | null = null;
+export const resetMaintenanceCache = () => {
+  maintenance = null;
+};
+async function underMaintenance(env: Env, fetcher: typeof fetch, now: number): Promise<boolean> {
+  if (maintenance && now - maintenance.at >= 0 && now - maintenance.at < MAINTENANCE_TTL) return maintenance.on;
+  const on = (await maintenanceEnd(env, fetcher, now)) !== null;
+  maintenance = { at: now, on };
+  return on;
+}
+
+/** 점검 중이면 { kind: "maintenance", endTime: "HH:MM"(한국 시간) } · 아니면 「없는 페이지」 안내 */
+async function notice(env: Env, fetcher: typeof fetch, now: number): Promise<Response> {
+  const until = await maintenanceEnd(env, fetcher, now);
+  if (until) {
+    const end = new Date(Date.parse(until) + 9 * 3_600_000).toISOString().slice(11, 16);
     return json({ kind: "maintenance", endTime: end });
   }
   return json({ kind: "not-found", endTime: null });
@@ -471,7 +495,10 @@ export async function handleApi(req: Request, env: Env, deps: Deps): Promise<Res
 
   const found = findRoute(req.method, url.pathname);
   if (!found) throw new HttpError(501, "not-implemented");
+  // 점검 중에는 저장 · 조회를 멈추고 화면이 점검 안내를 열게 한다 (QA C-18)
+  const down = underMaintenance(env, fetcher, deps.now ?? Date.now());
   const user = await requireUser(req, env.SUPABASE_URL, fetcher, deps.now);
+  if (await down) throw new HttpError(503, "maintenance");
   return found.route({ req, env, user, db: makeDb(env, user.token, fetcher), today, url, deps, id: found.id });
 }
 

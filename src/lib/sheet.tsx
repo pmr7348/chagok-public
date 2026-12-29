@@ -156,6 +156,21 @@ export function usePageLock(open: boolean) {
   }, [open]);
 }
 
+/** 시트를 닫고 쌓아 둔 기록 한 칸이 되감긴 뒤에 끝난다 — 닫자마자 다른 화면으로 옮길 때 지운 대상의 주소가 기록에 남지 않게 (QA C-23) */
+export function closeThen(close: () => void): Promise<void> {
+  return new Promise((done) => {
+    let timer = 0;
+    const finish = () => {
+      window.removeEventListener("popstate", finish);
+      window.clearTimeout(timer);
+      done();
+    };
+    window.addEventListener("popstate", finish);
+    timer = window.setTimeout(finish, 400);
+    close();
+  });
+}
+
 /** 겹침 화면 — mobile 은 아래 시트 · tablet 은 가운데 다이얼로그 (SEED ResponsiveDialog) */
 export function Sheet({
   open,
@@ -163,10 +178,10 @@ export function Sheet({
   testid,
   title,
   description,
+  target,
   counts,
   children,
   footer,
-  tall = false,
   form = false,
 }: {
   open: boolean;
@@ -174,12 +189,12 @@ export function Sheet({
   testid: string;
   title: string;
   description?: string;
+  /** 제목과 설명 사이에 두는 대상 줄 (삭제 확인의 목표 이름) */
+  target?: ReactNode;
   /** 설명 아래 별도 줄에 그리는 「 · 」 이은 수치 안내 */
   counts?: string;
   children?: ReactNode;
   footer?: ReactNode;
-  /** mobile 에서 내용(달력 등)이 다 보이도록 높이를 넉넉히 */
-  tall?: boolean;
   /** 입력 폼 시트 — mobile 에서 입력칸 · 오류 상자 · 저장 버튼이 겹치지 않게 높이를 확보 */
   form?: boolean;
 }) {
@@ -200,9 +215,10 @@ export function Sheet({
     <ResponsiveDialog.Root open={open} onOpenChange={onOpenChange} bottomSheetRootProps={{ repositionInputs: reposition }}>
       <ResponsiveDialog.Backdrop />
       <ResponsiveDialog.Positioner>
-        <ResponsiveDialog.Content data-testid={testid} className={tall ? "sheet sheet-tall" : form ? "sheet sheet-form" : "sheet"}>
+        <ResponsiveDialog.Content data-testid={testid} className={form ? "sheet sheet-form" : "sheet"}>
           <ResponsiveDialog.Header>
             <ResponsiveDialog.Title>{title}</ResponsiveDialog.Title>
+            {target}
             {description || counts ? (
               <ResponsiveDialog.Description>
                 {description ? <DescriptionLines text={description} /> : null}

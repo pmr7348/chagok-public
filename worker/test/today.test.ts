@@ -41,13 +41,13 @@ test("GET /api/today — 오늘(12/22 화) · 월요일 시작 주 12/21~12/27 �
   const view = { today: "2026-12-22", date: "2026-12-22", items: [] };
   const { call, rpcCalls } = await setup(baseProfile(), () => Response.json(view));
   assert.deepEqual(await call("GET", "/api/today"), { status: 200, body: view });
-  assert.deepEqual(rpcCalls(), [{ fn: "today_view", args: { p_date: "2026-12-22", p_from: "2026-12-21", p_to: "2026-12-27", p_today: "2026-12-22", p_first_to: null } }]);
+  assert.deepEqual(rpcCalls(), [{ fn: "today_view", args: { p_date: "2026-12-22", p_from: "2026-12-21", p_to: "2026-12-27", p_today: "2026-12-22", p_first_to: null, p_missed_from: null } }]);
 });
 
 test("GET /api/today?date= — 그 날이 든 주 · 일요일 시작이면 12/20~12/26", async () => {
   const { call, rpcCalls } = await setup({ ...baseProfile(), week_start: "sun" });
   assert.equal((await call("GET", "/api/today?date=2026-12-24")).status, 200);
-  assert.deepEqual(rpcCalls()[0].args, { p_date: "2026-12-24", p_from: "2026-12-20", p_to: "2026-12-26", p_today: "2026-12-22", p_first_to: null });
+  assert.deepEqual(rpcCalls()[0].args, { p_date: "2026-12-24", p_from: "2026-12-20", p_to: "2026-12-26", p_today: "2026-12-22", p_first_to: null, p_missed_from: null });
 });
 
 test("GET /api/today — 요일을 바꾼 전환 주(월→일)는 6일", async () => {
@@ -109,7 +109,7 @@ test("POST /api/today/missed — 다음 주로: 다음 주 첫날(12/28)을 Work
   assert.deepEqual(await call("POST", "/api/today/missed", { date: "2026-12-21", item: ITEM, action: "next-week" }), { status: 200, body: {} });
   assert.deepEqual(rpcCalls()[0], {
     fn: "today_missed",
-    args: { p_date: "2026-12-21", p_checklist: ITEM, p_action: "next-week", p_target: null, p_next_week: "2026-12-28", p_today: "2026-12-22" },
+    args: { p_date: "2026-12-21", p_checklist: ITEM, p_action: "next-week", p_target: null, p_next_week: "2026-12-28", p_today: "2026-12-22", p_block: null },
   });
 });
 
@@ -127,4 +127,15 @@ test("POST /api/today/missed — 다른 날로는 target 필요 · 모르는 act
   assert.equal(rpcCalls().length, 0);
   await call("POST", "/api/today/missed", { date: "2026-12-21", item: ITEM, action: "move", target: "2026-12-24" });
   assert.equal(rpcCalls()[0].args.p_target, "2026-12-24");
+});
+
+test("GET /api/today — 주 첫날이면 지난주 첫날부터 놓친 일을 찾는다 (flows F4 · QA D-01)", async () => {
+  // 오늘 = 12/22(화). 바뀌는 주라 오늘이 주 첫날인 사용자
+  const { call, rpcCalls } = await setup({ ...baseProfile(), week_start: "sun", week_start_prev: "mon", week_start_from: "2026-12-22" });
+  await call("GET", "/api/today");
+  const a = rpcCalls()[0].args as Record<string, string | null>;
+  assert.equal(a.p_from, "2026-12-22");
+  assert.ok(a.p_missed_from !== null && a.p_missed_from < "2026-12-22");
+  await call("GET", "/api/today?date=2026-12-23");
+  assert.equal((rpcCalls()[1].args as Record<string, unknown>).p_missed_from, null);
 });

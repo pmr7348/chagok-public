@@ -57,7 +57,7 @@ export function history(tallies: Tally[], today: string, rule: WeekRule): Histor
   return { today, rule, thisWs, weekend, max, index: rows };
 }
 
-export type ReviewWeek = { bars: { total: number; done: number }[]; goals: unknown[] };
+export type ReviewWeek = { bars: { total: number; done: number }[]; goals: unknown[]; missedItems?: unknown[] };
 export type Planned = { placed: number; confirmed: boolean; touched: boolean };
 
 /** GET /api/review 응답 — ws: 볼 주 첫날 · week: review_week 결과 · planned: 계획할 주의 week_planned 결과 */
@@ -77,6 +77,8 @@ export function reviewBody(h: History, ws: string, week: ReviewWeek, planned: Pl
     meter: { total, done, rate: percent(done, total) },
     bars: week.bars,
     goals: week.goals,
+    // 그 주에 놓친 일 — 무엇을 놓쳤는지 돌아보기에서 바로 본다 (QA B-30)
+    missedItems: week.missedItems ?? [],
     nav: { prev, next },
     gap: !noRecord && total === 0,
     lastRecord: records[0]?.start ?? null,

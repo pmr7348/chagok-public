@@ -149,31 +149,39 @@
         "back": "이전",
         "progress": "{n}/6",
         "confirm": "다음",
-        "step-title": "무슨 요일에 할까요?",
+        "step-title": "매주 무슨 요일에 할까요?",
         "step-hint": "추천 요일이 미리 골라져 있어요. 바꿔도 돼요",
         "confirm-reason": "요일을 하나 이상 고르면 다음으로 갈 수 있어요",
         "week-strip-mini": "이번 주",
-        "day-chip-past-reason": "지난 요일은 고를 수 없어요",
-        "day-chip-past-aria": "{weekday}요일, 지난 날이라 고를 수 없어요",
+        "day-chip-past-reason": "점선 요일은 다음 주부터 놓여요",
+        "day-chip-past-aria": "{weekday}요일, 다음 주부터 놓여요",
         "step-hint-custom": "추천 요일은 미리 골라져 있어요. 직접 추가한 체크리스트는 요일을 골라 주세요",
-        "confirm-reason-custom": "직접 추가한 체크리스트마다 요일을 하나 이상 고르면 다음으로 갈 수 있어요"
+        "confirm-reason-custom": "직접 추가한 체크리스트마다 요일을 하나 이상 고르면 다음으로 갈 수 있어요",
+        "confirm-reason-missing": "요일을 안 고른 체크리스트가 {n}개 있어요",
+        "step-hint-none": "체크리스트마다 할 요일을 골라 주세요",
+        "day-chip-outside-reason": "기간에 없는 요일은 고를 수 없어요",
+        "day-chip-outside-aria": "{weekday}요일, 기간에 없어서 고를 수 없어요"
       },
       "week-days-late": {
         "back": "이전",
         "progress": "{n}/6",
         "confirm": "다음",
-        "step-title": "무슨 요일에 할까요?",
+        "step-title": "매주 무슨 요일에 할까요?",
         "late-notice": "이번 주는 {n}일 남았어요",
         "start-next-week": "다음 주부터 시작",
         "start-this-week": "이번 주 남은 날로 시작",
         "step-hint": "추천 요일이 미리 골라져 있어요. 바꿔도 돼요",
-        "day-chip-past-reason": "지난 요일은 고를 수 없어요",
-        "day-chip-past-aria": "{weekday}요일, 지난 날이라 고를 수 없어요",
-        "no-day-reason": "이번 주에는 고를 수 있는 날이 없어요. 다음 주부터 시작할 수 있어요",
+        "day-chip-past-reason": "점선 요일은 다음 주부터 놓여요",
+        "day-chip-past-aria": "{weekday}요일, 다음 주부터 놓여요",
+        "no-day-reason": "이번 주에는 남은 날이 없어요. 다음 주부터 놓여요",
         "start-this-week-reason": "이번 주에는 남은 날이 없어요",
         "confirm-reason": "요일을 하나 이상 고르면 다음으로 갈 수 있어요",
         "step-hint-custom": "추천 요일은 미리 골라져 있어요. 직접 추가한 체크리스트는 요일을 골라 주세요",
-        "confirm-reason-custom": "직접 추가한 체크리스트마다 요일을 하나 이상 고르면 다음으로 갈 수 있어요"
+        "confirm-reason-custom": "직접 추가한 체크리스트마다 요일을 하나 이상 고르면 다음으로 갈 수 있어요",
+        "confirm-reason-missing": "요일을 안 고른 체크리스트가 {n}개 있어요",
+        "step-hint-none": "체크리스트마다 할 요일을 골라 주세요",
+        "day-chip-outside-reason": "기간에 없는 요일은 고를 수 없어요",
+        "day-chip-outside-aria": "{weekday}요일, 기간에 없어서 고를 수 없어요"
       },
       "summary": {
         "back": "이전",
@@ -186,7 +194,7 @@
         "summary-first-placement": "첫 배치 {date}",
         "complete-art-alt": "준비를 마친 상자",
         "start-today": "오늘 시작하기",
-        "start-later": "시작하기"
+        "start-later": "이대로 시작하기"
       },
       "goal-select-filtered": {
         "back": "이전",
@@ -238,7 +246,8 @@
         "category-change-button": "바꾸기",
         "category-pick-button": "분야 고르기",
         "category-picker-aria": "목표 분야 선택",
-        "category-required-note": "분야를 골라 주세요"
+        "category-required-note": "분야를 골라 주세요",
+        "category-pick-action": "고르기"
       }
     },
     "today": {
@@ -261,7 +270,9 @@
       "not-started": {
         "state-title": "첫 배치는 {date}부터예요",
         "state-desc": "다음 주에는 할 일 {n}개가 놓여 있어요",
-        "open-week-plan": "주간 계획 열기"
+        "open-week-plan": "주간 계획 열기",
+        "state-desc-this-week": "이번 주에는 할 일 {n}개가 놓여 있어요",
+        "state-desc-later": "{week}에는 할 일 {n}개가 놓여 있어요"
       },
       "empty": {
         "state-title": "오늘은 배치된 일이 없어요",
@@ -313,7 +324,8 @@
         "check-item-aria": "{name} 체크",
         "check-item-done-aria": "{name} 체크 해제",
         "today-chip": "오늘",
-        "hero-label-day": "{date} 달성률"
+        "hero-label-day": "{date} 달성률",
+        "empty-note": "이 날은 놓은 일이 없었어요"
       },
       "past-week-day": {
         "brand-header": "차곡",
@@ -329,7 +341,8 @@
         "check-item-aria": "{name} 체크",
         "check-item-done-aria": "{name} 체크 해제",
         "today-chip": "오늘",
-        "hero-label-day": "{date} 달성률"
+        "hero-label-day": "{date} 달성률",
+        "empty-note": "이 날은 놓은 일이 없었어요"
       },
       "future-day": {
         "brand-header": "차곡",
@@ -346,7 +359,8 @@
         "future-notice": "아직 오지 않은 날이에요",
         "check-item-locked-aria": "{name}, 아직 체크할 수 없어요",
         "hero-label-day": "{date} 달성률",
-        "hero-detail-future": "예정 {total}개"
+        "hero-detail-future": "예정 {total}개",
+        "empty-note": "이 날은 놓은 일이 없어요"
       },
       "all-done": {
         "hero-label": "오늘 달성률",
@@ -376,19 +390,31 @@
         "place-sheet": {
           "title": "{name} 놓기",
           "day-label": "요일",
-          "day-hint": "요일을 고르면 비어 있는 시간에 놓아요",
+          "day-hint": "시간을 안 정하면 시간 미정으로 놓아요",
           "time-toggle": "시간 정하기",
           "pick-summary": "{days} ({n}/{max})",
           "place-confirm": "놓기",
           "pick-count": "{max}개 중 {n}개 선택",
-          "pick-reason": "놓을 요일을 하나 이상 고르면 놓을 수 있어요"
+          "pick-reason": "놓을 요일을 하나 이상 고르면 놓을 수 있어요",
+          "day-count": "{n}개",
+          "day-duplicate": "이미 있어요",
+          "day-aria": "{weekday}요일, 놓인 일 {n}개",
+          "day-aria-duplicate": "{weekday}요일, 놓인 일 {n}개, 같은 할 일이 이미 있어요"
         },
         "item-edit-sheet": {
           "title": "{name}",
           "move-label": "다른 요일로 옮기기",
           "unplace-button": "배치 취소",
           "unplace-hint": "트레이로 돌아가요",
-          "move-current-reason": "지금 놓인 날이에요. 다른 요일을 골라요"
+          "move-current-reason": "지금 놓인 날이에요. 다른 요일을 골라요",
+          "time-toggle": "시간 정하기",
+          "time-save": "시간 저장",
+          "time-clear": "시간 미정으로 바꾸기",
+          "next-week-button": "다음 주로 넘기기",
+          "done-button": "했어요",
+          "missed-past-reason": "지나간 주의 놓친 일은 옮길 수 없어요",
+          "done-note": "완료한 일이에요",
+          "undo-done-button": "완료 취소"
         },
         "placed-toast": "{weekday}요일에 놓았어요",
         "placed-toast-multi": "{n}개 요일에 놓았어요",
@@ -401,7 +427,22 @@
         "tray-hint-empty": "놓을 항목이 없어요",
         "tray-past-note": "지난주에는 놓을 수 없어요",
         "tray-past-note-far": "지나간 주에는 놓을 수 없어요",
-        "unplaced-toast": "트레이로 돌아갔어요"
+        "unplaced-toast": "트레이로 돌아갔어요",
+        "tray-item-left": "{n}번 놓을 수 있어요",
+        "tray-limit-period": "기간 안에 남은 날이 {days}일이라 {max}회만 놓을 수 있어요",
+        "moved-toast-time": "옮겼어요 · {weekday}요일 {time}",
+        "moved-toast-time-unset": "{weekday}요일 시간 미정으로 옮겼어요",
+        "time-changed-toast": "시간을 바꿨어요 · {time}",
+        "time-cleared-toast": "시간 미정으로 바꿨어요",
+        "next-week-toast": "다음 주 트레이로 넘겼어요",
+        "done-toast": "완료로 표시했어요",
+        "undone-toast": "완료를 취소했어요",
+        "go-this-week": "이번 주로",
+        "empty-range": "{start}시 ~ {end}시 비어 있음",
+        "empty-range-aria": "{start}시부터 {end}시까지 비어 있어요. 누르면 펼쳐져요",
+        "empty-range-collapse": "빈 시간 접기",
+        "now-line-aria": "현재 시각 {time}",
+        "switch-week-note": "주 시작 요일을 바꿔서 {week}는 {n}일이에요"
       },
       "loading": {
         "label": "주간 계획을 불러오고 있어요"
@@ -432,16 +473,22 @@
         "place-sheet": {
           "title": "{name} 놓기",
           "day-label": "요일",
-          "day-hint": "요일을 고르면 비어 있는 시간에 놓아요",
+          "day-hint": "시간을 안 정하면 시간 미정으로 놓아요",
           "time-toggle": "시간 정하기",
           "pick-summary": "{days} ({n}/{max})",
           "place-confirm": "놓기",
           "pick-count": "{max}개 중 {n}개 선택",
-          "pick-reason": "놓을 요일을 하나 이상 고르면 놓을 수 있어요"
+          "pick-reason": "놓을 요일을 하나 이상 고르면 놓을 수 있어요",
+          "day-count": "{n}개",
+          "day-duplicate": "이미 있어요",
+          "day-aria": "{weekday}요일, 놓인 일 {n}개",
+          "day-aria-duplicate": "{weekday}요일, 놓인 일 {n}개, 같은 할 일이 이미 있어요"
         },
         "placed-toast": "{weekday}요일에 놓았어요",
         "placed-toast-multi": "{n}개 요일에 놓았어요",
-        "fresh-note": "새 주가 열렸어요. 놓을 일을 골라 요일에 놓아요"
+        "fresh-note": "새 주가 열렸어요. 놓을 일을 골라 요일에 놓아요",
+        "tray-item-left": "{n}번 놓을 수 있어요",
+        "tray-limit-period": "기간 안에 남은 날이 {days}일이라 {max}회만 놓을 수 있어요"
       },
       "auto-only": {
         "screen-title": "주간 계획",
@@ -455,7 +502,10 @@
         "confirm-plan-button-next": "다음 주 계획 확인",
         "confirm-plan-done": "계획 확인됨",
         "plan-confirmed-toast": "계획을 확인했어요",
-        "confirm-plan-done-reason": "{week} 계획은 이미 확인했어요"
+        "confirm-plan-done-reason": "{week} 계획은 이미 확인했어요",
+        "confirm-plan-button-week": "{week} 계획 확인",
+        "planned-note": "{week}에 {n}개를 놓았어요",
+        "confirmed-line": "{week} 계획을 확인했어요"
       }
     },
     "goal-list": {
@@ -505,7 +555,8 @@
               "done": "선택"
             },
             "save-button": "저장",
-            "form-save-error": "저장하지 못했어요. 입력한 내용은 그대로예요"
+            "form-save-error": "저장하지 못했어요. 입력한 내용은 그대로예요",
+            "period-shrink-note": "세부목표와 체크리스트 기간도 함께 줄어요"
           }
         },
         "delete-confirm-sheet": {
@@ -518,7 +569,10 @@
         "delete-failed-toast": "삭제하지 못했어요. 내용은 그대로예요",
         "goal-rate-caption": "이번 주",
         "goal-rate-aria": "{name} 이번 주 달성률 {n}%",
-        "goal-added-toast": "주요목표를 추가했어요"
+        "goal-added-toast": "주요목표를 추가했어요",
+        "goal-edited-toast": "주요목표를 수정했어요",
+        "goal-deleted-toast": "목표를 삭제했어요",
+        "goal-added-action": "세부목표 추가"
       },
       "loading": {
         "label": "주요목표를 불러오고 있어요"
@@ -600,7 +654,8 @@
               "done": "선택"
             },
             "save-button": "저장",
-            "form-save-error": "저장하지 못했어요. 입력한 내용은 그대로예요"
+            "form-save-error": "저장하지 못했어요. 입력한 내용은 그대로예요",
+            "period-shrink-note": "체크리스트 기간도 함께 줄어요"
           }
         },
         "checklist-form-sheet": {
@@ -649,6 +704,7 @@
         "checklist-added-toast": "체크리스트를 추가했어요",
         "checklist-edited-toast": "체크리스트를 수정했어요",
         "sub-goal-added-toast": "세부목표를 추가했어요",
+        "sub-goal-edited-toast": "세부목표를 수정했어요",
         "category-aria": "분야 {category}"
       },
       "loading": {
@@ -703,6 +759,7 @@
           "count": "{total}개 중 {done}개 완료",
           "rate-future": "달성률",
           "count-future": "예정 {total}개",
+          "time-unset": "시간 미정",
           "preview-empty": "이 날은 놓은 일이 없어요",
           "view-day-button": "이 날 보기",
           "plan-week-button": "이 주 계획"
@@ -730,7 +787,7 @@
         "week-option": "{month}월 {week}주 · {range}",
         "meter-label": "주간 달성률",
         "meter-detail": "예정 {total}개 중 {done}개 완료",
-        "week-bars-label": "요일별 달성률",
+        "week-bars-label": "요일별 완료",
         "goal-rate-label": "목표별 달성률",
         "goal-rate-detail": "완료 {done}개 · 예정 {total}개",
         "plan-week-next": "다음 주 계획하기",
@@ -738,7 +795,11 @@
         "auto-only-note": "요일 지정 {n}개는 이미 놓여 있어요",
         "week-bar-aria": "{weekday}요일 달성률 {n}%",
         "week-prev-aria": "이전 주",
-        "week-next-aria": "다음 주"
+        "week-next-aria": "다음 주",
+        "missed-title": "놓친 일 {n}개",
+        "missed-more": "{n}개 더 보기",
+        "missed-less": "접기",
+        "missed-time-unset": "시간 미정"
       },
       "loading": {
         "label": "지난 기록을 불러오고 있어요"
@@ -761,7 +822,7 @@
         "week-option": "{month}월 {week}주 · {range}",
         "meter-label": "주간 달성률",
         "meter-detail": "예정 {total}개 중 {done}개 완료",
-        "week-bars-label": "요일별 달성률",
+        "week-bars-label": "요일별 완료",
         "goal-rate-label": "목표별 달성률",
         "goal-rate-detail": "완료 {done}개 · 예정 {total}개",
         "complete-art-alt": "가지런히 쌓인 상자",
@@ -773,7 +834,11 @@
         "open-planned-week-this": "이번 주 계획 보기",
         "week-bar-aria": "{weekday}요일 달성률 {n}%",
         "week-prev-aria": "이전 주",
-        "week-next-aria": "다음 주"
+        "week-next-aria": "다음 주",
+        "missed-title": "놓친 일 {n}개",
+        "missed-more": "{n}개 더 보기",
+        "missed-less": "접기",
+        "missed-time-unset": "시간 미정"
       },
       "gap-week": {
         "screen-title": "돌아보기",
@@ -782,7 +847,7 @@
         "week-option": "{month}월 {week}주 · {range}",
         "meter-label": "주간 달성률",
         "meter-detail": "예정 {total}개 중 {done}개 완료",
-        "week-bars-label": "요일별 달성률",
+        "week-bars-label": "요일별 완료",
         "goal-rate-label": "목표별 달성률",
         "goal-rate-detail": "완료 {done}개 · 예정 {total}개",
         "plan-week-next": "다음 주 계획하기",
@@ -800,14 +865,19 @@
         "open-planned-week-this": "이번 주 계획 보기",
         "gap-note-past": "이 주는 놓은 일이 없었어요",
         "gap-note-current": "이번 주는 아직 놓은 일이 없어요",
-        "last-record-week": "마지막 기록 주 보기"
+        "last-record-week": "마지막 기록 주 보기",
+        "missed-title": "놓친 일 {n}개",
+        "missed-more": "{n}개 더 보기",
+        "missed-less": "접기",
+        "missed-time-unset": "시간 미정"
       }
     },
     "past-goals": {
       "default": {
         "screen-title": "지난 목표",
         "past-goal-rate": "최종 달성률 {n}%",
-        "past-goal-ended": "{year}년 {month}월 종료"
+        "past-goal-ended": "{year}년 {month}월 종료",
+        "past-goal-rate-label": "최종 달성률"
       },
       "loading": {
         "label": "지난 목표를 불러오고 있어요"
@@ -845,7 +915,8 @@
             "done": "선택"
           },
           "save-button": "시작하기",
-          "restart-save-error": "저장하지 못했어요. 입력한 내용은 그대로예요"
+          "restart-save-error": "저장하지 못했어요. 입력한 내용은 그대로예요",
+          "name-required-reason": "이름을 적으면 시작할 수 있어요"
         },
         "restarted-toast": "다시 시작했어요",
         "delete-confirm-sheet": {
@@ -856,7 +927,9 @@
           "cancel": "취소"
         },
         "delete-failed-toast": "삭제하지 못했어요. 내용은 그대로예요",
-        "checklist-count": "{total}회 중 {done}회 완료"
+        "checklist-count": "{total}회 중 {done}회 완료",
+        "deleted-toast": "지난 목표를 삭제했어요",
+        "restarted-action": "이번 주에 놓기"
       }
     },
     "settings": {
@@ -878,7 +951,9 @@
           "option-sun": "일요일",
           "note": "바꾼 요일은 다음 주부터 적용돼요. 이번 주는 그대로예요",
           "save-button": "저장",
-          "save-reason": "다른 요일을 고르면 저장할 수 있어요"
+          "save-reason": "다른 요일을 고르면 저장할 수 있어요",
+          "note-date": "{month}월 {day}일 {weekday}요일부터 적용돼요",
+          "note-length": "그 전 주는 {n}일이에요"
         },
         "week-start-saved-toast": "주 시작 요일을 바꿨어요. {month}월 {day}일부터 적용돼요",
         "logout-confirm-dialog": {
@@ -1198,9 +1273,9 @@
     "strip.count-caption": "완료/배치",
     "strip.day-aria": "{weekday}요일, {total}개 중 {done}개 완료",
     "strip.day-aria-none": "{weekday}요일, 놓은 일이 없어요",
-    "legend.done": "완료 = 채움",
-    "legend.planned": "배치 = 테두리",
-    "legend.missed": "놓침 = 점선 테두리(작은 칸은 빗금)",
+    "legend.done": "완료",
+    "legend.planned": "배치",
+    "legend.missed": "놓침",
     "legend.color": "색 = 목표",
     "block.status-done": "완료",
     "block.status-missed": "놓침",
@@ -1474,7 +1549,19 @@
     "meta.description": "큰 목표를 매일 할 일로 쪼개 이번 주 요일마다 쌓아 주는 플래너예요. 체크하면 달성률이 쌓이고, 한 주를 돌아볼 수 있어요",
     "meta.og-title": "차곡 · 목표를 요일마다 쌓는 플래너",
     "meta.og-description": "큰 목표를 매일 할 일로 쪼개 요일마다 쌓아 줘요. 설치 없이 바로 써요",
-    "meta.og-image-alt": "차곡 로고와 요일마다 쌓인 할 일 칸"
+    "meta.og-image-alt": "차곡 로고와 요일마다 쌓인 할 일 칸",
+    "name-count.label": "{n}/{max}",
+    "name-count.aria": "{max}자 중 {n}자",
+    "reason.name-too-long": "이름은 {max}자까지 쓸 수 있어요",
+    "reason.goal-ended": "목표가 {date}에 끝나요",
+    "reason.goal-not-started": "목표가 {date}에 시작해요",
+    "toast.undo-failed": "되돌리지 못했어요",
+    "reason.period-within": "목표 기간 안에서 고를 수 있어요",
+    "reason.past-end": "목표일은 오늘부터 고를 수 있어요",
+    "draft.note": "저장하지 않은 내용이에요",
+    "draft.revert": "원래대로",
+    "goal-gone.title": "삭제한 목표예요",
+    "goal-gone.action": "목록으로"
   },
   "notes": {
     "common.meta.title": "writing:원칙1 · 탭 제목은 명사형 · 서비스 이름 먼저 · 가운뎃점으로 한 줄 설명 · 키 추가만",
@@ -1642,6 +1729,9 @@
     "week-picker.error.title-error": "writing:원칙9 · 원인 한 줄 + 다시 시도 · 연도 목록 자체가 실패했을 때 쓰는 꼴",
     "week-picker.error.title-error-year": "writing:원칙9 · 연도 탭을 눌렀다 실패했을 때 · 보던 값은 그대로 · 사용자를 탓하지 않음",
     "common.sample-goal.running.sub-4.check-3": "writing:원칙6 · 12시간제 규칙(오전 · 오후를 앞에) · rv-122 · 기존 값 변경",
-    "terms.privacy.terms-body": "writing:§6 정책 → 하십시오체 · 개인정보 보호법 처리방침 필수 항목 11개 · 8번 안전성 조치 중 '개인정보는 운영자만 다룸'은 가정(llm-inferred) · 위탁업체 연락처 · 국외 이전 일시는 사실 정보에 없어 미기재"
+    "terms.privacy.terms-body": "writing:§6 정책 → 하십시오체 · 개인정보 보호법 처리방침 필수 항목 11개 · 8번 안전성 조치 중 '개인정보는 운영자만 다룸'은 가정(llm-inferred) · 위탁업체 연락처 · 국외 이전 일시는 사실 정보에 없어 미기재",
+    "common.goal-gone.title": "writing:원칙6 · 수정 계획의 「지운 목표」는 용어 사전 확정 표기 「삭제」로 씀",
+    "screens.week-plan.default.moved-toast-time": "writing:원칙9 · 시각 뒤 조사(로/으로)가 분에 따라 달라져 가운뎃점으로 이음",
+    "screens.week-plan.default.empty-range": "prd · 수정 계획 B-11 예시 문구 그대로. {start}·{end} 는 common.time.axis-am·axis-pm 값"
   }
 }

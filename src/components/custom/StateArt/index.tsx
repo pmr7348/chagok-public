@@ -18,7 +18,7 @@ export function StateArt({
 }: {
   kind: "empty" | "error" | "complete" | "notice" | "hero";
   /** hero-* = 큰 3D 한 점 · glyph:* = 소재 없는 뜻은 2D 원형 배지 64 (design-rules 13.1) */
-  asset: HeroAsset | "glyph:review" | "glyph:lock";
+  asset: HeroAsset | "glyph:review" | "glyph:lock" | "glyph:goal";
   alt?: string;
   title?: string;
   description?: string;
@@ -34,7 +34,7 @@ export function StateArt({
   return (
     <div ref={box} className={`state-art state-art-${kind} ${className}`}>
       {asset.startsWith("glyph:") ? (
-        <GlyphIcon name={asset.slice(6) as "review" | "lock"} size={64} badge className="state-art-glyph" />
+        <GlyphIcon name={asset.slice(6) as "review" | "lock" | "goal"} size={64} badge className="state-art-glyph" />
       ) : (
         <img className="state-art-img" src={`/assets/3d/${asset}.png`} alt={alt} width="480" height="480" />
       )}

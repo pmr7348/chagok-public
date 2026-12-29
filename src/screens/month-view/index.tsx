@@ -5,8 +5,10 @@ import { useFetch } from "../../lib/api.ts";
 import { t } from "../../lib/content.ts";
 import { TODAY, dateLong, dateShort, monthOf, yearOf } from "../../lib/dates.ts";
 import { focusHeadingSoon } from "../../lib/focus.ts";
-import { navigate } from "../../lib/router.tsx";
+import { navigate, useLocation } from "../../lib/router.tsx";
 import { setLastPlanView } from "../../lib/session.ts";
+import { planView, weekForMonth, weekPath, writeParams } from "../../lib/planView.ts";
+import { fmtTime } from "../../lib/timeFormat.ts";
 import { useSwap } from "../../lib/motion.ts";
 import { useIsTablet } from "../../lib/useIsTablet.ts";
 import { AppShell, ErrorState, SkeletonRows, SkeletonScreen } from "../../lib/shell.tsx";
@@ -25,7 +27,7 @@ type MonthData = {
   today: string;
   month: string;
   empty: boolean;
-  days: Record<string, MonthDay & { rate: Rate; items: { name: string; n: number; category?: Category; sampleId?: string | null; done: boolean }[] }>;
+  days: Record<string, MonthDay & { rate: Rate; items: { name: string; n: number; category?: Category; sampleId?: string | null; done: boolean; time?: string | null }[] }>;
 };
 
 const shiftMonth = (month: string, n: number) => {
@@ -34,10 +36,13 @@ const shiftMonth = (month: string, n: number) => {
 };
 
 export default function MonthViewScreen() {
-  const [month, setMonth] = useState(TODAY.slice(0, 7));
+  const loc = useLocation();
+  // 보던 달 · 고른 날은 주소 ?month= · ?date= 에 둔다 (B-20)
+  const [month, setMonth] = useState(() => loc.params.get("month") ?? TODAY.slice(0, 7));
   const q = useFetch<MonthData>(`/api/month?month=${month}`);
-  const [picked, setPicked] = useState<string | null>(null);
   const tablet = useIsTablet();
+  // phone 의 날짜 요약은 시트라서 돌아왔을 때 저절로 열지 않는다
+  const [picked, setPicked] = useState<string | null>(() => (tablet ? (loc.params.get("date") ?? planView.date) : null));
   const data = q.data;
   // #12 월 넘기기 — 바뀐 달 격자가 넘긴 방향 옆에서 들어온다 (머리 · 화살표는 안 움직임)
   useSwap(data?.month ?? null, () => document.querySelector(".mv"));
@@ -46,11 +51,25 @@ export default function MonthViewScreen() {
   }, []);
   // tablet 은 날짜 요약이 오른쪽에 늘 보이므로 처음부터 오늘(없으면 그 달 1일)이 선택돼 있다
   const selected = picked && picked.slice(0, 7) === month ? picked : tablet ? (month === TODAY.slice(0, 7) ? TODAY : `${month}-01`) : null;
-  const setSelected = setPicked;
+  const setSelected = (d: string | null) => {
+    if (d) planView.date = d; // 시트를 닫아도 「고른 날」은 남는다 — [주] 전환이 그 주를 연다
+    setPicked(d);
+  };
+  useEffect(() => {
+    if (new URLSearchParams(location.search).has("state")) return;
+    const here = month === TODAY.slice(0, 7) ? null : month;
+    planView.month = here;
+    if (planView.date && planView.date.slice(0, 7) !== month) planView.date = null;
+    writeParams({ month: here, date: tablet && picked && picked.slice(0, 7) === month ? picked : null });
+  }, [month, picked, tablet]);
+  const toWeek = () => {
+    planView.week = weekForMonth(month, planView.date);
+    navigate(weekPath(planView.week));
+  };
   const base = "screens.month-view";
 
   const toggle = (
-    <SegmentedControl.Root defaultValue="month" aria-label={t("common.view.label")} onValueChange={(v) => v === "week" && navigate("/week-plan")}>
+    <SegmentedControl.Root defaultValue="month" aria-label={t("common.view.label")} onValueChange={(v) => v === "week" && toWeek()}>
       <SegmentedControl.Indicator />
       <SegmentedControl.Item value="week" data-testid="view-week">
         <SegmentedControl.ItemHiddenInput />
@@ -82,7 +101,7 @@ export default function MonthViewScreen() {
           <h1 className="h1 h1-tab">{t(`${base}.default.screen-title`)}</h1>
           <div className="wp-ctl">
             {month !== TODAY.slice(0, 7) ? (
-              <ActionButton variant="neutralWeak" size="xsmall" className="today-chip" onClick={() => { setMonth(TODAY.slice(0, 7)); focusHeadingSoon(); }} data-testid="today-chip">
+              <ActionButton variant="neutralWeak" size="xsmall" className="today-chip" onClick={() => { setMonth(TODAY.slice(0, 7)); setPicked(null); focusHeadingSoon(); }} data-testid="today-chip">
                 {t(`${base}.default.today-chip`)}
               </ActionButton>
             ) : null}
@@ -137,6 +156,7 @@ export default function MonthViewScreen() {
                 <strong>{i.name}</strong>
                 {!i.done && selected! < data.today ? <span className="row-missed"><b className="lg-cell" data-k="missed" data-small />{t("common.block.status-missed")}</span> : null}
               </span>
+              <span className="mv-time num">{fmtTime(i.time) ?? t(`${base}.default.day-preview-sheet.time-unset`)}</span>
             </li>
           ))}
         </ul>
@@ -158,6 +178,7 @@ export default function MonthViewScreen() {
     <SurfacePanel tone="hero" className="mv-panel" data-swap-area>
       <MonthGrid
         month={month}
+        max={tablet ? 5 : 3}
         days={data.days}
         today={data.today}
         selected={selected ?? undefined}

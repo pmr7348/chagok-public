@@ -1,9 +1,14 @@
 import { focusHeadingSoon, focusSelectorSoon } from "../../lib/focus.ts";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { ActionButton, Icon, SegmentedControl } from "@seed-design/react";
 import { send, useFetch } from "../../lib/api.ts";
 import { has, t } from "../../lib/content.ts";
-import { TODAY, nextWeekStart, prevWeekStart, range, weekEnd, weekLabel, weekStart, weekdayChar } from "../../lib/dates.ts";
+import { TODAY, dateShort, nextWeekStart, prevWeekStart, range, weekEnd, weekLabel, weekName, weekStart, weekdayChar } from "../../lib/dates.ts";
+import { API_LIVE } from "../../lib/env.ts";
+import { checkIcon } from "../../lib/checkIcon.tsx";
+import { iconFor } from "../../lib/goalIcon.ts";
+import type { GoalN } from "../../lib/goalColor.ts";
+import { monthOfWeek, monthPath, planView, writeParams } from "../../lib/planView.ts";
 import { GridLegend } from "../../lib/legend.tsx";
 import { navigate, useLocation } from "../../lib/router.tsx";
 import { setLastPlanView } from "../../lib/session.ts";
@@ -12,8 +17,9 @@ import { Sheet } from "../../lib/sheet.tsx";
 import { fmtTime } from "../../lib/timeFormat.ts";
 import { TimeField } from "../../lib/timeField.tsx";
 import { useToast } from "../../lib/toast.tsx";
-import { tokenMs, useSwap } from "../../lib/motion.ts";
+import { reducedMotion, tokenEase, tokenMs, useSwap } from "../../lib/motion.ts";
 import { useIsTablet } from "../../lib/useIsTablet.ts";
+import { flyCell } from "../../components/custom/FlipFly/index.tsx";
 import { BrandActionButton } from "../../components/custom/BrandActionButton/index.tsx";
 import { GlyphIcon } from "../../components/custom/GlyphIcon/index.tsx";
 import { PlaceSheetPanel } from "../../components/custom/PlaceSheetPanel/index.tsx";
@@ -33,6 +39,9 @@ type PlanData = {
   mode: "default" | "fresh-week" | "auto-only" | "empty";
   daysLeft: number;
   autoCount: number;
+  /** 직접 놓거나 옮긴 칸 수 — 0 이면 자동 배치만 있는 주 */
+  manualCount?: number;
+  summary?: { goals: { id: string; name: string }[] };
 };
 
 type Sheetish = { kind: "place"; tray: TrayEntry } | { kind: "edit"; block: BlockData } | null;
@@ -49,9 +58,50 @@ function returnFocus(s: Sheetish) {
   focusSelectorSoon(s.kind === "place" ? `[data-tray-id="${s.tray.id}"] .tray-go` : `[data-block-id="${s.block.id}"]`);
 }
 
+/** 그 날짜가 놓을 수 있는 기간 안인가 (B-02) */
+const within = (x: { from?: string; to?: string }, d: string) => (!x.from || d >= x.from) && (!x.to || d <= x.to);
+
+/** 지금 시각 [시, 분] — 실서버는 한국 시각, 모의 서버는 날짜처럼 고정(화면 캡처가 흔들리지 않게) */
+function nowTime(): [number, number] {
+  if (!API_LIVE) return [14, 20];
+  const p = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Seoul", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(new Date());
+  const [h, m] = p.split(":").map(Number);
+  return [h, m];
+}
+
+/** 놓친 칸 · 돌아온 트레이 항목인지 — 돌아오거나 넘어온 항목은 「n번 놓을 수 있어요」 (B-16) */
+const isReturned = (e: TrayEntry) => /^(tr|ty|tu|cy)-/.test(e.id);
+
+/** [놓기] 한 칸이 트레이 카드에서 요일 칸 더미로 날아가 앉는다 (B-12 · 26.5) */
+function flyToDays(from: DOMRect | null, dates: string[], tablet: boolean) {
+  if (!from || reducedMotion() || new URLSearchParams(location.search).has("state")) return;
+  [...dates].sort().forEach((date, i) => {
+    const stack = () => document.querySelector<HTMLElement>(`${tablet ? ".wg-head" : ".wp-strip"} [data-date="${date}"] .stack`);
+    const st = stack();
+    if (!st) return;
+    const box = st.getBoundingClientRect();
+    if (box.bottom < 0 || box.top > window.innerHeight || box.right < 0 || box.left > window.innerWidth) return;
+    const more = st.querySelector<HTMLElement>(".more");
+    if (more) {
+      // 접힌 요일은 「+n」이 한 번 커졌다 돌아온다
+      more.animate([{ transform: "scale(1)" }, { transform: "scale(1.2)" }, { transform: "scale(1)" }], { duration: tokenMs("d4"), delay: tokenMs("d5") * 2 + tokenMs("d1") * i, easing: tokenEase("easing") });
+      return;
+    }
+    const target = () => [...(stack()?.querySelectorAll<HTMLElement>('i[data-state="planned"]') ?? [])].pop() ?? null;
+    const cell = target();
+    if (!cell) return;
+    cell.style.visibility = "hidden";
+    window.setTimeout(() => flyCell({ from, resolve: target, template: cell }), tokenMs("d1") * i);
+  });
+}
+
 export default function WeekPlanScreen() {
   const loc = useLocation();
-  const [anchor, setAnchor] = useState<string | null>(loc.params.get("week"));
+  // 보던 주는 주소 ?week= 에 둔다 (B-06) — 이번 주면 비운다
+  const [anchor, setAnchor] = useState<string | null>(() => {
+    const w = loc.params.get("week");
+    return w && weekStart(w) !== weekStart(TODAY) ? weekStart(w) : null;
+  });
   const q = useFetch<PlanData>(anchor ? `/api/week-plan?week=${anchor}` : "/api/week-plan");
   const toast = useToast();
   const tablet = useIsTablet();
@@ -62,6 +112,11 @@ export default function WeekPlanScreen() {
   const [limitHit, setLimitHit] = useState(false);
   const [mTimeOpen, setMTimeOpen] = useState(false);
   const [mTime, setMTime] = useState("");
+  // 편집 시트의 시간 정하기 (B-04) — 고친 값은 저장하거나 요일을 고를 때 함께 옮긴다
+  const [eTimeOpen, setETimeOpen] = useState(false);
+  const [eTime, setETime] = useState("");
+  /** 놓기를 연 트레이 카드의 배지 자리 — [놓기] 뒤 칸이 여기서 날아간다 */
+  const flyFrom = useRef<DOMRect | null>(null);
   // 뒤로 가기 · ESC · 바깥 누름으로 닫은 놓기 시트의 칸 — 같은 칸을 다시 열면 고른 날 · 시간을 그대로 둔다 (rv-19)
   const keptTray = useRef<string | null>(null);
   const data = q.data;
@@ -73,6 +128,11 @@ export default function WeekPlanScreen() {
   useEffect(() => {
     setLastPlanView("week");
   }, []);
+  useEffect(() => {
+    if (new URLSearchParams(location.search).has("state")) return;
+    planView.week = anchor;
+    writeParams({ week: anchor });
+  }, [anchor]);
   useEffect(() => {
     setCelebrate(null);
     keptTray.current = null;
@@ -143,8 +203,16 @@ export default function WeekPlanScreen() {
   }
 
   const ws = data.weekStart;
-  const maxPick = (e: TrayEntry) => Math.min(e.total - e.placed, data.daysLeft);
   const selectable = (d: string) => d >= data.today;
+  const openDays = (x: { from?: string; to?: string }) => dates.filter((d) => selectable(d) && within(x, d));
+  const maxPick = (e: TrayEntry) => Math.max(0, Math.min(e.total - e.placed, openDays(e).length));
+  /** 기간 때문에 고를 수 없는 날이 있으면 그 이유 (B-02) */
+  const periodReason = (x: { from?: string; to?: string }) => {
+    const ahead = dates.filter(selectable);
+    if (x.to && ahead.some((d) => d > x.to!)) return t("common.reason.goal-ended", { date: dateShort(x.to) });
+    if (x.from && ahead.some((d) => d < x.from!)) return t("common.reason.goal-not-started", { date: dateShort(x.from) });
+    return null;
+  };
   const mutate = (fn: (p: PlanData) => PlanData) => {
     setCelebrate(null);
     q.set(fn);
@@ -173,117 +241,195 @@ export default function WeekPlanScreen() {
     setPicked([]);
     setLimitHit(false);
   };
+  const openPlace = (e: TrayEntry) => {
+    toast.hide(); // 앞 안내가 새 시트를 가리지 않게 (B-08)
+    flyFrom.current = document.querySelector(`[data-tray-id="${e.id}"] .glyph-badge`)?.getBoundingClientRect() ?? null;
+    setSheet({ kind: "place", tray: e });
+    setLimitHit(false);
+    if (keptTray.current !== e.id) {
+      setPicked([]);
+      setMTimeOpen(false);
+      setMTime("");
+    }
+  };
+  const openEdit = (b: BlockData) => {
+    toast.hide();
+    setETime(b.time?.slice(0, 5) ?? "");
+    setETimeOpen(false);
+    setSheet({ kind: "edit", block: b });
+  };
+
+  /** 되돌리기 — 실패하면 말하고 다시 시도할 수 있게 (B-13) */
+  const undoable = (run: () => Promise<unknown>) => {
+    run()
+      .then(() => q.reload())
+      .catch(() => {
+        q.reload();
+        toast.show({ message: t("common.toast.undo-failed"), action: { label: t("common.action.retry"), onClick: () => undoable(run) }, testid: "undo-failed-toast" });
+      });
+  };
+  const undoAction = (run: () => Promise<unknown>) => ({ label: t("common.action.undo"), onClick: () => undoable(run) });
+  /** 낙관적으로 바꾼 뒤 저장 — 실패하면 되돌리고 다시 시도, 성공하면 done() */
+  const commit = (next: (p: PlanData) => PlanData, request: () => Promise<unknown>, done: (res: unknown) => void, retry: () => void) => {
+    const before = data;
+    mutate(next);
+    request()
+      .then(done)
+      .catch(() => {
+        q.set(before);
+        setFresh(new Set());
+        toast.saveFailed(retry);
+      });
+  };
+  const withBlocks = (p: PlanData, blocks: BlockData[], manual = 0): PlanData => ({ ...p, blocks, days: recount(p.days, blocks), manualCount: (p.manualCount ?? 0) + manual });
 
   const place = (entry: TrayEntry, time: string | null, dts: string[]) => {
-    const before = data;
-    const slot = time ? `${time.slice(0, 5)}` : "20:00";
-    const added: BlockData[] = dts.map((d, i) => ({
+    // 시간을 안 고르면 시간 미정 그대로 저장한다 (B-05)
+    const slot = time ? time.slice(0, 5) : null;
+    const added: BlockData[] = [...dts].sort().map((d, i) => ({
       id: `new-${entry.id}-${d}-${i}`,
       item: entry.item,
       name: entry.name,
       n: entry.n,
       category: entry.category,
       sampleId: entry.sampleId,
+      goalId: entry.goalId,
+      from: entry.from,
+      to: entry.to,
       date: d,
       time: slot,
       len: 1,
       state: "planned",
     }));
-    mutate((p) => {
-      const blocks = [...p.blocks, ...added];
-      const tray = p.tray.map((x) => (x.id === entry.id ? { ...x, placed: x.placed + dts.length } : x)).filter((x) => x.placed < x.total);
-      return { ...p, blocks, tray, days: recount(p.days, blocks) };
-    });
-    setFresh(new Set(added.map((b) => b.id)));
+    const from = flyFrom.current;
     closeSheet();
     setMTimeOpen(false);
     setMTime("");
+    setFresh(new Set(added.map((b) => b.id)));
+    window.requestAnimationFrame(() => window.requestAnimationFrame(() => flyToDays(from, dts, tablet)));
     // 저장이 끝난 뒤에 성공을 알린다 — 실패하면 성공 문구 없이 화면을 되돌린다 (wk-14)
-    send("POST", "/api/week-plan/place", { tray: entry.id, item: entry.item, dates: dts, time, week: ws })
-      .then((res) => {
+    commit(
+      (p) => {
+        const tray = p.tray.map((x) => (x.id === entry.id ? { ...x, placed: x.placed + dts.length } : x)).filter((x) => x.placed < x.total);
+        return { ...withBlocks(p, [...p.blocks, ...added], added.length), tray };
+      },
+      () => send("POST", "/api/week-plan/place", { tray: entry.id, item: entry.item, dates: added.map((b) => b.date), time: slot, week: ws }),
+      (res) => {
         const ids = (res as { ids?: string[] } | null)?.ids ?? [];
         const remap = new Map(added.map((b, i) => [b.id, ids[i] ?? b.id]));
         mutate((p) => ({ ...p, blocks: p.blocks.map((b) => (remap.has(b.id) ? { ...b, id: remap.get(b.id)! } : b)) }));
         setFresh(new Set(ids));
+        const left = [...ids];
         toast.show({
-          message: dts.length === 1 ? t(`screens.week-plan.${k}.placed-toast`, { weekday: weekdayChar(dts[0]) }) : t(`screens.week-plan.${k}.placed-toast-multi`, { n: dts.length }),
-          action: {
-            label: t("common.action.undo"),
-            onClick: () => {
-              void ids
-                .reduce((p, id) => p.then(() => send("POST", "/api/week-plan/unplace", { block: id, item: entry.item, week: ws, tray: entry.id }).then(() => undefined)), Promise.resolve())
-                .catch(() => undefined)
-                .finally(() => {
-                  setFresh(new Set());
-                  q.reload();
-                });
-            },
-          },
+          message: dts.length === 1 ? tk("placed-toast", { weekday: weekdayChar(dts[0]) }) : tk("placed-toast-multi", { n: dts.length }),
+          action: undoAction(async () => {
+            setFresh(new Set());
+            while (left.length) {
+              await send("POST", "/api/week-plan/unplace", { block: left[0], item: entry.item, week: ws, tray: entry.id });
+              left.shift();
+            }
+          }),
           testid: "placed-toast",
         });
-      })
-      .catch(() => {
-        q.set(before);
-        setFresh(new Set());
-        toast.saveFailed(() => place(entry, time, dts));
-      });
+      },
+      () => place(entry, time, dts),
+    );
   };
 
-  const move = (b: BlockData, to: string) => {
+  /** 옮기기 — 다른 날 · 다른 시간 · 둘 다. time 이 undefined 면 시간은 그대로 (null = 시간 미정) */
+  const move = (b: BlockData, to: string, time?: string | null) => {
     const from = b.date;
-    const before = data;
-    mutate((p) => {
-      const blocks = p.blocks.map((x) => (x.id === b.id ? { ...x, date: to } : x));
-      return { ...p, blocks, days: recount(p.days, blocks) };
-    });
+    const timeChanged = time !== undefined && time !== (b.time?.slice(0, 5) ?? null);
+    if (to === from && !timeChanged) return;
+    const nextTime = timeChanged ? time : b.time;
     setFresh(new Set([b.id]));
     setSheet(null);
-    send("POST", "/api/week-plan/move", { block: b.id, date: to })
-      .then(() =>
+    commit(
+      (p) => withBlocks(p, p.blocks.map((x) => (x.id === b.id ? { ...x, date: to, time: nextTime ?? null } : x)), 1),
+      () => send("POST", "/api/week-plan/move", { block: b.id, date: to, ...(timeChanged ? { time } : {}) }),
+      () => {
+        const weekday = weekdayChar(to);
+        const clock = fmtTime(nextTime);
+        const message = !timeChanged
+          ? t("screens.week-plan.default.moved-toast", { weekday })
+          : to !== from
+            ? clock
+              ? t("screens.week-plan.default.moved-toast-time", { weekday, time: clock })
+              : t("screens.week-plan.default.moved-toast-time-unset", { weekday })
+            : clock
+              ? t("screens.week-plan.default.time-changed-toast", { time: clock })
+              : t("screens.week-plan.default.time-cleared-toast");
         toast.show({
-          message: t("screens.week-plan.default.moved-toast", { weekday: weekdayChar(to) }),
-          action: {
-            label: t("common.action.undo"),
-            onClick: () => {
-              mutate((p) => {
-                const blocks = p.blocks.map((x) => (x.id === b.id ? { ...x, date: from } : x));
-                return { ...p, blocks, days: recount(p.days, blocks) };
-              });
-              send("POST", "/api/week-plan/move", { block: b.id, date: from, undo: true }).catch(() => q.reload());
-            },
-          },
+          message,
+          action: undoAction(() => {
+            mutate((p) => withBlocks(p, p.blocks.map((x) => (x.id === b.id ? { ...x, date: from, time: b.time } : x)), -1));
+            return send("POST", "/api/week-plan/move", { block: b.id, date: from, undo: true, ...(timeChanged ? { time: b.time?.slice(0, 5) ?? null } : {}) });
+          }),
           testid: "moved-toast",
-        }),
-      )
-      .catch(() => {
-        q.set(before);
-        toast.saveFailed(() => move(b, to));
-      });
+        });
+      },
+      () => move(b, to, time),
+    );
   };
 
   const unplace = (b: BlockData) => {
-    const before = data;
-    mutate((p) => {
-      const blocks = p.blocks.filter((x) => x.id !== b.id);
-      return { ...p, blocks, days: recount(p.days, blocks) };
-    });
     setSheet(null);
-    send("POST", "/api/week-plan/unplace", { block: b.id, item: b.item, week: ws })
-      .then(() => {
+    commit(
+      (p) => withBlocks(p, p.blocks.filter((x) => x.id !== b.id)),
+      () => send("POST", "/api/week-plan/unplace", { block: b.id, item: b.item, week: ws }),
+      () => {
         q.reload(); // 트레이에 돌아온 항목을 함께 보인다
         toast.show({
           message: t("screens.week-plan.default.unplaced-toast"),
-          action: {
-            label: t("common.action.undo"),
-            onClick: () => void send("POST", "/api/week-plan/unplace", { block: b.id, item: b.item, week: ws, undo: true }).finally(q.reload),
-          },
+          action: undoAction(() => send("POST", "/api/week-plan/unplace", { block: b.id, item: b.item, week: ws, undo: true })),
           testid: "unplaced-toast",
         });
-      })
-      .catch(() => {
-        q.set(before);
-        toast.saveFailed(() => unplace(b));
-      });
+      },
+      () => unplace(b),
+    );
+  };
+
+  /** 놓친 일은 오늘 화면의 「놓친 일」과 같은 요청을 쓴다 (B-03) — 지난 날 칸은 옮기기 · 배치 취소가 거절된다 */
+  const missed = (b: BlockData, action: "done" | "move" | "next-week", target?: string) => {
+    setSheet(null);
+    const body = { date: b.date, item: b.item, id: b.id };
+    if (action === "move") setFresh(new Set([b.id]));
+    commit(
+      (p) =>
+        withBlocks(
+          p,
+          action === "done" ? p.blocks.map((x) => (x.id === b.id ? { ...x, state: "done" as const } : x)) : action === "move" ? p.blocks.map((x) => (x.id === b.id ? { ...x, date: target!, time: null, state: "planned" as const } : x)) : p.blocks.filter((x) => x.id !== b.id),
+          action === "move" ? 1 : 0,
+        ),
+      () => send("POST", "/api/today/missed", { ...body, action, ...(target ? { target } : {}) }),
+      () => {
+        q.reload();
+        toast.show({
+          message: action === "move" ? t("screens.week-plan.default.moved-toast", { weekday: weekdayChar(target!) }) : t(`screens.week-plan.default.${action === "done" ? "done-toast" : "next-week-toast"}`),
+          action: undoAction(() => send("POST", "/api/today/missed", { ...body, action: "undo" })),
+          testid: action === "move" ? "moved-toast" : `${action}-toast`,
+        });
+      },
+      () => missed(b, action, target),
+    );
+  };
+
+  /** 완료한 일의 [완료 취소] (B-14) */
+  const undoDone = (b: BlockData) => {
+    setSheet(null);
+    const body = { date: b.date, item: b.item, id: b.id };
+    commit(
+      (p) => withBlocks(p, p.blocks.map((x) => (x.id === b.id ? { ...x, state: x.date < p.today ? ("missed" as const) : ("planned" as const) } : x))),
+      () => send("POST", "/api/today/check", { ...body, done: false }),
+      () => {
+        toast.show({
+          message: t("screens.week-plan.default.undone-toast"),
+          action: undoAction(() => send("POST", "/api/today/check", { ...body, done: true })),
+          testid: "undone-toast",
+        });
+      },
+      () => undoDone(b),
+    );
   };
 
   const confirmPlan = () => {
@@ -301,24 +447,31 @@ export default function WeekPlanScreen() {
       });
   };
 
-  const showConfirm = data.tray.length === 0 && ws >= weekStart(data.today);
-  const confirmBlock = showConfirm ? (
+  // 자동 배치만 있는 주에만 확인 버튼 — 직접 놓았거나 확인한 주는 한 줄 (B-09 · B-15)
+  const planned = data.tray.length === 0 && data.blocks.length > 0 && ws >= weekStart(data.today);
+  const needsConfirm = planned && !data.planConfirmed && (data.manualCount ?? 0) === 0;
+  const nextWeek = ws === nextWeekStart(weekStart(data.today));
+  const confirmBlock = !planned ? null : needsConfirm ? (
     <div className="wp-confirm">
       <p className="sec-sub">{t("screens.week-plan.auto-only.auto-only-note", { n: data.autoCount || data.blocks.length })}</p>
-      {data.planConfirmed ? (
-        <>
-          <BrandActionButton size="large" disabled data-testid="confirm-plan-button">
-            {t("screens.week-plan.auto-only.confirm-plan-done")}
-          </BrandActionButton>
-          <p className="reason" data-testid="disabled-reason">{t("screens.week-plan.auto-only.confirm-plan-done-reason", { week: weekLabel(ws) })}</p>
-        </>
-      ) : (
-        <BrandActionButton size="large" onClick={confirmPlan} data-testid="confirm-plan-button">
-          {t(currentWeek ? "screens.week-plan.auto-only.confirm-plan-button" : "screens.week-plan.auto-only.confirm-plan-button-next")}
-        </BrandActionButton>
-      )}
+      <BrandActionButton size="large" onClick={confirmPlan} data-testid="confirm-plan-button">
+        {currentWeek
+          ? t("screens.week-plan.auto-only.confirm-plan-button")
+          : nextWeek
+            ? t("screens.week-plan.auto-only.confirm-plan-button-next")
+            : t("screens.week-plan.auto-only.confirm-plan-button-week", { week: weekName(ws) })}
+      </BrandActionButton>
     </div>
-  ) : null;
+  ) : (
+    <div className="wp-confirm wp-planned" data-testid="plan-confirmed-line">
+      <span className="wp-planned-check" aria-hidden="true">{checkIcon}</span>
+      <p>
+        {data.planConfirmed
+          ? t("screens.week-plan.auto-only.confirmed-line", { week: weekLabel(ws) })
+          : t("screens.week-plan.auto-only.planned-note", { week: weekLabel(ws), n: data.manualCount ?? data.blocks.length })}
+      </p>
+    </div>
+  );
 
   const trayList = (
     <div className="tray-list">
@@ -326,18 +479,10 @@ export default function WeekPlanScreen() {
         <TrayItem
           key={e.id}
           entry={e}
-          countLabel={tk("tray-item-count", { n: e.total, done: e.placed })}
+          countLabel={isReturned(e) ? tk("tray-item-left", { n: e.total - e.placed }) : tk("tray-item-count", { n: e.total, done: e.placed })}
           carriedLabel={tk("carried-badge")}
           placeLabel={tk("place-button")}
-          onPlace={() => {
-            setSheet({ kind: "place", tray: e });
-            setLimitHit(false);
-            if (keptTray.current !== e.id) {
-              setPicked([]);
-              setMTimeOpen(false);
-              setMTime("");
-            }
-          }}
+          onPlace={() => openPlace(e)}
         />
       ))}
     </div>
@@ -352,6 +497,151 @@ export default function WeekPlanScreen() {
     picked.length
       ? tk("place-sheet.pick-summary", { days: picked.map((d) => weekdayChar(d)).join(" · "), n: picked.length, max: maxPick(e) })
       : tk("place-sheet.pick-count", { n: 0, max: maxPick(e) });
+
+  const countOn = (d: string) => data.blocks.filter((b) => b.date === d).length;
+  const dupOn = (d: string, item: string, except?: string) => data.blocks.some((b) => b.date === d && b.item === item && b.id !== except);
+  /** 요일 칩 7(8)칸 + 칸 아래 그날 놓인 수 · 같은 할 일 (B-10) */
+  const dayChips = (o: { item: string; except?: string; current?: string; testid: string; label: string; ok: (d: string) => boolean; pressed?: (d: string) => boolean; onPick: (d: string) => void }) => (
+    <div className="chips chips-days" data-n={data.days.length} role="group" aria-label={o.label}>
+      {data.days.map((d) => {
+        const ok = o.ok(d.date);
+        const n = countOn(d.date);
+        // 「이미 있어요」는 고를 수 있는 날에만 — 지난 날 · 지금 놓인 날에는 소음이다
+        const dup = ok && dupOn(d.date, o.item, o.except);
+        return (
+          <span key={d.date} className="chip-col">
+            <button
+              type="button"
+              className="chip-day"
+              aria-label={tk(dup ? "place-sheet.day-aria-duplicate" : "place-sheet.day-aria", { weekday: weekdayChar(d.date), n })}
+              aria-pressed={o.pressed?.(d.date)}
+              disabled={!ok}
+              data-current={d.date === o.current || undefined}
+              aria-current={d.date === o.current ? "date" : undefined}
+              data-testid={ok ? o.testid : undefined}
+              onClick={() => o.onPick(d.date)}
+            >
+              <small>{weekdayChar(d.date)}</small>
+              <b className="num">{Number(d.date.slice(8))}</b>
+            </button>
+            <span className="chip-under" aria-hidden="true">
+              <span className="num">{n > 0 ? tk("place-sheet.day-count", { n }) : null}</span>
+              {dup ? <b>{tk("place-sheet.day-duplicate")}</b> : null}
+            </span>
+          </span>
+        );
+      })}
+    </div>
+  );
+
+  // ── 편집 시트 (26.4) — 보통 · 놓침(이번 주) · 놓침(지난주 이전) · 완료
+  const editBlock = sheet?.kind === "edit" ? sheet.block : null;
+  const ed = (name: string) => t(`screens.week-plan.default.item-edit-sheet.${name}`);
+  let editBody: ReactNode = null;
+  let editFoot: ReactNode = null;
+  if (editBlock) {
+    const b = editBlock;
+    const goalName = data.summary?.goals.find((g) => g.id === b.goalId)?.name;
+    const info = (
+      <p className="es-info">
+        <GlyphIcon name={iconFor(b)} size={24} badge goal={b.n as GoalN} />
+        <span className="es-info-tx">
+          {goalName ? <span>{goalName}</span> : null}
+          <span className="num">{fmtTime(b.time) ?? tk("time-unset")}</span>
+        </span>
+        {b.state === "missed" ? <em className="es-missed">{t("common.block.status-missed")}</em> : null}
+      </p>
+    );
+    const canTarget = (d: string) => selectable(d) && within(b, d);
+    const reasons = (past: string) => (
+      <>
+        {data.days.some((d) => !selectable(d.date)) ? <p className="reason">{past}</p> : null}
+        {periodReason(b) ? <p className="reason">{periodReason(b)}</p> : null}
+      </>
+    );
+    if (b.state === "done") {
+      editBody = (
+        <>
+          {info}
+          <p className="es-done" data-testid="done-move-reason">
+            <span className="wp-planned-check" aria-hidden="true">{checkIcon}</span>
+            {ed("done-note")}
+          </p>
+        </>
+      );
+      editFoot = (
+        <ActionButton variant="neutralWeak" size="large" onClick={() => undoDone(b)} data-testid="edit-undone-button">
+          {ed("undo-done-button")}
+        </ActionButton>
+      );
+    } else if (b.state === "missed") {
+      const thisWeekMissed = b.date >= weekStart(data.today);
+      const nextStart = nextWeekStart(weekStart(data.today));
+      const nextOk = !b.to || b.to >= nextStart;
+      editBody = (
+        <>
+          {info}
+          {thisWeekMissed ? (
+            <div className="es-group">
+              <p className="es-label">{ed("move-label")}</p>
+              {dayChips({ item: b.item, except: b.id, testid: "edit-day-option", label: ed("move-label"), ok: canTarget, onPick: (d) => missed(b, "move", d) })}
+              {reasons(t("common.reason.past-day-move"))}
+              {!nextOk ? <p className="reason">{t("common.reason.goal-ended", { date: dateShort(b.to!) })}</p> : null}
+            </div>
+          ) : null}
+        </>
+      );
+      const doneButton = (
+        <ActionButton variant="neutralWeak" size="large" onClick={() => missed(b, "done")} data-testid="edit-done-button">
+          {ed("done-button")}
+        </ActionButton>
+      );
+      editFoot = thisWeekMissed ? (
+        <div className="es-two">
+          <ActionButton variant="neutralWeak" size="large" disabled={!nextOk} onClick={() => missed(b, "next-week")} data-testid="edit-next-week-button">
+            {ed("next-week-button")}
+          </ActionButton>
+          {doneButton}
+        </div>
+      ) : (
+        doneButton
+      );
+    } else {
+      const timeDirty = eTime !== (b.time?.slice(0, 5) ?? "");
+      editBody = (
+        <>
+          {info}
+          <div className="es-group">
+            <p className="es-label">{ed("move-label")}</p>
+            {dayChips({ item: b.item, except: b.id, current: b.date, testid: "edit-day-option", label: ed("move-label"), ok: (d) => canTarget(d) && d !== b.date, onPick: (d) => move(b, d, timeDirty ? eTime || null : undefined) })}
+            {reasons(t("common.reason.past-day-move"))}
+          </div>
+          <div className="es-group" data-testid="edit-time-field">
+            <TimeField open={eTimeOpen} onOpenChange={setETimeOpen} value={eTime} onChange={setETime} label={ed("time-toggle")} unsetLabel={tk("time-unset")} clearLabel={ed("time-clear")} testid="edit-time" />
+          </div>
+        </>
+      );
+      // 시간 저장은 고정 영역의 주 행동 — 휠을 펼친 동안에는 이것만 두어 가려지지 않게 한다. 바꾼 것이 없으면 휠만 접는다
+      editFoot = (
+        <>
+          {eTimeOpen || timeDirty ? (
+            <BrandActionButton size="large" className="es-save" onClick={() => (timeDirty ? move(b, b.date, eTime || null) : setETimeOpen(false))} data-testid="edit-time-save">
+              {ed("time-save")}
+            </BrandActionButton>
+          ) : null}
+          {eTimeOpen ? null : (
+            <>
+              <p className="reason">{ed("unplace-hint")}</p>
+              <ActionButton variant="neutralWeak" size="large" onClick={() => unplace(b)} data-testid="unplace-button">
+                {ed("unplace-button")}
+              </ActionButton>
+            </>
+          )}
+        </>
+      );
+    }
+  }
+
   const trayCol = (
     <aside className="wp-tray" aria-label={tk("tray-title")}>
       {sheet?.kind === "place" && tablet ? (
@@ -361,7 +651,7 @@ export default function WeekPlanScreen() {
           title={tk("place-sheet.title", { name: sheet.tray.name })}
           summary={pickSummary(sheet.tray)}
           reason={limitHit ? t("common.reason.pick-limit", { max: maxPick(sheet.tray) }) : picked.length === 0 ? tk("place-sheet.pick-reason") : undefined}
-          note={data.days.some((d) => !selectable(d.date)) ? t("common.reason.past-day-place") : undefined}
+          note={periodReason(sheet.tray) ?? (data.days.some((d) => !selectable(d.date)) ? t("common.reason.past-day-place") : undefined)}
           timeState={{ open: mTimeOpen, value: mTime, setOpen: setMTimeOpen, setValue: setMTime }}
           onClose={closeSheet}
           timeToggleLabel={tk("place-sheet.time-toggle")}
@@ -370,19 +660,11 @@ export default function WeekPlanScreen() {
           confirmDisabled={picked.length === 0}
           onConfirm={(time) => place(sheet.tray, time, picked)}
         />
-      ) : sheet?.kind === "edit" && tablet ? (
-        <PlaceSheetPanel
-          mode="edit"
-          testid="item-edit-sheet"
-          title={t("screens.week-plan.default.item-edit-sheet.title", { name: sheet.block.name })}
-          moveLabel={t("screens.week-plan.default.item-edit-sheet.move-label")}
-          unplaceLabel={t("screens.week-plan.default.item-edit-sheet.unplace-button")}
-          unplaceHint={t("screens.week-plan.default.item-edit-sheet.unplace-hint")}
-          reason={sheet.block.state === "done" ? t("common.reason.done-move") : data.days.some((d) => !selectable(d.date)) ? t("common.reason.past-day-move") : undefined}
-          unplaceDisabled={sheet.block.state === "done"}
-          onClose={closeSheet}
-          onUnplace={() => unplace(sheet.block)}
-        />
+      ) : editBlock && tablet ? (
+        <PlaceSheetPanel mode="edit" testid="item-edit-sheet" title={t("screens.week-plan.default.item-edit-sheet.title", { name: editBlock.name })} onClose={closeSheet}>
+          {editBody}
+          <div className="es-foot">{editFoot}</div>
+        </PlaceSheetPanel>
       ) : (
         <>
           <div className="sec-head">
@@ -400,15 +682,26 @@ export default function WeekPlanScreen() {
   const pick =
     tablet && sheet
       ? sheet.kind === "place"
-        ? { selectable, picked, onPick: togglePick, testid: "place-day-option" }
-        : { selectable: (d: string) => selectable(d) && d !== sheet.block.date && sheet.block.state !== "done", picked: [sheet.block.date], onPick: (d: string) => move(sheet.block, d), testid: "edit-day-option" }
+        ? {
+            selectable: (d: string) => selectable(d) && within(sheet.tray, d),
+            picked,
+            onPick: togglePick,
+            testid: "place-day-option",
+            note: (d: string) => (dupOn(d, sheet.tray.item) ? tk("place-sheet.day-duplicate") : null),
+          }
+        : sheet.block.state === "done" || (sheet.block.state === "missed" && sheet.block.date < weekStart(data.today))
+          ? undefined
+          : {
+              selectable: (d: string) => selectable(d) && within(sheet.block, d) && d !== sheet.block.date,
+              picked: [sheet.block.date],
+              onPick: (d: string) => (sheet.block.state === "missed" ? missed(sheet.block, "move", d) : move(sheet.block, d, eTime !== (sheet.block.time?.slice(0, 5) ?? "") ? eTime || null : undefined)),
+              testid: "edit-day-option",
+              note: (d: string) => (dupOn(d, sheet.block.item, sheet.block.id) ? tk("place-sheet.day-duplicate") : null),
+            }
       : undefined;
 
   const gridDays = tablet ? data.days : data.days.filter((d) => d.date === selectedDay);
-  // 읽기 · 탭 순서는 옮길 수 있는(놓은) 칸이 먼저 — 완료 · 놓친 칸은 옮길 수 없다 (위치는 격자 칸 번호라 모양은 그대로)
-  const rank = { planned: 0, missed: 1, done: 2 } as const;
-  const gridBlocks = [...(tablet ? data.blocks : data.blocks.filter((b) => b.date === selectedDay))].sort((a, b) => rank[a.state] - rank[b.state]);
-
+  const gridBlocks = tablet ? data.blocks : data.blocks.filter((b) => b.date === selectedDay);
   // 주간 계획 완성 새싹(#11 · 25.3 week-plan 새싹 자리) — 칸이 하나라도 있는 가장 늦은 요일 열 칸 더미 맨 위. 블록 쌓기가 끝난 뒤(간격 상한 1.2초 계산 그대로) 돋는다
   const sproutDate = [...data.days].reverse().find((d) => d.cells.length > 0)?.date;
   const stackGapK = Math.min(1, 575 / (Math.max(gridBlocks.length - 1, 1) * 50));
@@ -417,8 +710,15 @@ export default function WeekPlanScreen() {
       ? { date: sproutDate, play: celebrate === "play", delayMs: tokenMs("d1") * stackGapK * Math.max(gridBlocks.length - 1, 0) + tokenMs("d5") }
       : null;
 
+  // 주 → 월: 보던 주가 든 달을 연다. 직접 고른 요일이 있으면 그 날이 고른 날 (B-20)
+  const toMonth = () => {
+    const month = currentWeek ? data.today.slice(0, 7) : monthOfWeek(ws);
+    planView.month = month === data.today.slice(0, 7) ? null : month;
+    planView.date = day && dates.includes(day) ? day : null;
+    navigate(monthPath(planView.month));
+  };
   const viewToggle = (
-    <SegmentedControl.Root defaultValue="week" aria-label={t("common.view.label")} onValueChange={(v) => v === "month" && navigate("/month-view")}>
+    <SegmentedControl.Root defaultValue="week" aria-label={t("common.view.label")} onValueChange={(v) => v === "month" && toMonth()}>
       <SegmentedControl.Indicator />
       <SegmentedControl.Item value="week" data-testid="view-week">
         <SegmentedControl.ItemHiddenInput />
@@ -430,20 +730,24 @@ export default function WeekPlanScreen() {
       </SegmentedControl.Item>
     </SegmentedControl.Root>
   );
+  const goWeek = (next: string) => {
+    toast.hide(); // 앞 주의 안내 · 되돌리기는 따라가지 않는다
+    setAnchor(next === weekStart(data.today) ? null : next);
+  };
   const weekNav = (
     <div className="wp-nav">
-      <ActionButton variant="neutralOutline" size="small" layout="iconOnly" className="wk-step" aria-label={t("screens.week-plan.default.week-prev")} onClick={() => setAnchor(prevWeekStart(ws))} data-testid="week-prev">
+      <ActionButton variant="neutralOutline" size="small" layout="iconOnly" className="wk-step" aria-label={t("screens.week-plan.default.week-prev")} onClick={() => goWeek(prevWeekStart(ws))} data-testid="week-prev">
         <Icon svg={<GlyphIcon name="prev" size={24} />} />
       </ActionButton>
       <b className="wp-range num">{range(ws, weekEnd(ws))}</b>
-      <ActionButton variant="neutralOutline" size="small" layout="iconOnly" className="wk-step" aria-label={t("screens.week-plan.default.week-next")} onClick={() => setAnchor(nextWeekStart(ws))} data-testid="week-next">
+      <ActionButton variant="neutralOutline" size="small" layout="iconOnly" className="wk-step" aria-label={t("screens.week-plan.default.week-next")} onClick={() => goWeek(nextWeekStart(ws))} data-testid="week-next">
         <Icon svg={<GlyphIcon name="next" size={24} />} />
       </ActionButton>
     </div>
   );
   const todayChip = !currentWeek ? (
-    <ActionButton variant="neutralWeak" size="xsmall" className="today-chip" onClick={() => { setAnchor(TODAY); focusHeadingSoon(); }} data-testid="today-chip">
-      {t("screens.week-plan.default.today-chip")}
+    <ActionButton variant="neutralWeak" size="xsmall" className="today-chip" onClick={() => { setAnchor(null); setDay(null); focusHeadingSoon(); }} data-testid="today-chip">
+      {t("screens.week-plan.default.go-this-week")}
     </ActionButton>
   ) : null;
 
@@ -458,6 +762,7 @@ export default function WeekPlanScreen() {
           </div>
         </section>
         {weekNav}
+        {data.days.length !== 7 ? <p className="sec-sub wp-note wp-switch-note">{t("screens.week-plan.default.switch-week-note", { week: weekLabel(ws), n: data.days.length })}</p> : null}
         {k === "fresh-week" ? <p className="sec-sub wp-note">{t("screens.week-plan.fresh-week.fresh-note")}</p> : null}
         {!tablet ? (
           <div className="wp-strip" data-swap-area>
@@ -496,11 +801,13 @@ export default function WeekPlanScreen() {
                   ? tk("block-aria", { name: b.name, weekday: weekdayChar(b.date), time: fmtTime(b.time) ?? tk("time-unset") })
                   : t("common.block.aria-status", { name: b.name, weekday: weekdayChar(b.date), time: fmtTime(b.time) ?? tk("time-unset"), status: t(b.state === "done" ? "common.block.status-done" : "common.block.status-missed") })
               }
-              onOpenBlock={(b) => setSheet({ kind: "edit", block: b })}
+              onOpenBlock={openEdit}
+              nowTime={nowTime}
+              weekHasBlocks={data.blocks.length > 0}
               freshIds={fresh}
               pick={pick}
               onMoveBlock={tablet ? move : undefined}
-              canMoveTo={(b, d) => selectable(d) && d !== b.date && b.state !== "done"}
+              canMoveTo={(b, d) => selectable(d) && within(b, d) && b.state === "planned"}
               celebrate={celebrate}
               planSprout={planSprout}
             />
@@ -529,65 +836,31 @@ export default function WeekPlanScreen() {
               </>
             }
           >
-            {sheet?.kind === "place" ? <p className="pp-sum num">{pickSummary(sheet.tray)}</p> : null}
-            <div className="chips" role="group" aria-label={tk("place-sheet.day-label")}>
-              {data.days.map((d) => {
-                const ok = selectable(d.date);
-                return (
-                  <button
-                    key={d.date}
-                    type="button"
-                    className="chip-day"
-                    aria-pressed={picked.includes(d.date)}
-                    disabled={!ok}
-                    data-testid={ok ? "place-day-option" : undefined}
-                    onClick={() => togglePick(d.date)}
-                  >
-                    <small>{weekdayChar(d.date)}</small>
-                    <b className="num">{Number(d.date.slice(8))}</b>
-                  </button>
-                );
-              })}
-            </div>
-            {data.days.some((d) => !selectable(d.date)) ? <p className="reason">{t("common.reason.past-day-place")}</p> : null}
+            {sheet?.kind === "place" ? (
+              <>
+                <p className="pp-sum num">{pickSummary(sheet.tray)}</p>
+                {dayChips({
+                  item: sheet.tray.item,
+                  testid: "place-day-option",
+                  label: tk("place-sheet.day-label"),
+                  ok: (d) => selectable(d) && within(sheet.tray, d),
+                  pressed: (d) => picked.includes(d),
+                  onPick: togglePick,
+                })}
+                {data.days.some((d) => !selectable(d.date)) ? <p className="reason">{t("common.reason.past-day-place")}</p> : null}
+                {periodReason(sheet.tray) ? <p className="reason" data-testid="period-reason">{periodReason(sheet.tray)}</p> : null}
+              </>
+            ) : null}
             <TimeField open={mTimeOpen} onOpenChange={setMTimeOpen} value={mTime} onChange={setMTime} label={tk("place-sheet.time-toggle")} unsetLabel={tk("time-unset")} testid="place-time" />
           </Sheet>
           <Sheet
             open={sheet?.kind === "edit"}
             onOpenChange={(o) => !o && setSheet(null)}
             testid="item-edit-sheet"
-            title={sheet?.kind === "edit" ? t("screens.week-plan.default.item-edit-sheet.title", { name: sheet.block.name }) : ""}
-            description={t("screens.week-plan.default.item-edit-sheet.move-label")}
-            footer={
-              <ActionButton variant="neutralWeak" size="large" disabled={sheet?.kind === "edit" && sheet.block.state === "done"} onClick={() => sheet?.kind === "edit" && unplace(sheet.block)} data-testid="unplace-button">
-                {t("screens.week-plan.default.item-edit-sheet.unplace-button")}
-              </ActionButton>
-            }
+            title={editBlock ? t("screens.week-plan.default.item-edit-sheet.title", { name: editBlock.name }) : ""}
+            footer={editFoot}
           >
-            <div className="chips" role="group">
-              {data.days.map((d) => {
-                const ok = selectable(d.date) && sheet?.kind === "edit" && d.date !== sheet.block.date && sheet.block.state !== "done";
-                return (
-                  <button
-                    key={d.date}
-                    type="button"
-                    className="chip-day"
-                    disabled={!ok}
-                    data-testid={ok ? "edit-day-option" : undefined}
-                    onClick={() => sheet?.kind === "edit" && move(sheet.block, d.date)}
-                  >
-                    <small>{weekdayChar(d.date)}</small>
-                    <b className="num">{Number(d.date.slice(8))}</b>
-                  </button>
-                );
-              })}
-            </div>
-            {sheet?.kind === "edit" && sheet.block.state === "done" ? (
-              <p className="reason" data-testid="done-move-reason">{t("common.reason.done-move")}</p>
-            ) : data.days.some((d) => !selectable(d.date)) ? (
-              <p className="reason">{t("common.reason.past-day-move")}</p>
-            ) : null}
-            <p className="sec-sub">{t("screens.week-plan.default.item-edit-sheet.unplace-hint")}</p>
+            {editBody}
           </Sheet>
         </>
       ) : null}

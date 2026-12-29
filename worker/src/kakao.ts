@@ -1,4 +1,4 @@
-// 카카오 로그인 — Worker 가 직접 카카오와 주고받는다 (2026-12-22 결정)
+// 카카오 로그인 — Worker 가 직접 카카오와 주고받는다 (backend/PLAN.md 6절 · 2026-12-22 결정)
 // 이유: Supabase 기본 카카오 로그인은 이메일 · 프로필 사진까지 요청해 「닉네임만」 설정과 부딪힌다(KOE205).
 // 흐름: start → 카카오 로그인(openid + profile_nickname) → callback → 카카오 ID 토큰 → Supabase ID 토큰 로그인 → 화면으로 세션 전달
 import { HttpError } from "./http.ts";

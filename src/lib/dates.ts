@@ -88,6 +88,17 @@ export function weekDates(date: string): string[] {
   for (let d = s; d <= e; d = addDays(d, 1)) out.push(d);
   return out;
 }
+/** 지금 next 로 바꾸면 처음 적용되는 날 · 그 전 주의 날 수. 바꿀 것이 없으면 null (고르기 전 안내 · 설정 그대로 둔다) */
+export function previewWeekStart(next: StartDay): { first: string; days: number } | null {
+  if (next === startDay) return null;
+  const keep = { startDay, swap };
+  setWeekStartMode(next);
+  // 아직 적용 전인 바꾸기를 취소하는 경우(swap 없음)에는 알릴 전환 주가 없다
+  const result = swap ? { first: firstAppliedDate(), days: weekDates(swap.at).length } : null;
+  startDay = keep.startDay;
+  swap = keep.swap;
+  return result;
+}
 /** 바꾼 주 시작 요일이 처음 한 주의 첫날이 되는 날짜 (전환 주 다음 날) */
 export const firstAppliedDate = (): string => (swap ? addDays(weekRange(swap.at)[1], 1) : addDays(weekEnd(TODAY), 1));
 export const nextWeekStart = (start: string): string => addDays(weekEnd(start), 1);

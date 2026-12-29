@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef } from "react";
 import { Link } from "../../../lib/router.tsx";
-import { getLastPlanView } from "../../../lib/session.ts";
+import { planTabPath } from "../../../lib/planView.ts";
 import { t } from "../../../lib/content.ts";
 import { GlyphIcon } from "../GlyphIcon/index.tsx";
 import { BrandMark } from "../BrandMark/index.tsx";
@@ -47,7 +47,7 @@ export function AppNav({ current, part }: { current: Tab; /** rail = 왼쪽 레�
     TABS.map((tab) => {
       const on = tab.id === current;
       return (
-        <Link key={tab.id} to={tab.id === "week-plan" && getLastPlanView() === "month" ? "/month-view" : `/${tab.id}`} className={`nav-tab ${cls}`} aria-current={on ? "page" : undefined} data-testid={`nav-${tab.id}`}>
+        <Link key={tab.id} to={tab.id === "week-plan" ? planTabPath() : `/${tab.id}`} className={`nav-tab ${cls}`} aria-current={on ? "page" : undefined} data-testid={`nav-${tab.id}`}>
           <GlyphIcon name={tab.img} size={24} />
           <span className="lb">{t(tab.label)}</span>
         </Link>

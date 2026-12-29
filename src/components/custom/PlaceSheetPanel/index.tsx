@@ -12,16 +12,11 @@ export function PlaceSheetPanel({
   timeToggleLabel,
   timeUnsetLabel,
   confirmLabel,
-  moveLabel,
-  unplaceLabel,
-  unplaceHint,
   reason,
   note,
   timeState,
   onConfirm,
-  onUnplace,
   confirmDisabled,
-  unplaceDisabled,
   onClose,
   testid,
   children,
@@ -33,9 +28,6 @@ export function PlaceSheetPanel({
   /** 시간 미정 — 값이 비었을 때 보이는 말 · 되돌리는 글자 버튼 */
   timeUnsetLabel?: string;
   confirmLabel?: string;
-  moveLabel?: string;
-  unplaceLabel?: string;
-  unplaceHint?: string;
   /** 비활성(또는 막힌 선택)인 이유 한 줄 */
   reason?: string;
   /** 항상 보이는 안내 한 줄 (예: 지난 날에는 놓을 수 없어요) — reason 과 따로 */
@@ -43,9 +35,7 @@ export function PlaceSheetPanel({
   /** 시간 입력을 부모가 들고 있으면(닫았다 다시 열어도 유지) 여기로 넘긴다 */
   timeState?: { open: boolean; value: string; setOpen: (o: boolean) => void; setValue: (v: string) => void };
   onConfirm?: (time: string | null) => void;
-  onUnplace?: () => void;
   confirmDisabled?: boolean;
-  unplaceDisabled?: boolean;
   /** 놓기를 그만두고 트레이로 돌아간다 (닫기 · ESC) */
   onClose?: () => void;
   testid: string;
@@ -83,15 +73,7 @@ export function PlaceSheetPanel({
           </BrandActionButton>
         </>
       ) : (
-        <>
-          {moveLabel ? <p className="pp-sum">{moveLabel}</p> : null}
-          {children}
-          {reason ? <p className="reason">{reason}</p> : null}
-          <button type="button" className="pp-unplace" onClick={onUnplace} disabled={unplaceDisabled} data-testid="unplace-button">
-            <strong>{unplaceLabel}</strong>
-            <span>{unplaceHint}</span>
-          </button>
-        </>
+        children
       )}
     </section>
   );

@@ -3,10 +3,11 @@ import { useEffect, useRef, useState } from "react";
 import { ActionButton, Icon } from "@seed-design/react";
 import { useFetch } from "../../lib/api.ts";
 import { t } from "../../lib/content.ts";
-import { nextWeekStart, weekParts, weekRangeText, weekStart, weekdayOf, weekdayShort, type Weekday } from "../../lib/dates.ts";
+import { dateLong, nextWeekStart, weekParts, weekRangeText, weekStart, weekdayOf, weekdayShort, type Weekday } from "../../lib/dates.ts";
 import { returnFocus } from "../../lib/focus.ts";
 import { tokenMs, useArrival, useSwap } from "../../lib/motion.ts";
 import { navigate, useLocation } from "../../lib/router.tsx";
+import { useIsTablet } from "../../lib/useIsTablet.ts";
 import { AppShell, ErrorState, SkeletonRows, SkeletonScreen } from "../../lib/shell.tsx";
 import { AchievementMeter } from "../../components/custom/AchievementMeter/index.tsx";
 import { BrandActionButton } from "../../components/custom/BrandActionButton/index.tsx";
@@ -16,7 +17,9 @@ import { StateArt } from "../../components/custom/StateArt/index.tsx";
 import { SurfacePanel } from "../../components/custom/SurfacePanel/index.tsx";
 import { WeekBars } from "../../components/custom/WeekBars/index.tsx";
 import type { GoalN } from "../../lib/goalColor.ts";
-import type { Category } from "../../lib/goalIcon.ts";
+import { iconFor, type Category } from "../../lib/goalIcon.ts";
+import { fmtTime } from "../../lib/timeFormat.ts";
+import { RowCollapse } from "../../components/custom/RowCollapse/index.tsx";
 
 type Week = { start: string; end: string };
 type WeekKind = "this" | "last" | "other";
@@ -31,6 +34,8 @@ type ReviewData = {
   gap: boolean;
   lastRecord: string | null;
   autoOnly: number;
+  /** 그 주의 놓친 일 — 날짜 · 시간순 */
+  missedItems?: { date: string; name: string; n: number; category?: Category; sampleId?: string | null; time: string | null }[];
   planned: { kind: "placed" | "confirmed"; week: "this" | "next"; count: number } | null;
 };
 
@@ -47,7 +52,10 @@ export default function ReviewScreen() {
   };
   const q = useFetch<ReviewData>(week ? `/api/review?week=${week}` : "/api/review");
   const chipRef = useRef<HTMLButtonElement>(null);
+  /** 놓친 일 [더 보기] 를 편 주 — 주를 넘기면 다시 접힌다 */
+  const [moreWeek, setMoreWeek] = useState<string | null>(null);
   const d = q.data;
+  const tablet = useIsTablet();
   const base = "screens.review";
   // #13 다른 화면에서 들어와 열렸을 때만 숫자 · 링 · 요일 막대 · 새싹이 차례로 (같은 화면의 주 넘기기는 #12 만)
   const arrivedAtMount = useArrival();
@@ -172,7 +180,12 @@ export default function ReviewScreen() {
               <AchievementMeter reveal={arrived} sprout={!planned && sproutStageFor(d.meter.rate) ? { stage: sproutStageFor(d.meter.rate)!, play: arrived } : null} size="large" value={d.meter.rate} label={d.meter.rate === null ? rateText(null, current, () => "") : t(`${base}.${k}.meter-label`)} detail={d.meter.rate === null ? undefined : t(`${base}.${k}.meter-detail`, { total: d.meter.total, done: d.meter.done })} ariaLabel={rateAriaText(d.meter.rate, current, undefined, (n) => t("common.format.percent", { n }))} />
             </SurfacePanel>
             <section className="rv-bars-sec">
-              <div className="sec-head"><h2 className="sec-title">{t(`${base}.${k}.week-bars-label`)}</h2></div>
+              <div className="sec-head rv-bars-head">
+                <h2 className="sec-title">{t(`${base}.${k}.week-bars-label`)}</h2>
+                {d.bars.some((b) => b.cells.some((c) => c.state === "missed")) ? (
+                  <span className="rv-bars-key"><b className="lg-cell" data-k="missed" />{t("common.legend.missed")}</span>
+                ) : null}
+              </div>
               <SurfacePanel className="rv-bars">
                 <WeekBars
                   play={arrived}
@@ -186,6 +199,7 @@ export default function ReviewScreen() {
                 />
               </SurfacePanel>
             </section>
+            {tablet ? missedSection() : null}
           </div>
           <div className="rv-right">
             <section className="rv-goals-sec">
@@ -196,6 +210,7 @@ export default function ReviewScreen() {
                 ))}
               </div>
             </section>
+            {tablet ? null : missedSection()}
             {planned ? (
               <SurfacePanel className="rv-planned">
                 <StateArt
@@ -218,6 +233,38 @@ export default function ReviewScreen() {
       </div>
     </AppShell>
   );
+
+  /** 놓친 일 — 보기 전용. 5개까지 보이고 나머지는 펼친다 (B-30) */
+  function missedSection() {
+    const items = d!.missedItems ?? [];
+    if (!items.length) return null;
+    const kk = `${base}.${k}`;
+    const open = moreWeek === d!.week.start;
+    const row = (m: (typeof items)[number], i: number) => (
+      <div className={`rv-missed-row g-${m.n}`} data-testid="review-missed-item" key={i}>
+        <GlyphIcon name={iconFor(m)} size={24} badge goal={m.n as GoalN} />
+        <span className="rv-missed-tx">
+          <strong>{m.name}</strong>
+          <span>{dateLong(m.date)}</span>
+        </span>
+        <span className="rv-missed-time num">{fmtTime(m.time) ?? t(`${kk}.missed-time-unset`)}</span>
+      </div>
+    );
+    return (
+      <section className="rv-missed" data-testid="missed-list">
+        <div className="sec-head"><h2 className="sec-title">{t(`${kk}.missed-title`, { n: items.length })}</h2></div>
+        <div className="rv-missed-rows">
+          {items.slice(0, 5).map(row)}
+          {open ? <RowCollapse enter><div className="rv-missed-rows">{items.slice(5).map(row)}</div></RowCollapse> : null}
+        </div>
+        {items.length > 5 ? (
+          <ActionButton variant="ghost" size="small" className="rv-missed-more" aria-expanded={open} onClick={() => setMoreWeek(open ? null : d!.week.start)} data-testid="missed-more-button">
+            {open ? t(`${kk}.missed-less`) : t(`${kk}.missed-more`, { n: items.length - 5 })}
+          </ActionButton>
+        ) : null}
+      </section>
+    );
+  }
 
   function gapCard() {
     return (

@@ -5,14 +5,11 @@ import type { GoalN } from "../../../lib/goalColor.ts";
 import { iconFor, type Category } from "../../../lib/goalIcon.ts";
 
 export type PlanState = "done" | "planned" | "missed";
-export type BlockData = { id: string; item: string; name: string; n: number; category?: Category; sampleId?: string | null; date: string; time: string | null; len: number; state: PlanState };
+export type BlockData = { id: string; item: string; name: string; n: number; category?: Category; sampleId?: string | null; date: string; time: string | null; len: number; state: PlanState; goalId?: string; from?: string; to?: string; auto?: boolean };
 
 /** 격자 위 배치 블록 — 색 = 목표 · 채움 = 완료 · 테두리 = 배치함 · 경고 점선 = 놓침 */
 export function PlanBlock({
   block,
-  column,
-  row,
-  stack = 0,
   narrow,
   fresh = false,
   order,
@@ -21,10 +18,6 @@ export function PlanBlock({
   drag,
 }: {
   block: BlockData;
-  column: number;
-  row: number;
-  /** 같은 칸에서 몇 번째로 쌓였는지 (0 = 맨 아래 · 1 이상은 비스듬히 위로 겹침) */
-  stack?: number;
   narrow: boolean;
   fresh?: boolean;
   /** 주간 계획 완성 연출(#11)에서 이 블록이 앉기까지의 지연 — SEED d1(50ms)의 몇 배인지 (요일 → 위에서 아래 순서 · 간격은 상한 안으로 줄임) */
@@ -41,13 +34,13 @@ export function PlanBlock({
       className={`plan-block g-${n} ${fresh ? "settle" : ""}`}
       data-state={block.state}
       data-narrow={narrow}
-      data-testid="grid-block"
+      // 완료한 칸의 창에는 옮기기가 없다(B-14) — 여는 방법(screens.json 겹침 화면)의 grid-block 은 고칠 수 있는 칸을 가리킨다
+      data-testid={block.state === "done" ? "grid-block-done" : "grid-block"}
       data-block-id={block.id}
       aria-label={ariaLabel}
       data-dragging={drag?.offset ? true : undefined}
       data-draggable={drag ? true : undefined}
-      data-stack={stack > 0 ? stack : undefined}
-      style={{ gridColumn: column, gridRow: `${row} / span ${block.len}`, ...(order !== undefined ? { animationDelay: `calc(var(--seed-duration-d1) * ${order})` } : null), ...(drag?.offset ? ({ transform: `translate(${drag.offset.dx}px, ${drag.offset.dy}px)` } as CSSProperties) : null) }}
+      style={{ ...(order !== undefined ? { animationDelay: `calc(var(--seed-duration-d1) * ${order})` } : null), ...(drag?.offset ? ({ transform: `translate(${drag.offset.dx}px, ${drag.offset.dy}px)` } as CSSProperties) : null) }}
       onPointerDown={drag?.onPointerDown}
       onClick={onOpen}
     >

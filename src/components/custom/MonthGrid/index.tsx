@@ -3,9 +3,10 @@ import type { Cell } from "../WeekStrip/index.tsx";
 
 export type MonthDay = { cells: Cell[] };
 
-/** 한 달 달력 — 날짜마다 배치 · 완료 · 놓침 점(목표 색, 최대 3개 + 개수). 주간 격자의 달 버전 */
+/** 한 달 달력 — 날짜마다 배치 · 완료 · 놓침 점(목표 색, phone 3개 · tablet 5개 + 개수). 주간 격자의 달 버전 */
 export function MonthGrid({
   month,
+  max = 3,
   days,
   today,
   selected,
@@ -15,6 +16,8 @@ export function MonthGrid({
   moreAria,
 }: {
   month: string;
+  /** 칸에 보이는 점의 수 — tablet 5 (B-21) */
+  max?: number;
   days: Record<string, MonthDay>;
   today: string;
   selected?: string;
@@ -41,7 +44,7 @@ export function MonthGrid({
         {dates.map((d) => {
           const inMonth = d.slice(0, 7) === month;
           const cells = days[d]?.cells ?? [];
-          const shown = cells.slice(0, 3);
+          const shown = cells.slice(0, max);
           return (
             <button
               key={d}
@@ -61,7 +64,7 @@ export function MonthGrid({
                 {shown.map((c, i) => (
                   <i key={i} className={`cell g-${c.goal}`} data-state={c.state} aria-hidden="true" />
                 ))}
-                {cells.length > 3 ? <em className="mg-more num" role="img" aria-label={moreAria(cells.length - 3)}>{moreLabel(cells.length - 3)}</em> : null}
+                {cells.length > max ? <em className="mg-more num" role="img" aria-label={moreAria(cells.length - max)}>{moreLabel(cells.length - max)}</em> : null}
               </span>
             </button>
           );

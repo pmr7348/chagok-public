@@ -88,8 +88,8 @@ test("POST move — 옮길 날이 든 주를 넘긴다 · undo", async () => {
   assert.deepEqual(await call("POST", "/api/week-plan/move", { block: BLOCK, date: "2026-12-26" }), { status: 200, body: {} });
   await call("POST", "/api/week-plan/move", { block: BLOCK, date: "2026-12-24", undo: true });
   assert.deepEqual(rpcCalls().map((c) => c.args), [
-    { p_block: BLOCK, p_date: "2026-12-26", p_undo: false, p_from: "2026-12-21", p_to: "2026-12-27", p_today: "2026-12-22" },
-    { p_block: BLOCK, p_date: "2026-12-24", p_undo: true, p_from: "2026-12-21", p_to: "2026-12-27", p_today: "2026-12-22" },
+    { p_block: BLOCK, p_date: "2026-12-26", p_undo: false, p_from: "2026-12-21", p_to: "2026-12-27", p_today: "2026-12-22", p_set_time: false, p_time: null },
+    { p_block: BLOCK, p_date: "2026-12-24", p_undo: true, p_from: "2026-12-21", p_to: "2026-12-27", p_today: "2026-12-22", p_set_time: false, p_time: null },
   ]);
 });
 
@@ -109,4 +109,12 @@ test("POST move · unplace — 남의 칸(P0002)은 404 · 가짜 서버 칸 id 
   const notFound = await setup(baseProfile(), () => Response.json({ code: "P0002" }, { status: 400 }));
   assert.deepEqual(await notFound.call("POST", "/api/week-plan/move", { block: BLOCK, date: "2026-12-26" }), { status: 404, body: { error: "not-found" } });
   assert.equal((await notFound.call("POST", "/api/week-plan/unplace", { block: "b-2026-12-16-c1-0", item: "c1", week: "2026-12-21" })).status, 400);
+});
+
+test("POST move — time 이 있을 때만 시간을 바꾼다 · null 은 시간 미정 · 잘못된 시간은 400 (QA B-04)", async () => {
+  const { call, rpcCalls } = await setup();
+  await call("POST", "/api/week-plan/move", { block: BLOCK, date: "2026-12-26", time: "10:00" });
+  await call("POST", "/api/week-plan/move", { block: BLOCK, date: "2026-12-26", time: null });
+  assert.deepEqual(rpcCalls().map((c) => [c.args.p_set_time, c.args.p_time]), [[true, "10:00"], [true, null]]);
+  assert.equal((await call("POST", "/api/week-plan/move", { block: BLOCK, date: "2026-12-26", time: "25:00" })).status, 400);
 });

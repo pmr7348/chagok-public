@@ -3,7 +3,7 @@ import { ActionButton } from "@seed-design/react";
 import type { GoalN } from "../../../lib/goalColor.ts";
 import { iconFor, type Category } from "../../../lib/goalIcon.ts";
 
-export type TrayEntry = { id: string; item: string; name: string; n: number; category?: Category; sampleId?: string | null; total: number; placed: number; carried: boolean };
+export type TrayEntry = { id: string; item: string; name: string; n: number; category?: Category; sampleId?: string | null; total: number; placed: number; carried: boolean; goalId?: string; from?: string; to?: string };
 
 /** 미배치 항목 카드 — 이름 · 배치 횟수 · [놓기]. 목표 색은 가장자리 띠가 아니라 원형 배지로. 누르는 곳은 [놓기] 하나(Tab 한 번) */
 export function TrayItem({

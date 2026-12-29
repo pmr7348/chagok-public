@@ -1,10 +1,10 @@
 import { checkIcon } from "../../lib/checkIcon.tsx";
-import { useEffect, useState } from "react";
-import { focusSelectorSoon } from "../../lib/focus.ts";
+import { useEffect, useRef, useState } from "react";
+import { focusSelectorSoon, focusWithRing } from "../../lib/focus.ts";
 import { ActionButton, Checkbox } from "@seed-design/react";
 import { send, useFetch } from "../../lib/api.ts";
 import { t } from "../../lib/content.ts";
-import { navigate } from "../../lib/router.tsx";
+import { navigate, pushSheetEntry } from "../../lib/router.tsx";
 import { setLoggedIn } from "../../lib/session.ts";
 import { ErrorState, PlainShell, SkeletonRows, SubHeader } from "../../lib/shell.tsx";
 import { BrandActionButton } from "../../components/custom/BrandActionButton/index.tsx";
@@ -33,6 +33,24 @@ export default function WithdrawScreen() {
   useEffect(() => {
     if (step === "done") focusSelectorSoon("main .state-art-title");
   }, [step]);
+
+  // 2단계는 브라우저 기록 한 칸 — 휴대폰 뒤로와 화면의 [이전]이 같은 곳(1단계)으로 간다 (QA C-26). 처리 중에는 그대로 머문다
+  const inner = step === "confirm" || step === "submitting" || step === "withdraw-error";
+  const stepRef = useRef(step);
+  stepRef.current = step;
+  const [entry, setEntry] = useState(0);
+  useEffect(() => {
+    if (!inner) return;
+    return pushSheetEntry(() => (stepRef.current === "submitting" ? setEntry((n) => n + 1) : setStep("default")));
+  }, [inner, entry]);
+  // 단계가 바뀌면 제목으로 초점 (처음 불러올 때는 제외)
+  const wasInner = useRef<boolean | null>(null);
+  useEffect(() => {
+    if (!d || step === "done") return;
+    const title = document.querySelector<HTMLElement>("main .sub-title");
+    if (wasInner.current !== null && wasInner.current !== inner && title) focusWithRing(title);
+    wasInner.current = inner;
+  }, [inner]);
 
   const submit = () => {
     setStep("submitting");
@@ -119,10 +137,10 @@ export default function WithdrawScreen() {
           <Checkbox.Label>{t(`${b}.confirm.confirm-check`)}</Checkbox.Label>
         </Checkbox.Root>
       </SurfacePanel>
-      {busy ? <p className="sec-sub wd-busy" role="status">{t(`${b}.submitting.submitting-text`)}</p> : null}
-      {!ok && !busy ? (
-        <p className="reason" data-testid="disabled-reason">{t(step === "withdraw-error" ? `${b}.withdraw-error.retry-reason` : `${b}.confirm.confirm-reason`)}</p>
-      ) : null}
+      {/* 이유 줄 자리는 늘 비워 둔다 — 버튼이 손가락 밑에서 움직이지 않게 (C-11) */}
+      <p className="reason reason-slot" data-testid={!ok && !busy ? "disabled-reason" : undefined} role={busy ? "status" : undefined}>
+        {busy ? t(`${b}.submitting.submitting-text`) : !ok ? t(step === "withdraw-error" ? `${b}.withdraw-error.retry-reason` : `${b}.confirm.confirm-reason`) : null}
+      </p>
       <ActionButton
         variant="criticalSolid"
         size="large"

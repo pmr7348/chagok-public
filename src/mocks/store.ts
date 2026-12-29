@@ -1,5 +1,5 @@
 // 프로토타입 모의 서버의 저장소 — localStorage 에 저장 · 복원한다 (design-rules 22.5). 주소에 ?state= 가 있으면 저장값을 쓰지 않고 처음 값으로 연다
-import type { Weekday } from "../lib/dates.ts";
+import { setWeekStartMode, type Weekday } from "../lib/dates.ts";
 import type { GoalN } from "../lib/goalColor.ts";
 import type { Category } from "../lib/goalIcon.ts";
 export type CellState = "done" | "planned" | "missed";
@@ -9,11 +9,13 @@ export type PlacedBlock = { id: string; item: string; date: string; time: string
 export const db = {
   /** `${date}:${itemId}` → 완료 여부 덮어쓰기 */
   checks: new Map<string, boolean>(),
-  /** 놓친 일 id → 처리 방식 */
+  /** `날짜:항목:칸 id`(id 없이 온 요청은 `날짜:항목`) → 처리 방식 */
   missedHandled: new Map<string, "moved" | "done" | "next-week">(),
   /** 주간 계획에서 새로 놓은 블록 · 옮긴 블록 · 취소한 블록 */
   addedBlocks: [] as PlacedBlock[],
   movedBlocks: new Map<string, string>(),
+  /** 옮기며(또는 시간만) 바꾼 시간 — null = 시간 미정 */
+  movedTimes: new Map<string, string | null>(),
   removedBlocks: new Set<string>(),
   confirmedWeeks: new Set<string>(),
   removedGoals: new Set<string>(),
@@ -25,7 +27,7 @@ export const db = {
   removedWith: new Map<string, string[]>(),
   /** 사용자가 새로 만든 세부목표 · 체크리스트 (온보딩 · 목표 상세에서 저장) */
   extraSubs: [] as { id: string; goal: string; name: string; start: string; end: string }[],
-  extraChecklists: [] as { id: string; goal: string; sub: string; name: string; days: Weekday[]; count: number; from: string }[],
+  extraChecklists: [] as { id: string; goal: string; sub: string; name: string; days: Weekday[]; count: number; from: string; start?: string | null; end?: string | null }[],
   /** 이름 · 기간 · 요일을 고친 값 (id → 덮어쓸 값) */
   edits: new Map<string, Record<string, unknown>>(),
   /** 배치 취소로 트레이에 돌아온 체크리스트 수 — `${주 첫날}|${체크리스트}` → 개수 */
@@ -70,6 +72,8 @@ export function initPersistence(search: string) {
     if (!raw) return;
     const saved = JSON.parse(raw, unpack) as Record<string, unknown>;
     Object.assign(db, saved);
+    // 저장해 둔 주 시작 요일도 화면에 다시 적용한다 (C-19)
+    setWeekStartMode(db.weekStart);
   } catch {
     // 저장소를 못 쓰면 메모리로만 돈다
   }

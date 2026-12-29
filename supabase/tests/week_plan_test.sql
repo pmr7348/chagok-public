@@ -64,15 +64,14 @@ begin
   i := i + 1; insert into wp_result values (i, '지난 날 칸 = 놓침 · 요약 놓침 2',
     case when v -> 'blocks' -> 0 ->> 'state' = 'missed' and v -> 'summary' ->> 'missed' = '2' then 'PASS' else 'FAIL' end, v ->> 'summary');
 
-  -- 놓기: 시간 없이 목 · 토 → 빈 시간(20:00)
+  -- 놓기: 시간 없이 목 · 토 → 시간 미정 (QA B-05)
   r := public.week_place('tc-' || c4, c4, array['2026-12-24', '2026-12-26']::date[], null, wf, wt, t);
   v := public.week_view(wf, wt, t);
   i := i + 1; insert into wp_result values (i, '놓기 2칸 → ids 2 · 트레이 2/3 · 기본 모드',
     case when jsonb_array_length(r -> 'ids') = 2 and v -> 'tray' -> 0 ->> 'placed' = '2' and v ->> 'mode' = 'default'
           and jsonb_array_length(v -> 'blocks') = 8 then 'PASS' else 'FAIL' end, r::text);
-  select count(*) into n from public.blocks where checklist_id = c4 and time = '20:00' and source = 'count';
-  i := i + 1; insert into wp_result values (i, '시간 없이 놓으면 빈 시간 20:00', case when n = 2 then 'PASS' else 'FAIL' end, n || '칸');
-  i := i + 1; insert into wp_result values (i, '그 날 다음 빈 시간 = 18:00', case when public.free_slot('2026-12-24') = '18:00' then 'PASS' else 'FAIL' end, public.free_slot('2026-12-24')::text);
+  select count(*) into n from public.blocks where checklist_id = c4 and time is null and source = 'count';
+  i := i + 1; insert into wp_result values (i, '시간 없이 놓으면 시간 미정', case when n = 2 then 'PASS' else 'FAIL' end, n || '칸');
 
   begin
     perform public.week_place('tc-' || c4, c4, array['2026-12-25', '2026-12-27']::date[], null, wf, wt, t);

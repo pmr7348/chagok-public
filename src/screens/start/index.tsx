@@ -4,8 +4,10 @@ import { ActionButton, Checkbox, ControlChip, Menu, RadioGroupField, RadioSelect
 import { focusQuiet } from "../../lib/focus.ts";
 import { ApiError, send, useFetch } from "../../lib/api.ts";
 import { t } from "../../lib/content.ts";
-import { WEEKDAYS, addDays, iso, parse, dateLong, range as rangeLabel, weekDates, weekdayChar, weekdayOf, weekdayShort, type Weekday } from "../../lib/dates.ts";
-import { PeriodField, TextInput, type Period } from "../../lib/forms.tsx";
+import { iso, parse, dateLong, nextWeekStart, range as rangeLabel, weekDates, weekLabel, weekStart, weekdayOf, weekdayOrder, weekdayShort, type Weekday } from "../../lib/dates.ts";
+import { allowedDays, canChooseStartWeek, firstPlacement, placeBase } from "./placement.ts";
+import { useStepHistory, readDraft, clearDraft } from "./draft.ts";
+import { clampName, PeriodField, TextInput, type Period } from "../../lib/forms.tsx";
 import { Link, navigate, useLocation } from "../../lib/router.tsx";
 import { API_LIVE } from "../../lib/env.ts";
 import { BackButton, SkeletonRows } from "../../lib/shell.tsx";
@@ -21,7 +23,7 @@ import { StateArt } from "../../components/custom/StateArt/index.tsx";
 import { SplitToWeekArt } from "../../components/custom/SplitToWeekArt/index.tsx";
 import { StepProgress } from "../../components/custom/StepProgress/index.tsx";
 import { RowCollapse } from "../../components/custom/RowCollapse/index.tsx";
-import { play, shake, stepDirection, tokenMs } from "../../lib/motion.ts";
+import { play, reducedMotion, shake, stepDirection, tokenMs } from "../../lib/motion.ts";
 import { StartFrame } from "./StartFrame.tsx";
 import type { GoalN } from "../../lib/goalColor.ts";
 import { CATEGORIES as GOAL_CATEGORIES, iconFor, type Category as GoalCategory } from "../../lib/goalIcon.ts";
@@ -37,6 +39,11 @@ const asFilter = (c: GoalCategory): Category => (c === "other" ? "all" : c);
 type Step =
   | "login" | "login-error" | "goal-select" | "period" | "sub-goals" | "sub-goals-custom"
   | "checklists" | "checklists-custom" | "week-days" | "week-days-late" | "summary" | "save-error";
+type Draft = {
+  step: Step; goalId: string | null; customGoal: string; directGoal: boolean; directCat: GoalCategory | null; category: Category; period: Period;
+  subs: string[]; customSubs: { id: string; name: string }[]; checks: string[]; customChecks: { id: string; name: string; sub: string }[];
+  days: Record<string, Weekday[]>; nextWeek: boolean; typing: Record<string, string>; owner: string | null;
+};
 type Resp = {
   step: Step;
   /** 분야 칩 — 온보딩 안에서만 쓰고 저장하지 않는다 */
@@ -63,6 +70,11 @@ const readStash = (): { terms: boolean; privacy: boolean } | null => {
 };
 
 let directSeq = 0;
+/** 직접 추가한 줄 하나 — 새로고침으로 되살린 줄과 id 가 겹치지 않게 시각을 섞는다 */
+const directItem = (text: string) => {
+  directSeq += 1;
+  return { id: `u${Date.now().toString(36)}${directSeq}`, name: clampName(text.trim()) };
+};
 /** 단계 본문 묶음(제목 + 선택 영역) — 단계가 바뀌면 진행 방향 옆에서 32px 들어온다 (#4 · 세로 위치 y 는 그대로 · 머리 · 주 버튼은 이 밖) */
 function StepSlide({ step, children }: { step: Step; children: React.ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -81,8 +93,7 @@ function StepSlide({ step, children }: { step: Step; children: React.ReactNode }
 }
 
 /** 직접 추가 줄 — 이름만 적어 목록에 더한다 (묶음마다 따로 입력값을 가진다). 줄은 추가 때 펼쳐지고 삭제 때 접힌다 (#5) */
-function DirectRow<T extends { id: string; name: string }>({ keyBase, list, onChange, open, extra }: { keyBase: string; list: T[]; onChange: (v: T[]) => void; open: boolean; extra?: Omit<T, "id" | "name"> }) {
-  const [text, setText] = useState("");
+function DirectRow<T extends { id: string; name: string }>({ keyBase, list, onChange, open, text, onText }: { keyBase: string; list: T[]; onChange: (v: T[]) => void; open: boolean; /** 적는 중인 글 — 주 버튼이 함께 추가할 수 있게 부모가 갖는다 */ text: string; onText: (v: string) => void }) {
   const root = useRef<HTMLDivElement>(null);
   const added = useRef(new Set<string>()); // 방금 더한 줄만 펼쳐진다 — 처음 그려지는 줄 · 불러온 줄은 재생 없음
   const [leaving, setLeaving] = useState<Set<string>>(new Set());
@@ -105,19 +116,22 @@ function DirectRow<T extends { id: string; name: string }>({ keyBase, list, onCh
       return next;
     });
   };
+  // 주 버튼이 대신 추가한 줄도 펼쳐진다 — 부모가 더한 줄은 처음 보일 때 표시한다
+  const seen = useRef(new Set(list.map((c) => c.id)));
+  for (const c of list) if (!seen.current.has(c.id)) {
+    seen.current.add(c.id);
+    added.current.add(c.id);
+  }
   const add = () => {
     if (!text.trim()) return;
-    directSeq += 1;
-    const id = `u${directSeq}-${text.trim()}`;
-    added.current.add(id);
-    onChange([...list, { id, name: text.trim(), ...extra } as T]);
-    setText("");
+    onChange([...list, directItem(text) as T]);
+    onText("");
   };
   return (
     <div className="direct" data-open={open} ref={root}>
       <p className="direct-label"><GlyphIcon name="plus" size={20} />{t(`${keyBase}.direct-add-row`)}</p>
       <div className="direct-input">
-        <TextInput placeholder={t(`${keyBase}.direct-add-placeholder`)} value={text} onChange={setText} onEnter={add} testid="direct-add-input" />
+        <TextInput placeholder={t(`${keyBase}.direct-add-placeholder`)} value={text} onChange={onText} onEnter={add} testid="direct-add-input" />
         <ActionButton variant="neutralWeak" size="medium" disabled={!text.trim()} onClick={add} data-testid="direct-add-button">
           <GlyphIcon name="plus" size={20} />
           <span className="visually-hidden">{t(`${keyBase}.direct-add-row`)}</span>
@@ -194,12 +208,21 @@ export default function StartScreen() {
   const [customChecks, setCustomChecks] = useState<{ id: string; name: string; sub: string }[]>([]);
   const [days, setDays] = useState<Record<string, Weekday[]>>({});
   const [nextWeek, setNextWeek] = useState(true);
+  // 직접 추가 칸에 적는 중인 글 — 칸마다 (A-06)
+  const [typing, setTyping] = useState<Record<string, string>>({});
+  // 직접 추가한 것이 어느 목표의 것인지 — 다른 목표를 고르면 비운다 (A-08)
+  const owner = useRef<string | null>(null);
+  const flushing = useRef(false);
   const stash = useRef(readStash()).current;
-  const [terms, setTerms] = useState(!!stash);
+  // 소개 페이지의 시작 버튼으로 온 사람은 약관 시트를 연 채 시작한다 (A-13)
+  const [terms, setTerms] = useState(() => !!stash || loc.params.get("terms") === "1");
   const [redirecting, setRedirecting] = useState(false);
   const [agree, setAgree] = useState(stash ?? { terms: false, privacy: false });
   const [busy, setBusy] = useState<"login" | "save" | null>(() => (API_LIVE && hasSession() ? "login" : null));
   const [failed, setFailed] = useState(false);
+  // 단계마다 브라우저 기록 한 칸 · 고른 값은 탭이 열려 있는 동안 보관 (A-05) — ?state= 로 연 때는 쓰지 않는다
+  const keep = !loc.params.has("state");
+  const hist = useStepHistory<Step>({ step, setStep, keep, onPop: () => setFailed(false) });
 
   // live: 카카오에서 돌아왔거나 이미 로그인된 채 열었으면 로그인 직후 기록을 남기고 응답 next 대로 이동한다
   useEffect(() => {
@@ -255,7 +278,38 @@ export default function StartScreen() {
     setDays(rec);
     setFailed(d.step === "save-error");
     setNextWeek(true);
+    setTyping({});
+    owner.current = g ? g.id : null;
+    // 새로고침 · 뒤로 갔다 돌아온 사람 — 보관한 값을 되살린다
+    if (!keep) return;
+    if (new URLSearchParams(location.search).get("reset") === "1" && !hist.current()) clearDraft();
+    const saved = readDraft<Draft>();
+    const at = hist.current() ?? (API_LIVE ? saved?.step : null);
+    if (!saved || !at || d.step === "login-error" || (API_LIVE && !ready)) return;
+    const periodOver = !!saved.period.end && saved.period.end < d.today;
+    setGoalId(saved.goalId);
+    setCustomGoal(saved.customGoal);
+    setDirectGoal(saved.directGoal);
+    setDirectCat(saved.directCat);
+    setCategory(saved.category);
+    setPeriod(periodOver ? { start: null, end: null } : saved.period);
+    setSubs(saved.subs);
+    setCustomSubs(saved.customSubs);
+    setChecks(saved.checks);
+    setCustomChecks(saved.customChecks);
+    setDays((cur) => ({ ...cur, ...saved.days }));
+    setNextWeek(saved.nextWeek);
+    setTyping(saved.typing ?? {});
+    owner.current = saved.owner;
+    setFailed(false);
+    setStep(periodOver && at !== "goal-select" ? "period" : at === "save-error" ? "summary" : (at as Step));
   }, [d]);
+
+  useEffect(() => {
+    if (!keep || step === "login" || step === "login-error") return;
+    const draft: Draft = { step, goalId, customGoal, directGoal, directCat, category, period, subs, customSubs, checks, customChecks, days, nextWeek, typing, owner: owner.current };
+    hist.save(draft);
+  }, [step, goalId, customGoal, directGoal, directCat, category, period, subs, customSubs, checks, customChecks, days, nextWeek, typing]);
 
   const customCat: GoalCategory | null = directCat ?? (category !== "all" ? category : null);
   // 분야 글자가 바뀌면 이름 자리에 잠깐 강조 (300ms · 한 번)
@@ -311,25 +365,55 @@ export default function StartScreen() {
   const allChecks: Check[] = groups.flatMap((g) => g.picked);
   const week = weekDates(d.today);
   const lateOnly = d.daysLeft <= 2;
-  const firstDate = nextWeek && lateOnly ? addDays(week[0], 7) : d.today;
+  // 첫 배치 — 요일 단계 · 요약 · 저장 · 버튼이 모두 이 한 값을 쓴다 (A-01 · A-02)
+  const nextFirst = nextWeekStart(weekStart(d.today));
+  const canChoose = lateOnly && canChooseStartWeek(d.today, period.start, period.end, nextFirst);
+  const useNext = canChoose && nextWeek;
+  const allowed = allowedDays(d.today, period.start, period.end);
+  const order = weekdayOrder();
+  /** 저장되고 요약에 보이는 요일 — 고른 요일 가운데 기간에 오는 것 (A-03 · A-11) */
+  const daysOf = (c: Check): Weekday[] => order.filter((w) => (days[c.id] ?? []).includes(w) && allowed.has(w));
+  const missing = allChecks.filter((c) => daysOf(c).length === 0);
+  const placeFrom = useNext ? nextFirst : placeBase(d.today, period.start);
+  const firstDate = firstPlacement({ today: d.today, start: period.start, end: period.end, nextWeekFirst: useNext ? nextFirst : null, days: allChecks.flatMap(daysOf) });
   const n = NUM[step] ?? 1;
   const progress = (k: string) => t(`${b}.${k}.progress`, { n });
   const toggle = <T,>(list: T[], v: T) => (list.includes(v) ? list.filter((x) => x !== v) : [...list, v]);
 
   const go = (next: Step) => setStep(next);
+  /** 직접 추가 칸에 남은 글을 먼저 추가하고 넘어간다 (A-06) — 추가된 줄이 보인 뒤 다음 단계 */
+  const flushThen = (keys: string[], add: (items: { key: string; item: { id: string; name: string } }[]) => void, next: Step) => {
+    if (flushing.current) return;
+    const items = keys.filter((k) => typing[k]?.trim()).map((k) => ({ key: k, item: directItem(typing[k]) }));
+    if (!items.length) {
+      go(next);
+      return;
+    }
+    add(items);
+    setTyping({});
+    flushing.current = true;
+    window.setTimeout(() => {
+      flushing.current = false;
+      go(next);
+    }, tokenMs("d6"));
+  };
+  const setTyped = (k: string) => (v: string) => setTyping((cur) => ({ ...cur, [k]: v }));
   const back: Partial<Record<Step, Step>> = { period: "goal-select", "sub-goals": "period", "sub-goals-custom": "period", checklists: isCustom ? "sub-goals-custom" : "sub-goals", "checklists-custom": "sub-goals-custom", "week-days": isCustom ? "checklists-custom" : "checklists", "week-days-late": isCustom ? "checklists-custom" : "checklists", summary: lateOnly ? "week-days-late" : "week-days", "save-error": lateOnly ? "week-days-late" : "week-days" };
 
   const complete = () => {
+    // 브라우저 앞으로 등으로 덜 채운 채 요약에 닿았으면 고칠 단계로 데려간다
+    if (!period.start || !period.end) return setStep("period");
+    if (missing.length) return setStep(lateOnly ? "week-days-late" : "week-days");
     setBusy("save");
     setFailed(false);
     send("POST", "/api/onboarding/complete", {
       goal: { name: goal?.name ?? "", n: goal?.n ?? 2, category: goal?.category ?? "other", sampleId: goalId ?? undefined },
       period,
       subs: chosenSubs.map((s) => ({ id: s.id, name: s.name })),
-      checklists: allChecks.map((c) => ({ id: c.id, name: c.name, sub: c.sub, days: days[c.id] ?? [] })),
+      checklists: allChecks.map((c) => ({ id: c.id, name: c.name, sub: c.sub, days: daysOf(c) })),
       firstDate,
     })
-      .then(() => navigate("/today"))
+      .then(() => hist.finish(() => navigate("/today", { replace: true })))
       .catch((e) => {
         void (e instanceof ApiError);
         setBusy(null);
@@ -365,7 +449,10 @@ export default function StartScreen() {
         } else {
           setLoggedIn(true);
           if (API_LIVE) setReady(true);
-          else setStep("goal-select");
+          else {
+            if (keep) clearDraft();
+            setStep("goal-select");
+          }
         }
       })
       .catch(() => {
@@ -489,7 +576,7 @@ export default function StartScreen() {
       className={opts.className}
       head={
         <>
-          {back[step] ? <BackButton label={t(`${b}.${sk}.back`)} onClick={() => go(back[step]!)} /> : null}
+          {back[step] ? <BackButton label={t(`${b}.${sk}.back`)} onClick={() => hist.back(back[step]!)} /> : null}
           <StepProgress step={n} label={progress(sk)} />
         </>
       }
@@ -530,7 +617,8 @@ export default function StartScreen() {
   );
   const next = (label: string, onClick: () => void, disabled = false, testid = "next-button", reason?: string) => (
     <>
-      {disabled && reason ? <p className="reason" data-testid="disabled-reason">{reason}</p> : null}
+      {/* 이유 줄 자리는 늘 비워 둔다 — 버튼이 켜지기 전후 같은 자리 (26.7) */}
+      <p className="reason reason-slot" data-testid={reason ? "disabled-reason" : undefined} aria-live="polite">{reason}</p>
       <BrandActionButton size="large" disabled={disabled} onClick={onClick} data-testid={testid}>
         {label}
       </BrandActionButton>
@@ -542,7 +630,7 @@ export default function StartScreen() {
       <span className="pick-name">{name}</span>
     </button>
   );
-  const directRow = (k: string, list: { id: string; name: string }[], setList: (v: { id: string; name: string }[]) => void, open: boolean) => <DirectRow keyBase={`${b}.${k}`} list={list} onChange={setList} open={open} />;
+  const directRow = (k: string, list: { id: string; name: string }[], setList: (v: { id: string; name: string }[]) => void, open: boolean) => <DirectRow keyBase={`${b}.${k}`} list={list} onChange={setList} open={open} text={typing.sub ?? ""} onText={setTyped("sub")} />;
 
   // ── 단계 ──
   if (step === "goal-select") {
@@ -604,7 +692,12 @@ export default function StartScreen() {
             </>
           ) : (
             <Menu.Trigger className="gs-cat-pick" aria-label={t(`${k}.category-pick-button`)} data-testid="goal-category-change-button">
+              <i className="gs-cat-hole" aria-hidden="true" />
               <span className="gs-cat-label">{t(`${k}.category-pick-button`)}</span>
+              <span className="gs-cat-act" aria-hidden="true">
+                {t(`${k}.category-pick-action`)}
+                <GlyphIcon name="next" size={16} />
+              </span>
             </Menu.Trigger>
           )}
         </div>
@@ -718,6 +811,20 @@ export default function StartScreen() {
                 shake(document.querySelector<HTMLElement>('[data-testid="goal-category-field"]'));
                 return;
               }
+              // 다른 목표를 골랐으면 앞 목표에 직접 적은 것을 비운다 (A-08)
+              const key = goalId ?? "custom";
+              if (owner.current !== key) {
+                if (owner.current !== null) {
+                  setCustomSubs([]);
+                  setCustomChecks([]);
+                  setTyping({});
+                  if (key === "custom") {
+                    setSubs([]);
+                    setChecks([]);
+                  }
+                }
+                owner.current = key;
+              }
               go("period");
             }}
             data-testid="next-button"
@@ -749,12 +856,12 @@ export default function StartScreen() {
           futureOnly
         />
       ),
-      cta: next(t(`${b}.period.confirm`), () => go(isCustom ? "sub-goals-custom" : "sub-goals"), !(period.start && period.end), "next-button", t(`${b}.period.confirm-reason`)),
+      cta: next(t(`${b}.period.confirm`), () => go(isCustom ? "sub-goals-custom" : "sub-goals"), !(period.start && period.end), "next-button", period.start && period.end ? undefined : t(`${b}.period.confirm-reason`)),
     });
   }
   if (step === "sub-goals" || step === "sub-goals-custom") {
     const custom = step === "sub-goals-custom";
-    const count = subs.filter((id) => recSubs.some((s) => s.id === id)).length + customSubs.length;
+    const count = subs.filter((id) => recSubs.some((s) => s.id === id)).length + customSubs.length + (typing.sub?.trim() ? 1 : 0);
     return frame({
       title: t(`${b}.${step}.step-title`),
       hint: t(`${b}.${step}.${custom && !recSubs.length ? "step-hint-plain" : "step-hint"}`),
@@ -766,12 +873,13 @@ export default function StartScreen() {
           {custom ? null : directRow(step, customSubs, setCustomSubs, false)}
         </>
       ),
-      cta: next(t(`${b}.${step}.confirm-sub-goals`, { n: count }), () => go(custom ? "checklists-custom" : "checklists"), count === 0, "confirm-sub-goals-button", t(`${b}.${step}.confirm-reason`)),
+      cta: next(t(`${b}.${step}.confirm-sub-goals`, { n: count }), () => flushThen(["sub"], (items) => setCustomSubs((cur) => [...cur, ...items.map((x) => x.item)]), custom ? "checklists-custom" : "checklists"), count === 0, "confirm-sub-goals-button", count === 0 ? t(`${b}.${step}.confirm-reason`) : undefined),
     });
   }
   if (step === "checklists" || step === "checklists-custom") {
     const custom = step === "checklists-custom";
-    const count = allChecks.length;
+    const typedKeys = chosenSubs.map((s) => s.id).filter((id) => typing[id]?.trim());
+    const count = allChecks.length + typedKeys.length;
     const goalN = (goal?.n ?? 2) as GoalN;
     return frame({
       title: t(`${b}.${step}.step-title`),
@@ -787,6 +895,8 @@ export default function StartScreen() {
                 list={mine}
                 onChange={(v) => setCustomChecks((cur) => [...cur.filter((c) => c.sub !== gr.sub.id), ...v.map((c) => ({ ...c, sub: gr.sub.id }))])}
                 open={custom}
+                text={typing[gr.sub.id] ?? ""}
+                onText={setTyped(gr.sub.id)}
               />
             );
             return (
@@ -797,33 +907,48 @@ export default function StartScreen() {
                 </div>
                 {custom ? direct : null}
                 {gr.recs.length ? <div className="picks">{gr.recs.map((c) => pick(c.id, c.name, checks.includes(c.id), () => setChecks(toggle(checks, c.id)), goalN))}</div> : null}
-                {gr.picked.length === 0 ? <p className="check-group-empty">{t(`${b}.${step}.group-empty`)}</p> : null}
+                {/* 여기서 하나는 골라야 하는 동안에는 「나중에」 안내를 내지 않는다 (A-10) */}
+                {gr.picked.length === 0 && count > 0 ? <p className="check-group-empty">{t(`${b}.${step}.group-empty`)}</p> : null}
                 {custom ? null : direct}
               </section>
             );
           })}
         </div>
       ),
-      cta: next(t(`${b}.${step}.confirm-checklists`, { n: count }), () => go(lateOnly ? "week-days-late" : "week-days"), count === 0, "confirm-checklists-button", t(`${b}.${step}.confirm-reason`)),
+      cta: next(t(`${b}.${step}.confirm-checklists`, { n: count }), () => flushThen(typedKeys, (items) => setCustomChecks((cur) => [...cur, ...items.map((x) => ({ ...x.item, sub: x.key }))]), lateOnly ? "week-days-late" : "week-days"), count === 0, "confirm-checklists-button", count === 0 ? t(`${b}.${step}.confirm-reason`) : undefined),
     });
   }
   if (step === "week-days" || step === "week-days-late") {
     const late = step === "week-days-late";
-    const strip: StripDay[] = week.map((date, i) => {
+    // 요일 칸은 「매주 반복할 요일」이다 — 이번 주에 이미 지났거나 시작 전인 날도 고를 수 있고 점선으로만 알린다 (A-03 · A-04)
+    const thisWeekFrom = weekStart(placeFrom) === weekStart(d.today) ? placeFrom : null;
+    const dateOf = (w: Weekday) => week.find((x) => weekdayOf(x) === w);
+    const isLater = (w: Weekday) => {
+      const date = dateOf(w);
+      return !!thisWeekFrom && !!date && date < thisWeekFrom;
+    };
+    const stripWeek = weekDates(firstDate);
+    const strip: StripDay[] = stripWeek.map((date) => {
       const w = weekdayOf(date);
-      void i;
-      const cells = allChecks.filter((c) => (days[c.id] ?? []).includes(w) && date >= (nextWeek && lateOnly ? addDays(week[0], 7) : d.today)).map(() => ({ goal: goal?.n ?? 2, state: "planned" as const }));
+      const cells = date >= placeFrom && (!period.end || date <= period.end) ? allChecks.filter((c) => daysOf(c).includes(w)).map(() => ({ goal: goal?.n ?? 2, state: "planned" as const })) : [];
       return { date, weekday: w, planned: cells.length, done: 0, cells };
     });
-    const isPast = (date: string) => !(late && nextWeek) && date < d.today;
-    // 체크리스트마다 고를 수 있는 요일이 하나 이상 있어야 다음으로 간다 (직접 추가한 것은 요일이 비어 있다)
-    const validDays = (c: Check) => (days[c.id] ?? []).filter((w) => !isPast(week[WEEKDAYS.indexOf(w)] ?? ""));
-    const missing = allChecks.filter((c) => validDays(c).length === 0);
-    const customMissing = missing.some((c) => customChecks.some((x) => x.id === c.id));
+    const recommended = allChecks.some((c) => c.days.length > 0);
+    const chosenNone = allChecks.filter((c) => (days[c.id] ?? []).length > 0).length === 0;
+    const hintKey = !recommended && (chosenNone || customChecks.length === allChecks.length) ? "step-hint-none" : customChecks.length ? "step-hint-custom" : "step-hint";
+    const outside = order.some((w) => !allowed.has(w));
+    // [다음]은 막지 않는다 — 빈 줄이 있으면 첫 빈 줄로 데려간다 (A-04)
+    const toMissing = () => {
+      const row = document.querySelector<HTMLElement>(`[data-day-row="${missing[0].id}"]`);
+      if (!row) return;
+      row.scrollIntoView({ block: "center", behavior: reducedMotion() ? "auto" : "smooth" });
+      row.querySelector<HTMLElement>(".chip-day:not(:disabled)")?.focus({ preventScroll: true });
+      shake(row.querySelector<HTMLElement>(".chips"));
+    };
     return frame({
       title: t(`${b}.${step}.step-title`),
-      hint: t(`${b}.${step}.${customChecks.length ? "step-hint-custom" : "step-hint"}`),
-      note: late ? (
+      hint: t(`${b}.${step}.${hintKey}`),
+      note: late && canChoose ? (
         <div className="late">
           <p className="late-note">{t(`${b}.week-days-late.late-notice`, { n: d.daysLeft })}</p>
           <div className="week-options" role="radiogroup">
@@ -834,33 +959,44 @@ export default function StartScreen() {
       ) : null,
       body: (
         <>
-          {week.some((date) => !(late && nextWeek) && date < d.today) ? (
-            <p className="past-note" data-testid="disabled-reason">
-              <i className="past-swatch" aria-hidden="true" />
-              {t(`${b}.${step}.day-chip-past-reason`)}
-            </p>
+          {order.some((w) => allowed.has(w) && isLater(w)) || outside ? (
+            <div className="day-notes">
+              {order.some((w) => allowed.has(w) && isLater(w)) ? (
+                <p className="past-note" data-testid="past-day-note">
+                  <i className="past-swatch" aria-hidden="true" />
+                  {t(`${b}.${step}.day-chip-past-reason`)}
+                </p>
+              ) : null}
+              {outside ? (
+                <p className="past-note" data-testid="outside-day-note">
+                  <i className="past-swatch out-swatch" aria-hidden="true" />
+                  {t(`${b}.${step}.day-chip-outside-reason`)}
+                </p>
+              ) : null}
+            </div>
           ) : null}
           {groups.filter((gr) => gr.picked.length > 0).map((gr) => (
           <section key={gr.sub.id} className="day-group" aria-label={gr.sub.name}>
           <h2 className="day-band">{gr.sub.name}</h2>
           <ul className="day-rows">
             {gr.picked.map((c) => (
-              <li key={c.id} className="day-row">
+              <li key={c.id} className="day-row" data-day-row={c.id}>
                 <strong>{c.name}</strong>
-                <div className="chips chips-sm" role="group">
-                  {week.map((date, i) => {
-                    const w = weekdayOf(date);
-                    void i;
-                    const past = isPast(date);
+                <div className="chips chips-sm" role="group" aria-label={c.name}>
+                  {order.map((w) => {
+                    const out = !allowed.has(w);
+                    const next2 = !out && isLater(w);
                     return (
                       <button
                         key={w}
                         type="button"
                         className="chip-day"
-                        aria-pressed={(days[c.id] ?? []).includes(w) && !past}
-                        disabled={past}
-                        aria-label={past ? t(`${b}.${step}.day-chip-past-aria`, { weekday: weekdayChar(date) }) : undefined}
-                        data-testid={past ? undefined : "week-day-chip"}
+                        data-past={next2 || undefined}
+                        data-outside={out || undefined}
+                        aria-pressed={!out && (days[c.id] ?? []).includes(w)}
+                        disabled={out}
+                        aria-label={out ? t(`${b}.${step}.day-chip-outside-aria`, { weekday: weekdayShort(w) }) : next2 ? t(`${b}.${step}.day-chip-past-aria`, { weekday: weekdayShort(w) }) : undefined}
+                        data-testid={out ? undefined : "week-day-chip"}
                         onClick={() => setDays((cur) => ({ ...cur, [c.id]: toggle(cur[c.id] ?? [], w) }))}
                       >
                         <b>{weekdayShort(w)}</b>
@@ -873,16 +1009,15 @@ export default function StartScreen() {
           </ul>
           </section>
           ))}
-          {late && !nextWeek && d.daysLeft === 0 ? <p className="reason">{t(`${b}.week-days-late.no-day-reason`)}</p> : null}
           {!late ? (
             <div className="mini">
-              <h2 className="mini-title">{t(`${b}.week-days.week-strip-mini`)}</h2>
+              <h2 className="mini-title">{weekStart(firstDate) === weekStart(d.today) ? t(`${b}.week-days.week-strip-mini`) : weekLabel(weekStart(firstDate), d.today)}</h2>
               <div className="mini-face"><WeekStrip days={strip} today={d.today} size="s" /></div>
             </div>
           ) : null}
         </>
       ),
-      cta: next(t(`${b}.${step}.confirm`), () => go("summary"), missing.length > 0, "next-button", t(`${b}.${step}.${customMissing ? "confirm-reason-custom" : "confirm-reason"}`)),
+      cta: next(t(`${b}.${step}.confirm`), () => (missing.length ? toMissing() : go("summary")), false, "next-button", missing.length ? t(`${b}.${step}.confirm-reason-missing`, { n: missing.length }) : undefined),
     });
   }
   // summary · save-error
@@ -902,22 +1037,27 @@ export default function StartScreen() {
         <dl className={failed ? "sum-list sum-list-fail" : "sum-list"} data-testid="summary-panel">
           <div><dt>{t(`${b}.summary.summary-goal`)}</dt><dd className="sum-goal">{goal?.name}</dd></div>
           <div><dt>{t(`${b}.summary.summary-period`)}</dt><dd className="num">{period.start && period.end ? rangeLabel(period.start, period.end) : ""}</dd></div>
-          <div>
+          <div className="sum-plan">
             <dt>{t(`${b}.summary.summary-sub-goals`)}</dt>
-            <dd className="sum-subs">{chosenSubs.map((s2) => <span key={s2.id}>{s2.name}</span>)}</dd>
-          </div>
-          <div>
-            <dt>{t(`${b}.summary.summary-checklists`)}</dt>
-            <dd className="sum-checks">
-              {allChecks.map((c) => (
-                <span key={c.id} className="sum-check">
-                  <span className="sum-check-name">{c.name}</span>
-                  <DayTagList>
-                    {(days[c.id] ?? []).filter((w) => (nextWeek && lateOnly) || week[WEEKDAYS.indexOf(w)] >= d.today).map((w) => (
-                      <DayTag key={w}>{weekdayShort(w)}</DayTag>
-                    ))}
-                  </DayTagList>
-                </span>
+            <dd>
+              {groups.map((gr) => (
+                <div key={gr.sub.id} className="sum-group">
+                  <p className="sum-sub-name">{gr.sub.name}</p>
+                  {gr.picked.length ? (
+                    <div className="sum-checks">
+                      {gr.picked.map((c) => (
+                        <span key={c.id} className="sum-check">
+                          <span className="sum-check-name">{c.name}</span>
+                          <DayTagList>
+                            {daysOf(c).map((w) => (
+                              <DayTag key={w}>{weekdayShort(w)}</DayTag>
+                            ))}
+                          </DayTagList>
+                        </span>
+                      ))}
+                    </div>
+                  ) : null}
+                </div>
               ))}
             </dd>
           </div>
@@ -931,7 +1071,7 @@ export default function StartScreen() {
       </BrandActionButton>
     ) : (
       <BrandActionButton size="large" onClick={complete} data-testid="start-today-button">
-        {t(`${b}.summary.${firstDate > d.today ? "start-later" : "start-today"}`)}
+        {t(`${b}.summary.${firstDate === d.today ? "start-today" : "start-later"}`)}
       </BrandActionButton>
     ),
   });

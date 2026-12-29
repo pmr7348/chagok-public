@@ -1,8 +1,8 @@
 {
-  "round": 44,
-  "reviewedAt": "2026-12-25",
-  "captureHash": "sha256:54aadb834b88fc01434af2b20cd923c32481fec9783d662b9c866e82b610b4a9",
-  "currentHash": "sha256:54aadb834b88fc01434af2b20cd923c32481fec9783d662b9c866e82b610b4a9",
+  "round": 50,
+  "reviewedAt": "2026-12-28",
+  "captureHash": "sha256:15753379d812266bb7887b1bb1be0241e5fd160002ac671872d48b2dcba99293",
+  "currentHash": "sha256:15753379d812266bb7887b1bb1be0241e5fd160002ac671872d48b2dcba99293",
   "viewports": {
     "mobile": {
       "width": 360,
@@ -150,59 +150,9 @@
       "score": 5,
       "evidence": [
         {
-          "at": "week-plan.auto-only.plan-confirmed-toast",
-          "where": "mobile · tablet 위쪽 주간 요약 카드 일 열",
-          "observation": "라운드 41: 새싹이 요약 카드 일 열 칸 더미 위 작은 그림 하나로 옮겨져 [계획 확인됨] · 안내 · 격자 블록 순서를 흔들지 않음. 라운드 54 로 4칸 이상 주의 요약 카드가 커졌지만(빌더 측정 휴대폰 196→212 · 태블릿 156→176 — design/04-build/evidence/motion/r54-sprout-summary.json · r54-sprout-variants.json) week-plan--default@mobile 첫 화면 안에 요약 카드 · 미배치 트레이 첫 카드 [놓기] 가 그대로 들어오고, auto-only 도 [계획 확인됨] · 안내가 첫 화면 안. 주 행동 위치 · 순서 변화 없음"
-        },
-        {
-          "at": "review.default",
-          "where": "mobile · tablet 첫 카드(주간 달성률) 오른쪽 위",
-          "observation": "라운드 40: 새싹이 카드 오른쪽 위 모서리 장식으로 물러나 링 → 「주간 달성률」 → 「예정 20개 중 20개 완료」 순서가 승인 캡처와 같다"
-        },
-        {
-          "at": "today.all-done",
-          "where": "mobile 요일 띠 오늘(수) 열 칸 쌓기 위",
-          "observation": "라운드 50~51: 새싹은 오늘 열 칸 쌓기 위 작은 2D 그림 하나 — 주 카드(달성률) · 완료 그림(medal) · [이번 주 남은 날 보기] 순서를 흔들지 않는다. 새싹 머리 칸이 모든 today 상태에 예약돼 요일 띠가 조금 길어졌지만 주 행동 위치는 그대로"
-        },
-        {
-          "at": "start.default",
-          "where": "mobile 첫 화면",
-          "observation": "라운드 37: 다시 찍은 캡처가 정상 시작 화면 — 로고 → 큰 제목 → 소개 → 1·2·3 단계 카드 → 아래 노란 [카카오로 시작하기] 하나(로딩 화면 아님)"
-        },
-        {
-          "at": "week-plan.default.item-edit-sheet",
-          "where": "mobile 360×800 화면 아래 시트",
-          "observation": "라운드 36: 시트가 화면 아래 끝에 붙고 주 행동 순서(제목 → 요일 칩 → 버튼) 그대로. 시트 위치 (0, 496) · 높이 304 → 아래 끝 800 = 화면 높이 — 측정: design/04-build/evidence/rv-148--week-plan--default--item-edit-sheet@mobile--audit.json. 캡처 파일은 직전 라운드와 같은 픽셀"
-        },
-        {
-          "at": "week-picker.long-history",
-          "where": "tablet 다이얼로그 첫 화면 12월 2주 · 8월 2주 · 7월 4주(모두 100%)",
-          "observation": "지금 보는 주만 흰 틈 + 굵은 선으로 떨어져 보이고 같은 진하기 다른 칸에는 선이 없다 — 칸 4px 바깥 점 흰 rgb(255, 255, 255) — 측정: design/04-build/evidence/rv-124--week-picker--long-history@tablet--after.json"
-        },
-        {
-          "at": "week-picker.year-loading",
-          "where": "고정 줄 · 이유 줄",
-          "observation": "머리 → 연도 탭 · [지난주로](비활성) · 이유 한 줄 → 범례 → Skeleton 카드 두 장 순서, 이유 줄은 보조 글자 크기로 위계를 흔들지 않음"
-        },
-        {
-          "at": "week-picker.gap-year",
-          "where": "mobile · tablet 첫 화면 12월 카드",
-          "observation": "카드 한 장에 지금 보는 2주 칸만 굵은 선(실선 · 「놓은 일 없음」), 1주는 점선 「없음」, 3주는 잠긴 「진행 중」 — 고를 칸이 한눈에 하나로 보이고 비활성 [지난주로] 는 회색으로 물러나 있다. 칸 67.5×69(mobile) · 61×69(tablet) — 측정: design/04-build/evidence/r37-gap-year--week-picker--gap-year@mobile--after.json · design/04-build/evidence/r37-gap-year--week-picker--gap-year@tablet--after.json"
-        },
-        {
-          "at": "terms.privacy",
-          "where": "첫 화면 (mobile 360×800)",
-          "observation": "머리 「약관」 → 탭(개인정보 처리방침 선택) → 머리말 → 「1. 처리 목적」 순. 주 행동은 뒤로 하나 — 문서 화면이라 위계 그대로"
-        },
-        {
-          "at": "start.default",
-          "where": "링크 공유 미리보기 대표 그림 public/og.png (앱 화면 밖 · 공유 주소 / 를 열면 이 시작 화면)",
-          "observation": "라운드 35 재검수: 위→아래 로고 아이콘(짙은 갈색 사각 · 칸 세 개 + 새싹) → 가장 크고 가장 굵은 이름 「차곡」 → 소개 세 줄. 소개가 더 굵고 진해졌어도 이름보다 확연히 작고 이름보다 연한 갈색이라 순서(로고 → 이름 → 소개)가 그대로다. 양옆 연노랑 · 노랑 칸은 배경 장식으로 물러나 있다"
-        },
-        {
-          "at": "settings.default",
-          "where": "목록 넷째 줄 (mobile 360×800 · tablet 820×1180 첫 화면 안)",
-          "observation": "라운드 55 재검수: 위→아래 머리 「내 정보」 → 계정 카드 → 주 시작 요일 · 이용약관 · 개인정보 처리방침 · 차곡 소개(새 줄) · 로그아웃 · 회원 탈퇴. 새 줄은 다른 줄과 같은 크기 · 굵기 · 오른쪽 화살표라 튀지 않고, 위험 줄(회원 탈퇴 붉은 글자)은 그대로 맨 아래. 두 크기 모두 목록 끝이 첫 화면 위쪽 절반 안"
+          "at": "today.missed",
+          "where": "왼쪽 열 (tablet)",
+          "observation": "「오늘 할 일」 → 체크 행 5개 → 놓친 일 순서가 그대로고, 달성률 카드 아래 「놓친 일 2개 정리하기」가 먼저 알린다"
         }
       ]
     },
@@ -210,49 +160,9 @@
       "score": 5,
       "evidence": [
         {
-          "at": "review.default",
-          "where": "mobile 첫 카드 글자 칸",
-          "observation": "rv-154 resolved: 「예정 20개 중 20개 완료」 한 줄 · 높이 19 · 14px · 대비 5.17 : 1 — 측정: design/04-build/evidence/rv-154--review--default@mobile--audit.json (tablet 같음 — rv-154--review--default@tablet--audit.json)"
-        },
-        {
-          "at": "goal-list.default.form-save-error",
-          "where": "mobile 폼 시트 아래 색 줄 · 오류 줄",
-          "observation": "라운드 36: 시트가 내용 높이만큼 커져(시트 높이 642 · 위치 (0, 158) — 측정: design/04-build/evidence/rv-148--goal-list--default--form-save-error@mobile--audit.json) 전에는 반쯤 잘려 보이던 둘째 색 줄이 다 보인다. 오류 줄 · [저장] 은 그대로 시트 아래쪽"
-        },
-        {
-          "at": "week-picker.long-history",
-          "where": "월 카드 칸 글자",
-          "observation": "100% 칸 6.41 : 1 · 60~75% 칸 4.73 : 1 · 점선 칸 6.41 : 1 — 측정: design/04-build/evidence/rv-124--week-picker--long-history@tablet--after.json"
-        },
-        {
-          "at": "week-picker.error",
-          "where": "이유 줄",
-          "observation": "12px 크림 5.99 : 1 — 측정: design/04-build/evidence/rv-131--week-picker--error@mobile--after.json"
-        },
-        {
-          "at": "week-picker.gap-year",
-          "where": "주 칸 글자",
-          "observation": "기본 주 칸 「놓은 일 없음」 10.29 : 1 · 점선 칸 「없음」 6.41 : 1 · 진행 중 5.99 : 1 · 연도 탭 16px 9.61 : 1 — 측정: design/04-build/evidence/r37-gap-year--week-picker--gap-year@mobile--after.json"
-        },
-        {
-          "at": "terms.default",
-          "where": "긴 문서 전체",
-          "observation": "조항 제목 굵게 → 본문 → 조항 사이 넓은 간격 → 끝 시행일은 흐린 작은 글자 순서로 위계가 일정하다. tablet 은 본문 폭이 넓어 한 줄이 길지만 조항이 2~3줄로 짧아 읽기를 막지 않는다"
-        },
-        {
-          "at": "terms.privacy",
-          "where": "mobile 「8. 안전성 확보 조치」 셋째 항목 · tablet 「1. 처리 목적」 첫째~둘째 줄",
-          "observation": "라운드 33 캡처: 「… 통신은 HTTPS로」 / 「암호화해 주고받습니다.」(mobile) · 「… 다른 하나는」 / 「목표, 주간 계획, 기록을 …」(tablet) — 두 곳 모두 낱말 사이에서 꺾이고 줄 첫머리에 조사 · 문장부호가 혼자 오지 않는다(rv-138 resolved). 이메일 주소 세 곳 두 크기 넘침 없음"
-        },
-        {
-          "at": "start.default",
-          "where": "링크 공유 미리보기 대표 그림 public/og.png (앱 화면 밖 · 공유 주소 / 를 열면 이 시작 화면) · 원본 · 폭 300 · 폭 150 축소",
-          "observation": "라운드 35 재검수: 소개가 「큰 목표를 매일 할 일로 쪼개」 / 「요일마다 쌓아 줘요.」 / 「설치 없이 바로 써요」 세 줄로 뜻 단위에서 나뉜다(rv-140 해결). 폭 300 축소에서 세 줄 낱자를 모두 알아볼 수 있고, 정사각형 폭 150 썸네일에서도 작지만 글자 모양이 뭉개지지 않는다(rv-142 해결). 지적 없음"
-        },
-        {
-          "at": "settings.default",
-          "where": "「차곡 소개」 줄",
-          "observation": "이웃 줄과 같은 글자 크기 · 색(.st-row 같은 클래스 — src/screens/settings/index.tsx). 한 줄에 들어가고 잘림 없음(두 크기). 수치는 이번 회차 measure 실패(개발 포트 5797 을 다른 프로젝트 서버가 사용 중)로 적지 않음"
+          "at": "today.missed",
+          "where": "놓친 일 줄 (mobile · tablet)",
+          "observation": "이름 · 날짜 · 단추 글자가 쪼개지거나 겹치지 않는다"
         }
       ]
     },
@@ -260,54 +170,9 @@
       "score": 5,
       "evidence": [
         {
-          "at": "week-plan.default",
-          "where": "mobile · tablet 요약 카드 숫자 줄 ~ 칸 더미 사이",
-          "observation": "라운드 41: rv-158 resolved — 새싹이 블록과 겹치지 않음. 라운드 54 최소 간격 보장으로 숫자 줄과 가장 높은 칸 더미 사이에 빈 띠가 생겼으나(빌더 측정 28 — r54-sprout-summary.json) 칸 더미가 아래 정렬이라 카드 아래쪽 무게가 유지되고, 빈 띠가 별도 섹션처럼 끊겨 보이지 않는다. 「+n」 칸 높이가 낮아진 today 요일 띠(today--missed--moved-toast@tablet 수 열 「+2」)도 글자가 잘리지 않고 아래 칸과 붙어 읽힘. 빈 띠가 의도대로 읽히는지는 규칙 25.3 ③ needsUserConfirm 대로 사용자 확인 대상으로 남김"
-        },
-        {
-          "at": "week-plan.auto-only.plan-confirmed-toast",
-          "where": "mobile 격자 오후 9 「책 30쪽 읽기」 블록 오른쪽 아래",
-          "observation": "rv-158: 끝 상태 새싹이 마지막 블록이 아니라 위 블록 안으로 들어가 책 아이콘을 덮는다 — 새싹 (294, 1408) 32×36 · 블록 (72, 1386) 256×52 — 측정: design/04-build/evidence/rv-158--week-plan--auto-only--plan-confirmed-toast@mobile--audit.json"
-        },
-        {
-          "at": "today.default",
-          "where": "mobile 「이번 주」 요일 띠",
-          "observation": "새싹 머리 칸(25.3)이 모든 today 상태에 예약됨 — 칸 쌓기가 아래 정렬이라 빈 틈이 위쪽 여백에 섞여 읽혀 따로 뜬 빈칸으로 보이지 않는다(needsUserConfirm 항목은 사용자 확인 대상으로 남김)"
-        },
-        {
-          "at": "past-goals.detail.restarted-toast",
-          "where": "mobile 토스트 · 탭 바 사이",
-          "observation": "rv-151 해결: 새 캡처에서 토스트가 탭 바 위에 떨어져 찍힘. 토스트 아래 끝 720 · 탭 바 위 끝 740 — 측정: design/04-build/evidence/rv-151--past-goals--detail--restarted-toast@mobile--audit.json"
-        },
-        {
-          "at": "review.gap-week",
-          "where": "mobile · tablet 쉬었던 주 틀 높이",
-          "observation": "라운드 36: vh 대체값을 더한 뒤에도 틀 높이 656(mobile = 800 − 144) · 1068(tablet = 1180 − 112)으로 계산식 그대로 — 측정: design/04-build/evidence/rv-148-dvh--review--gap-week@mobile--audit.json · design/04-build/evidence/rv-148-dvh--review--gap-week@tablet--audit.json. 캡처 파일도 직전과 같은 픽셀"
-        },
-        {
-          "at": "week-picker.long-history",
-          "where": "mobile 1열 · tablet 2열 월 카드",
-          "observation": "한 줄 4칸 · 5주 달 다섯째 칸은 다음 줄 · 카드 머리 한 줄 · 긴 기록이 세로로 이어지고 본문만 스크롤(두 크기 캡처)"
-        },
-        {
-          "at": "week-picker.gap-year",
-          "where": "본문",
-          "observation": "점선만 든 달(1~11월)은 카드 없이 12월 카드 한 장 — 빈 칸을 늘어놓지 않음. tablet 2열 격자 왼쪽 칸 하나(줄 단위 배치 규칙 그대로)"
-        },
-        {
-          "at": "terms.default",
-          "where": "mobile 본문",
-          "observation": "10개 조항을 접지 않고 한 줄 흐름으로 이어 쓰되 조항 사이 간격으로 청크가 나뉜다. 목차 · 접기 없이도 조항 번호 제목으로 훑을 수 있다"
-        },
-        {
-          "at": "start.default",
-          "where": "링크 공유 미리보기 대표 그림 public/og.png (앱 화면 밖 · 공유 주소 / 를 열면 이 시작 화면) · 가운데 정사각형 630×630 크롭",
-          "observation": "라운드 35 재검수: 로고 · 이름 · 소개 세 줄 모두 정사각형 안, 양옆 칸 모티프는 밖(의도대로). 가장 긴 소개 첫 줄 양 끝에도 크롭 가장자리와의 사이에 뚜렷한 여백이 있고 아래 여백도 남는다(rv-141 해결). 지적 없음"
-        },
-        {
-          "at": "settings.default.week-start-sheet",
-          "where": "mobile 시트 뒤 화면",
-          "observation": "줄이 6개로 늘어 mobile 시트가 뒤 화면의 로그아웃 · 회원 탈퇴 줄을 덮지만 시트(딤) 상태라 문제 없음. tablet 은 가운데 창으로 뜨고 뒤 목록 넷째 줄까지 보임. 줄 사이 간격은 기존 줄 간격과 같음"
+          "at": "today.missed",
+          "where": "놓친 일을 모두 처리한 뒤의 화면 (PC · tablet · 폰)",
+          "observation": "전 회차의 큰 빈 면이 없다. 처리 뒤 체크 행 · 이번 주 · 목표별이 다시 화면에 찬다. 820 은 알림이 닫힐 때까지 아래가 조금 더 비지만 본문이 모두 보인다"
         }
       ]
     },
@@ -315,154 +180,29 @@
       "score": 5,
       "evidence": [
         {
-          "at": "week-plan.auto-only.plan-confirmed-toast",
-          "where": "요약 카드 일 열 새싹",
-          "observation": "라운드 41: week-plan 새싹 자리가 today #8(오늘 열 칸 더미 위 새싹)과 같은 「요일 열 칸 더미 위」 문법이 되어 두 화면이 같은 모양으로 읽힘. 「+n」 칸 높이 변경은 같은 DayStack 을 쓰는 today · 월 화면에 함께 적용(공통)"
-        },
-        {
-          "at": "review.week-planned",
-          "where": "mobile · tablet 첫 화면",
-          "observation": "rv-155 resolved: 2D 새싹이 빠져 한 화면에 새싹은 3D 화분 하나 — 캡처가 승인 캡처(5c7c31c)와 픽셀까지 같음. 360 폭 링 카드 새싹은 x8(32) · tablet x12(48) 로 크기가 다르지만 25.3 「겹치면 x8」 규칙대로이고 모양 · 자리 · 색은 같다"
-        },
-        {
-          "at": "review.week-planned",
-          "where": "첫 카드 새싹 + 아래 카드 3D 새싹 화분",
-          "observation": "rv-155: 한 화면에 뜻이 다른 새싹 둘"
-        },
-        {
-          "at": "goal-detail.default",
-          "where": "하위 목표 패널 vs 체크리스트 줄",
-          "observation": "rv-156: 같은 화면에서 체크리스트 줄만 #5 펼침 · 접힘, 하위 목표 줄은 즉시"
-        },
-        {
-          "at": "today.all-done",
-          "where": "오늘 열 새싹",
-          "observation": "rv-157: 새싹 초록이 「영어 회화」 목표 칸 초록과 비슷해 목표 색처럼 읽힐 여지"
-        },
-        {
-          "at": "start.default.terms-sheet",
-          "where": "모든 겹침 화면 106장",
-          "observation": "라운드 36: 겹침 화면 106장 중 103장은 직전 라운드 캡처와 같은 픽셀(시트 높이 · 아래 여백 그대로), mobile 시트는 모두 맨 아래 줄 픽셀이 시트 흰 면이다. 바뀐 3장 중 2장(목표 폼 오류 · 분야 안내)은 시트가 내용만큼 커진 것, 1장(다시 시작 토스트)은 뒤 화면이 비어 찍힌 캡처 결함(rv-149). 약관 시트 (0, 464) · 높이 336 → 아래 끝 800 — 측정: design/04-build/evidence/rv-148--start--default--terms-sheet@mobile--audit.json"
-        },
-        {
-          "at": "goal-detail.default.deleted-toast",
-          "where": "tablet 목록 카드 ↔ 오른쪽 상세",
-          "observation": "지우기 뒤 목록 카드 이번 주 값과 상세 머리 · 세부목표 값이 같은 시점 서버 값으로 함께 바뀜(한쪽만 옛 값인 칸 없음). 다른 goal-list · goal-detail · week-picker 캡처는 직전 커밋과 같은 파일"
-        },
-        {
-          "at": "start.goal-select-direct.category-required-picker",
-          "where": "선택 창 맨 위 안내 줄 (mobile · tablet)",
-          "observation": "같은 안내 「분야를 골라 주세요」 가 목표 폼과 시작 흐름 선택 창 모두 빨강 글자 rgb(202, 29, 19) · 대비 5.68 : 1 — rv-136 해결 — 측정: design/04-build/evidence/rv-136--start--goal-select-direct--category-required-picker@mobile--after.json · design/04-build/evidence/rv-136--start--goal-select-direct--category-required-picker@tablet--after.json · design/04-build/evidence/rv-136--goal-list--default--category-required-note@mobile--after.json"
-        },
-        {
-          "at": "start.goal-select-direct",
-          "where": "start 화면 다른 상태 캡처",
-          "observation": "start 의 다른 캡처(goal-select-direct 기본 · category-picker 두 크기 등)와 goal-list.default.category-required-note 두 크기는 직전 커밋(2627b5f)과 바이트까지 같은 파일 — .gs-cat-note > span 추가의 회귀 없음 (안내 줄은 category-required-picker 에서만 나옴)"
-        },
-        {
-          "at": "week-picker.gap-year",
-          "where": "월 카드 · 칸 모양",
-          "observation": "default · long-history 와 같은 카드 · 칸 · 범례 · 이유 줄 모양(두 크기)"
-        },
-        {
-          "at": "start.default",
-          "where": "링크 공유 미리보기 대표 그림 public/og.png (앱 화면 밖 · 공유 주소 / 를 열면 이 시작 화면)",
-          "observation": "크림 바탕 · 짙은 갈색 글자 · 앱 아이콘형 로고 · 둥근 칸 쌓기 모티프 — 앱 화면 브랜드와 같은 꼴. 그라데이션 · 글로우 · 이모지 없음"
-        },
-        {
-          "at": "settings.default",
-          "where": "목록 줄 6개 · 겹침 화면 4종 × 2크기",
-          "observation": "새 줄이 기존 줄과 같은 흰 바탕 · 노란 테두리 · 오른쪽 화살표. 겹침 화면 8장 모두 뒤 화면에 새 줄이 같은 모양으로 보이고 시트 · 다이얼로그 · 토스트 모양은 승인 캡처와 같음(바뀐 영역 = 목록 넷째 줄 아래만 — 픽셀 비교 bbox mobile y 776~1104 · tablet y 816~1144, 캡처 좌표)"
+          "at": "today.missed",
+          "where": "mobile ↔ tablet",
+          "observation": "두 크기의 순서와 내용이 같다"
         }
       ]
     },
     "usability": {
-      "score": 5,
+      "score": 4,
       "evidence": [
         {
-          "at": "settings.default",
-          "where": "「차곡 소개」 줄 (화면 읽기)",
-          "observation": "라운드 44: rv-161 resolved — 링크 이름이 「차곡 소개」 하나, 안내는 설명(aria-describedby)으로 한 번만 붙는다. 줄 크기 폭 320 · 높이 56 그대로 — 측정: design/04-build/evidence/rv-161--settings--default@mobile--audit.json"
+          "at": "today.missed",
+          "where": "놓친 일을 연달아 처리할 때",
+          "observation": "모든 폭에서 끝까지 처리되고 되돌릴 수 있다. 화면이 스스로 옮겨 가는 짧은 동안의 누름은 표시 없이 버려진다 (rv-178)"
         },
         {
-          "at": "today.missed.moved-toast",
-          "where": "mobile · tablet 놓친 일 줄 → 요일 띠 고른 요일 열",
-          "observation": "라운드 41: rv-159 resolved — 출발 대기 없음 · 착지 약 620~645ms · 도착 칸 깜박임 0 (design/04-build/evidence/motion/r53-flip-summary.json · 프레임 m10-flip-tablet-last-t100 · t250 · t550)"
+          "at": "today.missed",
+          "where": "폰에서 마지막 놓친 일을 끝낸 자리",
+          "observation": "같은 자리를 한 번 더 누르면 그 자리로 올라온 요일이 눌려 다른 날짜가 열린다 (rv-179)"
         },
         {
-          "at": "today.missed.moved-toast",
-          "where": "요일 띠 고른 요일 열",
-          "observation": "rv-152 resolved: 사본이 고른 요일 칸에 앉음(거리 0~2.2 — 측정: design/04-build/evidence/motion/m10-flip-landing--after.json). 남은 것: rv-159(출발 전 약 350ms 대기 · tablet 도착 칸 깜박임 · 규칙 #10 지연 값과 다름)"
-        },
-        {
-          "at": "today.missed.moved-toast",
-          "where": "mobile 요일 띠 → 아래 탭 바",
-          "observation": "rv-152: #10 미루기 FLIP 사본이 고른 요일(일) 열 칸에 앉지 않고 아래 탭 바(돌아보기) 위를 지나 화면 아래로 빠진다 — design/04-build/evidence/motion/m10-flip-t250 · t400 · t550.png"
-        },
-        {
-          "at": "week-plan.auto-only.plan-confirmed-toast",
-          "where": "tablet 격자 금 · 토 · 일 열",
-          "observation": "rv-153: 정지 캡처가 #11 연출 도중 — 토 · 일 블록이 안 보이고 금 블록이 반투명"
-        },
-        {
-          "at": "week-plan.default.item-edit-sheet",
-          "where": "mobile 바텀시트 아래 끝 (iOS 인앱 · 크롬 흉내)",
-          "observation": "라운드 49: 도구 막대 흉내(시각 뷰포트만 95 줄임)에서 시트 아래 끝과 화면 아래 끝 사이 틈이 고치기 전 95 → 고친 뒤 0 (safari · chrome · kakao · naver × week-plan.item-edit · start.terms · past-goals.restart 12건). 키보드 흉내(300 줄임 · 입력칸 포커스)에서는 고친 뒤에도 시트가 시각 뷰포트 아래 끝에 붙고(틈 0) 입력칸 아래 끝 190 으로 보임 — 측정 증거: design/04-build/evidence/sheet-gap-ios--before.json · design/04-build/evidence/sheet-gap-ios--after.json (빌더 측정 · webkit 흉내). 고친 뒤 그림 sheet-gap-ios--kakao--toolbar-95--week-plan.item-edit--after.png 에서 시트가 탭 바를 덮고 화면 아래 끝까지 내려옴(고치기 전 그림은 시트 밑으로 탭 바가 보임)"
-        },
-        {
-          "at": "week-plan.default.item-edit-sheet",
-          "where": "mobile 시트 아래 끝",
-          "observation": "라운드 37: rv-149(캡처 깨짐) · rv-150(lockPage 높이) 해소. mobile 시트 캡처 28장 모두 맨 아래 줄 가운데 · 왼쪽 끝 점이 시트 흰 면 rgb(255, 255, 255), 맨 위 점은 딤 — 시트가 화면 아래에 붙어 있다. 현재 코드로 시트 3개 아래 끝 800 = 화면 높이 — 측정: design/04-build/evidence/rv-150--week-plan--default--item-edit-sheet@mobile--audit.json"
-        },
-        {
-          "at": "today.future-day",
-          "where": "mobile 캡처 전체",
-          "observation": "라운드 36: 캡처 today--future-day@mobile.png 가 크림색 한 가지 색뿐인 빈 그림(720×1600). 같은 주소를 measure 로 열면 머리 「12월 18일 금요일」 · 할 일 4개 · 이번 주 격자가 정상으로 나온다 — 측정: design/04-build/evidence/rv-149--today--future-day@mobile--audit.json. 코드가 아니라 캡처가 깨졌다(rv-149)"
-        },
-        {
-          "at": "today.missed.reschedule-sheet",
-          "where": "mobile 화면 아래 시트",
-          "observation": "라운드 36: rv-148 해결 — 시트 (0, 530) · 높이 270 → 아래 끝 800 — 측정: design/04-build/evidence/rv-148--today--missed--reschedule-sheet@mobile--audit.json. 수정 전 흉내(시각 뷰포트 100px 작음)에서 시트 아래 틈 100px(sheet-gap--before-inapp.json) → 수정 뒤 0px(sheet-gap--after.json)"
-        },
-        {
-          "at": "past-goals.detail.restarted-toast",
-          "where": "tablet(820) 오른쪽 상세 자리",
-          "observation": "라운드 42 캡처: 다시 시작 뒤 토스트 「다시 시작했어요」 와 함께 오른쪽 상세가 데이터(머리 · 세부목표 두 장 · [세부목표 추가])로 그려져 있다 — Skeleton 순간 없음. rv-137 해결"
-        },
-        {
-          "at": "goal-detail.default.deleted-toast",
-          "where": "tablet 왼쪽 선택 카드 · 오른쪽 상세 머리 · 세부목표 카드 (mobile 상세 머리 · 세부목표 카드)",
-          "observation": "체크리스트를 지운 뒤 다시 불러온 값이 바로 보인다: 직전 커밋은 체크리스트가 없어진 「일상 표현 익히기」 가 「전체 기간 82%」 · 머리 73% · 목록 카드 50 으로 남아 있었는데, 이번 캡처는 「전체 기간 예정 없음」 · 머리 64% · 목록 카드 33(tablet)으로 서로 맞는다. mobile 도 머리 64% · 세부목표 예정 없음. 토스트 「삭제했어요 · 되돌리기」 그대로"
-        },
-        {
-          "at": "past-goals.detail.restarted-toast",
-          "where": "tablet 토스트 뒤 목표 화면",
-          "observation": "다시 시작한 「토익 점수 올리기」 가 목록 맨 위 선택됨 + 오른쪽 상세로 바로 보이고 토스트 「다시 시작했어요」 가 아래 가운데 — Skeleton 없음(rv-134 해결)"
-        },
-        {
-          "at": "week-picker.long-history",
-          "where": "tablet 다이얼로그 · 뒤 돌아보기",
-          "observation": "긴 기록 · 스크롤 · 지금 보는 주 · 뒤 돌아보기 지난주 값 일치 그대로(캡처 직전 커밋과 같은 파일)"
-        },
-        {
-          "at": "week-picker.gap-year",
-          "where": "고정 줄 · 12월 카드",
-          "observation": "기록 없는 해에도 빈 화면이 아니라 고를 수 있는 기본 주 칸 하나 + 비활성 [지난주로] 아래 이유 「이미 지난주를 보고 있어요」 — 막다른 상태 아님(주 행동 select-week)"
-        },
-        {
-          "at": "start.goal-select-direct.category-required-picker",
-          "where": "[다음] 위 분야 줄 · 선택 창",
-          "observation": "분야를 고르지 않고 [다음] 을 누르면 진행 대신 분야 선택 창이 열리고 맨 위에 이유 한 줄 + 분야 5개 — 바로 고칠 수 있다(두 크기). 분야 줄 [분야 고르기] 320×44(mobile) · 412×44(tablet) — 측정: design/04-build/evidence/rv-136--start--goal-select-direct--category-required-picker@mobile--audit.json · design/04-build/evidence/rv-136--start--goal-select-direct--category-required-picker@tablet--audit.json"
-        },
-        {
-          "at": "terms.default",
-          "where": "본문 끝 시행일 줄 (mobile · tablet)",
-          "observation": "약관 10조 · 처리방침 11항이 마지막 조항까지 다 그려지고 끝에 시행일 「이 약관은 2026년 12월 23일부터 시행합니다.」 · 「이 처리방침은 2026년 12월 23일부터 시행합니다.」 가 보조 글자로 붙는다 — 동의 전 확인할 내용이 빠지지 않음(직전에는 4조까지만)"
-        },
-        {
-          "at": "settings.default",
-          "where": "「차곡 소개」 줄 → /intro/",
-          "observation": "일반 링크로 같은 탭 전체 이동 · 브라우저 뒤로로 내 정보에 돌아옴. 소개 페이지의 /start 링크는 live 에서 세션이 있으면 /today 로 보냄(src/screens/start/index.tsx) — 막다른 길 없음. 첫 주소(/) 분기는 live 에만 걸리고 데모는 /start 그대로(src/App.tsx) — 캡처 범위 밖이라 코드로만 확인"
+          "at": "today.missed.save-failed-toast",
+          "where": "왼쪽 아래 둘째 놓친 일 줄 (tablet)",
+          "observation": "저장 실패 직후에도 단추가 알림에 덮이지 않는다 — 측정: design/04-build/evidence/r50-177--today--missed--save-failed-toast@tablet--audit.json"
         }
       ]
     },
@@ -470,69 +210,9 @@
       "score": 5,
       "evidence": [
         {
-          "at": "settings.default",
-          "where": "「차곡 소개」 줄 화면 읽기용 보조 문구",
-          "observation": "라운드 43: rv-160 resolved — 「이 탭에서 앱을 나가 소개 페이지로 넘어가요」 = content.json screens.settings.default.intro-row-hint, 같은 탭 이동과 맞는다 · 화면 문구(「차곡 소개」 등)는 변화 없음 — 측정: design/04-build/evidence/rv-160--settings--default@mobile--audit.json"
-        },
-        {
-          "at": "week-plan.auto-only.plan-confirmed-toast",
-          "where": "전체",
-          "observation": "라운드 41: 문구 변경 없음 — 「계획을 확인했어요」 · 「이번 주 계획은 이미 확인했어요」 · 「요일 지정 20개는 이미 놓여 있어요」 · 「+2」 그대로"
-        },
-        {
-          "at": "review.default",
-          "where": "전체",
-          "observation": "라운드 40: 문구 변경 없음 — 바뀐 캡처의 글자는 승인 캡처와 같다(review · week-plan · today)"
-        },
-        {
-          "at": "review.default",
-          "where": "첫 카드",
-          "observation": "라운드 50~51 문구 변경 없음. #7 +1 은 서식 함수(문구 키 없음) · 낭독은 기존 aria-live"
-        },
-        {
-          "at": "start.default.terms-sheet",
-          "where": "시트 문구",
-          "observation": "라운드 36: 문구 변경 없음 — 겹침 화면 캡처 103장이 직전과 같은 픽셀, 바뀐 폼 시트 2장의 문구(「저장하지 못했어요. 입력한 내용은 그대로예요」 · 「분야를 골라 주세요」)도 직전과 같다"
-        },
-        {
-          "at": "week-picker.default",
-          "where": "기본 주만 있는 해 12월 카드 머리(참고 증거 rv-133 after 두 장)",
-          "observation": "「평균 달성률 계산할 주 없음」 — 끝난 주가 있어도 없어도 맞는 한 문구 · content.json month-rate-none 그대로 · 겹침 없음(rv-133 해결)"
-        },
-        {
-          "at": "week-picker.year-loading",
-          "where": "이유 줄",
-          "observation": "「이미 지난주를 보고 있어요」 = content.json week-picker.default.current-reason-same 그대로(캡처 직전 커밋과 같은 파일)"
-        },
-        {
-          "at": "week-picker.gap-year",
-          "where": "카드 머리 · 칸 · 고정 줄",
-          "observation": "「평균 달성률 계산할 주 없음」(month-rate-none) · 「놓은 일 없음」(cell-base-note) · 「없음」(cell-none) · 「진행 중」 · [지난주로](current-last — 화요일 캡처라 월~금 라벨이 맞음, 빌더 보고의 「지난주로」 와 같음) · 「이미 지난주를 보고 있어요」 모두 content.json 그대로"
-        },
-        {
-          "at": "start.goal-select-direct.category-required-picker",
-          "where": "선택 창 안내",
-          "observation": "「분야를 골라 주세요」 = content.json screens.start.goal-select-direct.category-required-note 그대로 · 목표 폼 안내와 같은 말"
-        },
-        {
-          "at": "terms.default",
-          "where": "제8조 · 처리방침 7 · 9번 (mobile · tablet)",
-          "observation": "「pmr7348@naver.com으로 보내 주십시오」 — 조사를 주소에 붙이고 「으로」 로 맞춤. content.json 과 같은 글자 · 하십시오체 그대로. rv-139 해결"
-        },
-        {
-          "at": "terms.default",
-          "where": "머리말 · 제2조 · (privacy) 머리말 · 1번 · 8번",
-          "observation": "새 문장 「이 약관은 웹 서비스 차곡을 이용하는 조건을 정합니다. 아래에서 서비스는 차곡을, 운영자는 차곡 운영자를 말합니다.」 · 「서비스는 목표, 주간 계획, 기록을 관리하는 플래너입니다.」 · 「서비스와 서버 사이의 통신은 HTTPS로 암호화해 주고받습니다.」 — 정의를 따로 떼어 문장이 짧아지고, 나열은 쉼표로 · 괄호 뒤 조사 없이 읽힌다. 합니다체 · 마침표 · 용어(운영자 · 이용자 · 서비스)가 다른 조항과 같다. 캡처 글자 = content.json screens.terms 값 · lint-copy PASS(warnings 없음)"
-        },
-        {
-          "at": "start.default",
-          "where": "빌드된 dist/index.html <head> (vite.config.ts metaTags 주입)",
-          "observation": "<title> · description · og:title · og:description · og:site_name · og:image:alt · twitter:title · twitter:description 8곳이 content.json common.meta.title · meta.description · meta.og-title · meta.og-description · brand.name · meta.og-image-alt 와 글자 단위로 같다. og:url · og:image 는 절대 주소(https://chagok.pmr7348.workers.dev/ · /og.png), og:image:width/height 1200 · 630 = og-image--size.json. 그림 속 소개 글도 og-description 과 같은 글자"
-        },
-        {
-          "at": "settings.default",
-          "where": "「차곡 소개」 줄 · 화면 읽기용 보조 문구",
-          "observation": "보이는 문구 「차곡 소개」 = content.json screens.settings.default.intro-row (글자 단위 같음 · 이용약관 · 개인정보 처리방침과 같은 명사형). 보조 문구 「새 페이지로 열려요」(intro-row-hint)는 화면에 안 보이고 aria-describedby 로만 읽힘 — 같은 탭 이동인데 새 창으로 열린다고 들릴 수 있음(rv-160 Minor)"
+          "at": "today.missed.save-failed-toast",
+          "where": "아래 알림",
+          "observation": "「저장하지 못했어요」 · [다시 시도]. 이번 라운드에 바뀐 문구는 없다"
         }
       ]
     }
@@ -2814,94 +2494,373 @@
       "suggestion": "보조 문구 span 을 <a> 밖(형제 요소)으로 빼고 aria-describedby 연결만 남긴다. 문구 · 화면 모양은 그대로",
       "owner": "prototype-builder",
       "status": "resolved"
+    },
+    {
+      "id": "rv-162",
+      "at": "today.past-day.save-failed-toast",
+      "where": "요일 띠의 고른 요일 칸 (mobile · tablet · past-week-day 도 같음)",
+      "dimension": "usability",
+      "severity": "Major",
+      "tags": [
+        "usability:정확성",
+        "pyramid-2",
+        "prd",
+        "ui-detail:I"
+      ],
+      "observation": "지난 날에서 체크 저장이 실패해 되돌아오면 달성률은 「3개 중 3개 완료」 100%, 목록도 모두 체크인데 요일 띠는 월 2/3 에 놓침 칸이 남는다(past-week-day 는 100% 인데 목 1/2). 승인 커밋 ab52aca 의 같은 캡처는 3/3 · 2/2 로 맞았다 — 이번 라운드의 A-16(항목만 되돌리기)에서 생긴 회귀. 직접 조작에서는 저장이 성공해도 같다: 지난 날의 안 한 일을 체크하면 목록 · 달성률은 3/3 이 되지만 띠의 칸은 다시 불러올 때까지 놓침 그대로. 원인: src/screens/today/index.tsx applyCheck 가 체크할 칸을 planned 에서만 찾아 지난 날의 missed 칸을 못 찾는다 — 측정: design/04-build/evidence/rv-162--today--past-day--save-failed-toast@tablet--audit.json / 회차 46 확인: 오늘 · 어제 · 월요일 · 지난주 목 · 지난주 수에서 해제 → 다시 체크 → 저장 실패 → [다시 시도] → 전부 뒤집기 → 한 줄 실패 + 한 줄 성공 → 새로고침까지 직접 눌러, 목록 · 달성률 · 요일 띠 칸 · 목표별 숫자가 매번 같음(폭 360 · tablet). 캡처도 3/3 · 2/2 로 맞음",
+      "suggestion": "applyCheck 에서 체크할 때 바꿀 칸을 planned 와 missed 모두에서 찾는다(지난 날은 missed). 지난 날 · 지난주 날에서 저장 실패 뒤와 해제 → 다시 체크 뒤 목록 · 링 · 띠 숫자가 모두 같은지 확인하고 다시 캡처",
+      "owner": "prototype-builder",
+      "status": "resolved"
+    },
+    {
+      "id": "rv-163",
+      "at": "start.period",
+      "where": "[다음] 버튼 바로 위 안내 줄 (mobile · tablet)",
+      "dimension": "writing",
+      "severity": "Major",
+      "tags": [
+        "writing:원칙6",
+        "usability:이해가능성",
+        "law:인지 부하",
+        "prd"
+      ],
+      "observation": "기간이 이미 「12월 16일 ~ 3월 16일」로 골라져 있고 [다음]이 눌리는 상태인데 그 위에 「시작일과 목표일을 고르면 다음으로 갈 수 있어요」가 늘 보인다. 온보딩을 처음부터 직접 눌러 간 경우도 같다(phone 390 · 360). 승인 커밋 캡처에는 없던 줄이라 이번 라운드의 회귀이고, 이유 줄 자리는 비워 두고 막혔을 때만 글자를 넣는다는 design-rules 26.7 과 다르다. 다른 단계는 막혔을 때만 이유를 넘기는데 기간 단계만 조건이 없다(src/screens/start/index.tsx 859행) — 측정: design/04-build/evidence/rv-163--start--period@mobile--audit.json / 회차 46 확인: 온보딩을 처음부터 눌러 간 기간 단계(phone 390 · tablet)와 캡처에 안내 줄 없음, [다음] 자리 그대로 · 바로 다음 단계로 감",
+      "suggestion": "시작일 · 목표일 가운데 빈 것이 있을 때만 confirm-reason 을 넘긴다(다른 단계와 같은 방식). 자리는 그대로 예약. 문구는 그대로",
+      "owner": "prototype-builder",
+      "status": "resolved"
+    },
+    {
+      "id": "rv-164",
+      "at": "today.missed.reschedule-sheet",
+      "where": "요일 칩 줄과 [다음 주로 넘기기] (mobile · tablet)",
+      "dimension": "usability",
+      "severity": "Major",
+      "tags": [
+        "usability:사전방지성",
+        "usability:오류회복성",
+        "pyramid-2",
+        "prd"
+      ],
+      "observation": "이번 라운드부터 서버는 놓친 일을 목표 기간 밖 날짜로 옮기거나 다음 주 전에 끝나는 목표를 넘기는 요청을 400 으로 거절한다(supabase 20261227000009_qa_fixes.sql today_missed · src/mocks/api.ts). 그런데 오늘 화면의 옮기기 시트는 기간을 몰라 오늘 이후 요일과 [다음 주로 넘기기]를 모두 누를 수 있게 둔다. 같은 거절을 흉내 내어 눌러 보니 「저장하지 못했어요 · 다시 시도」가 뜨고 다시 시도해도 계속 같은 안내만 나온다 — 왜 안 되는지, 어느 날이 되는지 알 길이 없다. 목표가 이번 주에 끝나는 사람은 누구나 만날 수 있다. 주간 계획의 편집 시트는 같은 경우를 비활성 + 「목표가 n월 n일에 끝나요」로 막는다 / 회차 46 확인: 목표 끝을 12월 18일로 바꾸면 19 · 20일과 [다음 주로 넘기기]가 비활성 + 「목표가 12월 18일에 끝나요」, 12월 20일 끝이면 넘기기만 비활성, 12월 21일 끝이면 막지 않음. 누를 수 있는 마지막 날로 옮기면 저장되고 띠에 반영, 요청에 칸 id 포함(390 · 360 · tablet). 실서버는 이번에 조작하지 않고 SQL 에 from · to 가 있는 것만 봄",
+      "suggestion": "GET /api/today 의 missed[] 에도 week-plan 처럼 from · to 를 준다(서버 = 코디네이터 · 모의 서버 같은 모양). 시트는 기간 밖 요일 칩과 [다음 주로 넘기기]를 비활성으로 두고 week-plan 과 같은 이유 한 줄을 보인다. today 용 문구 키가 필요하면 ux-writer 가 더한다",
+      "owner": "prototype-builder",
+      "status": "resolved"
+    },
+    {
+      "id": "rv-165",
+      "at": "week-plan.default.item-edit-sheet",
+      "where": "왼쪽 편집 칸의 요일 칩 7개 (tablet)",
+      "dimension": "usability",
+      "severity": "Minor",
+      "tags": [
+        "usability:접근성",
+        "law:피츠의 법칙"
+      ],
+      "observation": "편집 칸의 요일 칩이 폭 33.5 · 높이 56 이라 누르는 곳 44×44 기준보다 좁다. 같은 조작을 바로 옆 격자의 요일 머리로도 할 수 있고 그쪽은 충분히 넓어 과업은 막히지 않아 Minor. phone 360 의 같은 칩은 폭 41.7 · 높이 56 — 측정: design/04-build/evidence/rv-165--week-plan--default--item-edit-sheet@tablet--audit.json · design/04-build/evidence/rv-165--week-plan--default--item-edit-sheet@mobile--audit.json / 회차 46 확인: tablet 칩 폭 46, 폭 360 화면 45.1 · 7칸 한 줄 — 측정: design/04-build/evidence/rv-171--week-plan--default--item-edit-sheet@tablet--audit.json · design/04-build/evidence/fc-06--week-plan--default--item-edit-sheet@mobile--audit.json",
+      "suggestion": "tablet 편집 칸에서는 칩을 한 줄 3칸으로 놓아 폭 44 이상을 만들거나, 놓기 칸처럼 칩을 빼고 격자 요일 머리로만 고르게 한다",
+      "owner": "prototype-builder",
+      "status": "resolved"
+    },
+    {
+      "id": "rv-166",
+      "at": "past-goals.empty",
+      "where": "머리 바로 아래 (mobile · tablet)",
+      "dimension": "consistency",
+      "severity": "Minor",
+      "tags": [
+        "usability:일반화 가능성",
+        "law:제이콥의 법칙"
+      ],
+      "observation": "지난 목표가 하나도 없으면 [진행 중 · 지난 목표] 전환이 없다. 진행 중 목록에서 전환을 눌러 들어오면 방금 누른 단추가 사라진다. goal-list.empty 에는 이번에 전환을 넣어(D-03) 두 빈 화면이 서로 다르고, 두 목록 모두 첫 요소가 전환이라는 design-rules 26.10 과도 다르다. [진행 중 목표 보기]가 있어 돌아갈 길은 있으므로 Minor / 회차 46 확인: 두 크기 모두 goal-list.empty 와 같은 자리에 전환이 있고 눌러 오갈 수 있음",
+      "suggestion": "past-goals.empty 에도 같은 자리에 전환을 둔다. 주 행동 [진행 중 목표 보기]는 그대로",
+      "owner": "prototype-builder",
+      "status": "resolved"
+    },
+    {
+      "id": "rv-167",
+      "at": "settings.default",
+      "where": "맨 아래 [회원 탈퇴] 글자 버튼 (mobile · tablet)",
+      "dimension": "consistency",
+      "severity": "Minor",
+      "tags": [
+        "ui-detail:A",
+        "law:폰 레스토르프 효과"
+      ],
+      "observation": "[회원 탈퇴]가 굵은 글씨에 다른 줄과 같은 짙은 색 rgb(79, 62, 31) 이라 26.8 이 정한 옅은 글자(fg-neutral-muted)로 보이지 않고, 글자 시작선도 위 [로그아웃] 글자보다 조금 왼쪽이다. 누르는 높이 44 와 떨어진 간격은 규칙대로 — 측정: design/04-build/evidence/rv-167--settings--default@mobile--audit.json / 회차 46 확인: 옅은 글자색 rgb(117, 91, 34) · 보통 굵기 · 높이 44, 캡처에서 위 줄 글자와 시작선이 맞음 — 측정: design/04-build/evidence/fc-06--settings--default@mobile--audit.json",
+      "suggestion": "글자색을 --seed-color-fg-neutral-muted 로 바꾸고 글자 시작선을 위 줄 글자에 맞춘다",
+      "owner": "prototype-builder",
+      "status": "resolved"
+    },
+    {
+      "id": "rv-168",
+      "at": "today.not-started",
+      "where": "빈 날 카드와 그 아래(tablet 은 오른쪽) 이번 주 띠",
+      "dimension": "usability",
+      "severity": "Minor",
+      "tags": [
+        "usability:정확성",
+        "ui-detail:I"
+      ],
+      "observation": "카드는 「첫 배치는 12월 21일 월요일부터예요」라고 하는데 같은 화면의 이번 주 띠는 월 3/3 · 화 3/3 완료, 목표별 달성률도 50 · 40 · 33% 로 이미 기록이 있다. 틀을 늘 보이게 한 A-14 뒤에 드러난 모의 상태 데이터의 모순이다. 실서버는 첫 배치일이 오늘보다 뒤일 때만 이 상태를 주므로 실제 사용자에게는 나오지 않아 Minor / 회차 46 확인: 요일 띠 7일 모두 0/0 · 목표별 「이번 주 예정 없음」",
+      "suggestion": "today.not-started 시나리오의 이번 주 칸을 비우고 목표별 숫자도 예정 없음으로 맞춘 뒤 다시 캡처",
+      "owner": "prototype-builder",
+      "status": "resolved"
+    },
+    {
+      "id": "rv-169",
+      "at": "settings.default.logout-confirm-dialog",
+      "where": "로그아웃 확인 창이 열린 상태 (phone)",
+      "dimension": "usability",
+      "severity": "Minor",
+      "tags": [
+        "usability:사용자 주도권",
+        "usability:일반화 가능성"
+      ],
+      "observation": "확인 창이 열린 채 브라우저 뒤로를 누르면 창만 닫히지 않고 내 정보 화면까지 떠나 앞 화면으로 간다. 삭제 확인 · 편집 시트는 뒤로로 창만 닫힌다(직접 조작). ESC · 바깥 누름은 창만 닫혀 정상이고 잃는 입력값이 없어 Minor / 회차 46 확인: 뒤로 · ESC · 바깥 누름 · [취소] 모두 창만 닫히고 초점이 [로그아웃] 줄로 돌아옴. 그 뒤 뒤로 한 번이면 오늘 화면. 처리 중에 뒤로를 눌러도 시작 화면으로 정상 이동(phone · tablet)",
+      "suggestion": "로그아웃 확인 창도 공용 시트와 같은 뒤로 처리(기록 한 칸)를 쓴다",
+      "owner": "prototype-builder",
+      "status": "resolved"
+    },
+    {
+      "id": "rv-170",
+      "at": "week-plan.default.item-edit-sheet",
+      "where": "왼쪽 편집 칸 제목 아래 정보 줄 (tablet)",
+      "dimension": "readability",
+      "severity": "Minor",
+      "tags": [
+        "usability:이해가능성",
+        "ui-detail:G"
+      ],
+      "observation": "목표 배지 · 목표 이름 · 시간이 한 줄이 아니라 세 줄로 흩어지고, 마지막 줄이 「· 시간 미정」처럼 가운뎃점으로 시작한다. phone 은 한 줄로 이어진다 / 회차 46 확인: 배지 옆에 목표 이름 · 시간 두 줄, 가운뎃점으로 시작하는 줄 없음. phone 은 한 줄",
+      "suggestion": "배지와 목표 이름을 한 줄로 묶고, 시간이 다음 줄로 내려가면 가운뎃점을 빼거나 시간을 따로 한 줄로 둔다",
+      "owner": "prototype-builder",
+      "status": "resolved"
+    },
+    {
+      "id": "rv-171",
+      "at": "week-plan.default.item-edit-sheet",
+      "where": "왼쪽 편집 칸 요일 칩 둘째 줄과 셋째 줄 사이 (tablet)",
+      "dimension": "density",
+      "severity": "Minor",
+      "tags": [
+        "law:근접의 법칙",
+        "ui-detail:B"
+      ],
+      "observation": "칩을 3칸씩 세 줄로 나눈 뒤 생긴 것. 「이미 있어요」가 두 줄이 되면 위 칩(17일)과 아래 칩(20일) 양쪽에서 똑같이 4 떨어져 20일의 제목처럼도 읽힌다. 옆 격자 머리에도 17일에 「이미 있어요」가 있어 잘못 고를 위험은 작다 — 측정: design/04-build/evidence/rv-171--week-plan--default--item-edit-sheet@tablet--audit.json ／ 회차 48: 해결. 칩 줄 사이 12 — 측정: design/04-build/evidence/r48-171--week-plan--default--item-edit-sheet@tablet--audit.json ／ 회차 49: 유지 — 측정: design/04-build/evidence/r49-171--week-plan--default--item-edit-sheet@tablet--audit.json ／ 회차 50: 유지 — 측정: design/04-build/evidence/r50-171--week-plan--default--item-edit-sheet@tablet--audit.json",
+      "suggestion": "tablet 편집 칸에서만 칩 줄 사이 간격을 칩과 글자 사이보다 넓게(x2 ~ x3) 두어 글자가 위 칩에 붙어 보이게 한다",
+      "owner": "prototype-builder",
+      "status": "resolved"
+    },
+    {
+      "id": "rv-172",
+      "at": "today.default",
+      "where": "머리 오른쪽 위 [내 정보] 동그란 버튼 (모든 탭 화면 공통 · mobile · tablet)",
+      "dimension": "usability",
+      "severity": "Minor",
+      "tags": [
+        "usability:접근성",
+        "law:피츠의 법칙"
+      ],
+      "observation": "누르는 곳이 40×40 으로 44×44 기준보다 조금 작다. 이번 수정으로 생긴 것이 아니라 승인 커밋 ab52aca 에도 있던 것을 이번에 처음 쟀다. 둘레에 다른 버튼이 없어 잘못 누를 위험은 작다 — 측정: design/04-build/evidence/rv-172--today--default@mobile--audit.json ／ 회차 48: 해결. 누르는 곳 44×44, 위쪽 끝을 눌러도 내 정보가 열린다(1366 · 820 · 390) — 측정: design/04-build/evidence/r48-172--today--default@mobile--audit.json ／ 회차 49: 유지. 누르는 곳 44×44 — 측정: design/04-build/evidence/r49-172--today--default@mobile--audit.json ／ 회차 50: 유지. 누르는 곳 44×44 — 측정: design/04-build/evidence/r50-172--today--default@mobile--audit.json",
+      "suggestion": "그림 크기는 두고 링크의 누르는 곳만 44×44 이상으로 넓힌다",
+      "owner": "prototype-builder",
+      "status": "resolved"
+    },
+    {
+      "id": "rv-173",
+      "at": "today.missed.save-failed-toast",
+      "where": "왼쪽 열 맨 아래 놓친 일 줄의 [했어요] · [옮기기] (tablet · PC 공통. 저장 실패뿐 아니라 완료 · 옮김 · 다음 주 알림 모두)",
+      "dimension": "usability",
+      "severity": "Major",
+      "tags": [
+        "usability:반응성",
+        "usability:사용자 주도권",
+        "pyramid-3",
+        "prd"
+      ],
+      "observation": "놓친 일이 왼쪽 열 맨 아래로 내려오면서 생긴 회귀. 놓친 일을 하나 처리하면 뜨는 알림이 마지막 놓친 일의 단추를 덮는다. tablet 캡처에서 알림은 y 1104 부터이고 단추는 y 1085 높이 44 라 아래쪽 25 가 덮이며, 문서가 화면 높이와 같아 내려서 피할 수도 없다 — 측정: design/04-build/evidence/rv-173--today--missed--save-failed-toast@tablet--audit.json. PC 폭 네 가지(1920 · 1665 · 1440 · 1366)에서 놓친 일 2개 중 하나를 [했어요]로 처리하고 남은 [했어요]를 바로 누르면 아무 반응이 없다. 알림 바깥 여백까지 누름을 막아, 조금 보이는 단추 윗부분도 눌리지 않는다. 마우스를 치우면 누른 지 약 5.5초 뒤 알림이 사라지지만, 단추 자리에 마우스를 둔 채 기다리면 알림이 멈춰 11초 동안 7번 눌러도 처리되지 않았다. 이전 배치(놓친 일이 위)를 흉내 내어 1665 · 1366 에서 같은 조작을 하면 바로 눌린다. 폰(390)은 끝까지 내리면 단추가 알림 위로 올라와 눌린다. tablet 820 은 2개일 때 성공 알림으로는 덮이지 않고, 저장 실패 때와 놓친 일이 많아 끝까지 내렸을 때 덮인다 ／ 회차 48: 해결. 1366 · 1665 · 820 에서 [했어요] 뒤 · 저장 실패 뒤 둘째 줄 [했어요] · [옮기기]를 실제 좌표로 누르는 조합 72번 중 64번이 눌렸다. 나머지 8번(1366 · 1665)은 알림에 덮인 것이 아니라 둘째 줄이 아직 화면 아래에 있어, 내려야 보이는 경우다. 단추와 알림이 겹치지 않는다 — 측정: design/04-build/evidence/r48-173--today--missed--save-failed-toast@tablet--audit.json ／ 회차 49: PC 는 유지. 820 의 저장 실패 직후 덮임이 일부 돌아왔으나 내리면 벗어날 수 있어 rv-177 로 따로 적음 ／ 회차 50: 유지. 1366 · 1665 · 820 · 390 · 360 에서 놓친 일 2 · 6개, 성공 · 실패, 완료 · 옮기기 조합 40가지 모두 알림이 떠 있는 채 마지막 줄 단추가 눌림",
+      "suggestion": "tablet · PC 에서도 폰처럼 화면 아래에 알림 높이 + 알림 아래 간격만큼 여백을 두어, 끝까지 내린 상태에서 마지막 줄 단추가 알림보다 위에 오게 한다. 알림 바깥 여백은 누름을 막지 않게 한다. 확인은 PC 폭에서 놓친 일 2개를 연달아 처리하는 조작으로 한다",
+      "owner": "prototype-builder",
+      "status": "resolved"
+    },
+    {
+      "id": "rv-174",
+      "at": "today.missed.save-failed-toast",
+      "where": "놓친 일 묶음 전체 (tablet · PC. 저장 실패, 그리고 놓친 일이 3개 이상일 때의 완료 · 옮김 알림)",
+      "dimension": "usability",
+      "severity": "Minor",
+      "tags": [
+        "usability:사용자 주도권",
+        "law:피츠의 법칙"
+      ],
+      "observation": "rv-173 을 고치며 넣은 자동 올림이 필요 없을 때도 움직인다. 처리한 줄 바로 다음 단추는 멀쩡히 눌리는데, 그 아래 다른 줄이 알림에 덮여 있으면 화면 전체가 최대 거의 한 줄만큼 올라간다. 1366 · 1665 에서 시작 위치를 바꿔 가며 [했어요]를 누르면 놓친 일 6개일 때 30번 중 20번, 저장 실패(2개)일 때 30번 중 24번 화면이 움직였다. 성공 때는 누른 지 약 1.4초 뒤라 다음 단추를 누르려는 순간과 겹친다. 대부분은 마우스가 빈 곳에 놓여 헛누름으로 끝난다. 좁은 구간에서는 다른 할 일의 [했어요]가 마우스 아래로 온다. 1366 에서 저장 실패 뒤 같은 자리를 1초 뒤 다시 누르자, 문제가 날 만한 위치로 골라 시험한 6번 중 3번 실패한 「러닝」이 아니라 「스트레칭」이 완료됐다. 빌더 보고의 움직임 크기보다 실제가 크다. [정리하기]로 내려온 기본 길에서는 5개까지 움직이지 않고, 1366 에서 6개부터 움직인다. 구간이 좁고 [되돌리기]로 바로 돌릴 수 있어 Minor ／ 회차 49: 해결. 1366 · 1665 · 820 · 390 에서 시작 위치와 처리할 줄을 바꿔 가며 처리 · 저장 실패 뒤 같은 자리를 다시 누르는 시도 230번에서 다른 할 일이나 엉뚱한 놓친 일이 완료된 적 0번. 화면은 다음에 누를 줄이 덮였을 때만 움직인다. 다만 이를 위해 넣은 높이 붙잡기가 rv-176 을 만들었다 ／ 회차 50: 유지. 최종 코드에서 같은 자리를 다시 누른 391번(1366 103 · 1665 72 · 820 88 · 390 103 · 360 25, 그중 화면이 옮겨 가는 중 9번 · 끝난 직후 13번)과 같은 자리를 10번씩 이어 누른 48가지에서 오늘 할 일이 완료된 적 0번. 단, 폰은 다른 날짜가 열리는 일이 있어 rv-179 로 따로 적음. 0.2초 만에 두 번 누르면 접히며 올라온 다음 줄이 처리될 수 있으나 되돌릴 수 있음",
+      "suggestion": "덮였는지 볼 대상을 묶음 전체가 아니라 다음에 누를 줄 하나(성공 = 처리한 줄의 다음 줄, 실패 = 되돌아온 그 줄)로 좁힌다. 그 줄이 덮이지 않았으면 움직이지 않는다. 확인은 1366 에서 놓친 일 6개 · 저장 실패 2개로 시작 위치를 바꿔 가며 한다",
+      "owner": "prototype-builder",
+      "status": "resolved"
+    },
+    {
+      "id": "rv-175",
+      "at": "today.missed.save-failed-toast",
+      "where": "탭 바 바로 위에 걸친 놓친 일 줄의 [했어요] · [옮기기] (mobile. 저장 실패와 완료 알림 모두)",
+      "dimension": "usability",
+      "severity": "Minor",
+      "tags": [
+        "usability:반응성",
+        "law:피츠의 법칙"
+      ],
+      "observation": "폰에서 놓친 일 줄이 탭 바 바로 위에 있을 때 하나를 처리하면 알림이 다음에 누를 줄의 단추를 덮는다. [옮기기] 자리에는 알림의 [되돌리기] · [다시 시도]가 와서, 그대로 누르면 방금 한 완료가 취소된다. 저장 실패 때만이 아니라 완료 알림에서도 생긴다. 승인된 이전 코드(ca6dce5)를 따로 띄워 같은 조작을 하니 390 에서 덮이는 위치가 같아, 이번 변경으로 생긴 것이 아니다. 덮이는 구간은 시작 위치 12곳 중 3 ~ 4곳이고, 조금만 내리면 바로 눌리며 알림도 뜬 지 약 4초 뒤 닫힌다(닫히는 순간에 바로 누른 한 번은 눌리지 않았다). [정리하기]로 가면 줄이 위쪽에 와서 덮이지 않는다. 그래서 Minor ／ 회차 49: 많이 줄었고 일부 남음. 전에는 알림이 떠 있는 내내 덮였는데, 이제 알림이 뜬 뒤 약 0.45초만 덮고 화면이 올라가 단추가 드러난다. 완료 알림은 누른 지 약 1초 뒤에 뜨므로, 그 순간 다음 줄 [옮기기]를 누르면 여전히 [되돌리기]가 눌린다. 390 에서 [옮기기]를 겨냥한 시도 31번(완료 뒤) 중 9번이 [되돌리기]로 갔고 모두 처리 뒤 약 1 ~ 1.5초에 누른 경우다. 약 1.9초 뒤부터는 0번, 저장 실패 뒤 20번도 0번 ／ 회차 50: 해결. 390 에서 완료 0.75 ~ 1.5초 뒤 다음 줄 [옮기기]를 겨냥해 누른 42번 중 [되돌리기]가 눌린 적 0번(옮기기 열림 38 · 빈 누름 4)",
+      "suggestion": "알림이 뜬 뒤가 아니라 뜨기 직전이나 뜨는 동시에 올려, 단추가 덮이는 순간을 없앤다. 그대로 두어도 과업은 끝난다",
+      "owner": "prototype-builder",
+      "status": "resolved"
+    },
+    {
+      "id": "rv-176",
+      "at": "today.missed",
+      "where": "놓친 일을 처리한 뒤의 본문 전체 (tablet · PC)",
+      "dimension": "usability",
+      "severity": "Major",
+      "tags": [
+        "usability:변화제시성",
+        "usability:예측가능성",
+        "pyramid-3"
+      ],
+      "observation": "rv-174 를 고치며 넣은 높이 붙잡기 때문에 생긴 회귀. [정리하기]로 내려가 놓친 일을 모두 처리하면 화면이 처리 전 높이로 남아 아래가 빈다. 1366 에서 빈 면은 2개면 화면 높이의 절반 남짓, 3개면 10분의 7, 4개면 10분의 9, 5개 이상이면 거의 전부다. 1665 도 4개 10분의 8, 6개 거의 전부다. 끝까지 내려가 아래에서부터 처리하면 1366 · 1440 · 1920 의 6개에서 본문이 한 줄도 보이지 않고 메뉴와 알림만 남으며, 1366 에서는 아직 남은 놓친 일 1개도 화면 밖에 있다. 알림이 닫혀도 빈 면은 그대로다. 빠져나오려고 마우스 휠을 아주 조금 올리면 붙잡음이 한꺼번에 풀려 화면이 한 번에 크게 튄다(1366 의 2개일 때 화면 절반, 6개일 때 거의 한 화면). 2개 중 1개만 처리한 뒤에도 튄다. 원인: 풀 때를 정하는 계산이 본문이 아니라 .app-page 의 마지막 자식인 닫힌 옮기기 시트(화면 높이)를 기준으로 삼아 빈 면을 실제보다 작게 본다. 붙잡기를 끈 상태로 같은 조작을 하면 빈 면이 거의 없다. 날짜를 처리 직후 바로 고르면 다른 날짜에서도 붙잡음이 남는다(알림이 뜬 뒤에 고르면 풀림). 폰은 아래에 이번 주 · 목표별이 있어 화면의 3분의 1 정도만 빈다. 다른 탭에 다녀오면 풀린다. 위로 올리면 바로 벗어나고 자료는 잃지 않아 Critical 은 아니지만, 놓친 일이 밀린 사용자가 정상 경로에서 매번 겪어 Major 로 본다. 3개 이상은 화면 안 요청을 가로채 만든 조건 ／ 회차 50: 해결. 1366 · 1665 · 820 · 390 에서 놓친 일 2 · 4 · 6개를 위에서부터 · 아래에서부터 모두 처리한 24가지와 360 4가지, 움직임 줄이기 8가지에서 알림이 닫힌 뒤 남는 빈 자리 0, 본문이 늘 보임. 휠을 조금 올려도 올린 만큼만 움직인다. 날짜 · 다른 탭으로 가도 붙잡음이 남지 않는다. 화면이 스스로 옮겨 가는 것은 놓친 일 4 ~ 6개를 처리하는 동안 1 ~ 3번이고, 처리 약 1초 뒤 0.3초쯤 부드럽게 위쪽 본문을 보여 주는 정도라 방향을 잃지 않는다. 그동안의 누름은 rv-178",
+      "suggestion": "풀 때의 계산은 시트를 빼고 본문(.td) 아래끝을 기준으로 한다. 놓친 일을 모두 처리했거나 본문이 화면에서 거의 사라지면, 알림이 닫힐 때 붙잡음을 놓고 남은 본문이 보이는 자리로 부드럽게 옮긴다. 날짜를 바꿀 때도 놓는다. 확인은 1366 에서 놓친 일 2 · 4 · 6개를 위에서부터 · 아래에서부터 모두 처리하고, 휠을 조금 올려 본다. rv-174 의 같은 자리 누름도 함께 다시 본다",
+      "owner": "prototype-builder",
+      "status": "resolved"
+    },
+    {
+      "id": "rv-177",
+      "at": "today.missed.save-failed-toast",
+      "where": "왼쪽 열 둘째 놓친 일 줄의 [했어요] · [옮기기] (tablet 820, 맨 위에서 첫 줄 저장이 실패한 직후)",
+      "dimension": "usability",
+      "severity": "Minor",
+      "tags": [
+        "usability:반응성",
+        "law:피츠의 법칙"
+      ],
+      "observation": "rv-173 이 tablet 에서 일부 돌아왔다. 처음 화면 그대로 첫 줄 [했어요]가 저장에 실패하면 알림이 둘째 줄 단추 아래쪽을 덮어, 단추 가운데를 눌러도 알림이 눌리고 반응이 없다. 회차 48 에서는 화면이 올라가 드러났는데, 자동 올림을 실패한 줄 하나로 좁히면서 빠졌다. rv-173 과 달리 이제 아래 여백이 있어 끝까지 내리면 알림이 떠 있어도 눌리고, 알림이 닫힌 뒤에도 눌린다(12가지 조합 중 안 눌린 것은 맨 위에서 바로 누른 2가지뿐). [다시 시도]가 잘못 눌리지도 않는다. 그래서 Minor — 측정: design/04-build/evidence/rv-177--today--missed--save-failed-toast@tablet--audit.json ／ 회차 50: 해결. 820 의 12가지 조합(완료 · 옮기기, 맨 위 · 맨 아래, 바로 · 내린 뒤 · 기다린 뒤) 모두 눌리고 덮인 높이 0 — 측정: design/04-build/evidence/r50-177--today--missed--save-failed-toast@tablet--audit.json",
+      "suggestion": "실패한 뒤에는 실패한 줄이 멀쩡하면 바로 다음 줄도 덮였는지 보고, 덮였을 때만 올린다. 올리는 거리는 다른 줄 단추가 마우스 아래로 오지 않는 범위로 둔다",
+      "owner": "prototype-builder",
+      "status": "resolved"
+    },
+    {
+      "id": "rv-178",
+      "at": "today.missed",
+      "where": "놓친 일을 처리하고 화면이 스스로 옮겨 가는 동안의 본문 전체 (체크 행 · 요일 · 놓친 일 단추)",
+      "dimension": "usability",
+      "severity": "Minor",
+      "tags": [
+        "usability:반응성",
+        "law:도허티 임계"
+      ],
+      "observation": "rv-176 을 고치며 생긴 작은 부작용. 빈 자리를 줄이려고 화면이 옮겨 가는 동안과 멈춘 뒤 잠깐, 본문의 누름이 눌림 표시도 결과도 없이 버려진다. 1366 에서는 마지막 처리 뒤 약 1 ~ 1.4초, 390 에서는 알림이 닫히는 약 4.6 ~ 5초 사이로, 한 번에 0.5초 안팎이다. 화면이 멈춘 뒤에도 0.1 ~ 0.2초는 눌리지 않는다. 1.5초 간격으로 놓친 일을 처리한 140번 중 3번(모두 820)이 반응 없이 끝났고 다시 누르면 된다. 탭 메뉴와 떠 있는 [되돌리기]는 이 동안에도 눌린다. 키보드는 버리지 않게 되어 있다(코드 확인). 이와 별개로, 다음 줄을 드러내려고 화면을 올리는 경우에는 알림이 막 뜬 0.45초 동안 [되돌리기] · [다시 시도]를 눌러도 뒤로 지나간다. 뒤에 있던 놓친 일 줄이나 빈 곳이 눌릴 뿐 완료된 것은 없고, 그 뒤에는 눌린다. 잘못된 완료를 막으려는 장치라 없애기보다 줄이는 쪽이 맞고, 자료를 잃지 않아 Minor",
+      "suggestion": "화면이 멈추면 바로 누름을 받는다(지금은 멈춘 뒤 0.2초쯤 더 막음). 할 수 있으면 누른 순간 그 자리에 보이던 단추가 옮기기 전과 같으면 누름을 살린다. 이대로 두어도 과업은 끝난다",
+      "owner": "prototype-builder",
+      "status": "open"
+    },
+    {
+      "id": "rv-179",
+      "at": "today.missed",
+      "where": "마지막 놓친 일의 [했어요]가 있던 자리 (폰 390 · 360)",
+      "dimension": "usability",
+      "severity": "Minor",
+      "tags": [
+        "usability:예측가능성",
+        "usability:오류회복성"
+      ],
+      "observation": "폰에서 마지막 놓친 일을 끝내면 놓친 일 묶음이 접히고 바로 아래 「이번 주」 요일 띠가 그 자리로 올라온다. 같은 자리를 한 번 더 누르면 금요일이 눌려 화면이 12월 18일로 바뀐다. 390 에서 6번 중 6번 재현했다. 오늘 기록은 그대로고 [오늘]을 누르면 바로 돌아온다. 승인된 이전 코드(ca6dce5)를 따로 띄워 같은 조작을 해도 6번 중 6번 같아, 이번 변경으로 생긴 것이 아니다. PC · tablet 은 그 자리에 누를 것이 없어 생기지 않는다",
+      "suggestion": "묶음이 접힌 직후 잠깐 요일 띠가 그 자리의 누름을 받지 않게 하거나, 마지막 줄이 사라질 때 묶음 자리를 알림이 닫힐 때까지 남긴다. 급하지 않다",
+      "owner": "prototype-builder",
+      "status": "open"
     }
   ],
   "fixedChecks": [
     {
       "id": "fc-01",
-      "at": "settings.default",
-      "result": "보임",
-      "observation": "라운드 44: index.json 260장 · codeHash = code-hash 결과 sha256:54aadb834b88fc01434af2b20cd923c32481fec9783d662b9c866e82b610b4a9 (settings 보조 문구 span 위치만 바뀜). 승인 커밋 5a0f896 캡처와 다른 장 12장 모두 열어 봄: settings 10장(default · 겹침 4종 × mobile · tablet — 라운드 43 과 같은 모양 · 문구) · week-plan--default--moved-toast@tablet · withdraw--submitting@mobile(진행 중 연출 순간 차이, 글자 · 배치 같음). goal-detail--default--deleted-toast@tablet 은 이번엔 승인 캡처와 같음. 나머지 장은 바이트 같아 앞 라운드 판정 이어받음",
+      "at": "today.missed",
+      "result": "일부",
+      "observation": "260장 중 직접 연 것 41장: today 34장 전부(mobile 17 · tablet 17, 묶음으로 줄여서) + 승인 커밋 ca6dce5 와 픽셀이 다른 다른 화면 7장(전체가 아니라 달라진 부분만 잘라 전 · 후로 나란히). 나머지 219장은 그 커밋의 파일과 똑같아 대조로 갈음했다. 화면 결함이 아니라 확인 방식이라 지적은 올리지 않음",
       "finding": null
     },
     {
       "id": "fc-02",
-      "at": "settings.default",
+      "at": "today.missed",
       "result": "보임",
-      "observation": "settings 10장 모두 크림 바탕 · 짙은 갈색 글자 · 흰 바탕 노란 테두리 줄 그대로. 「차곡 소개」 줄 글자 rgb(79, 62, 31) · 면 rgb(255, 255, 255) · 바탕 rgb(255, 247, 222) — 측정: design/04-build/evidence/rv-161--settings--default@mobile--audit.json",
+      "observation": "today 34장 모두 크림 바탕 · 짙은 갈색 글자 · 흰 종이 면 · 칸 쌓기. 이번에 바뀐 색 없음. 다른 화면은 승인된 캡처와 대조",
       "finding": null
     },
     {
       "id": "fc-03",
-      "at": "settings.default",
+      "at": "today.missed",
       "result": "보임",
-      "observation": "라운드 44: 바뀐 12장에 그라데이션 · 글로우 · 반짝이 · 이모지 없음, 3D 소재 들어간 장 없음",
+      "observation": "today 34장에 그라데이션 · 글로우 · 반짝이 · OS 이모지 · 잘린 색띠 없음. 다른 화면은 승인된 캡처와 대조",
       "finding": null
     },
     {
       "id": "fc-04",
-      "at": "settings.default",
+      "at": "today.all-done",
       "result": "보임",
-      "observation": "settings 에 3D 없음(변경 없음). 다른 화면 3D 캡처는 바이트 같음",
+      "observation": "today 상태마다 대표 3D 하나(화분 · 해구름 · 빈 상자 · 플러그 · 메달). 이번에 바뀐 그림 없음",
       "finding": null
     },
     {
       "id": "fc-05",
-      "at": "settings.default",
+      "at": "today.missed.save-failed-toast",
       "result": "보임",
-      "observation": "라운드 44: 보조 문구 span 이 목록 안 형제 요소가 됐지만 숨김 요소(폭 1 · 높이 1)라 줄 사이 간격이 다른 줄 사이와 같게 보이고(두 크기), 잘림 · 겹침 없음 — 측정: design/04-build/evidence/rv-161--settings--default@mobile--audit.json. mobile 시트가 로그아웃 · 회원 탈퇴 줄을 덮는 것은 딤 상태라 가림 아님. 토스트가 목록을 가리지 않음",
+      "observation": "저장 실패 알림이 둘째 놓친 일 줄의 단추를 덮지 않는다 — 측정: design/04-build/evidence/r50-177--today--missed--save-failed-toast@tablet--audit.json. 놓친 일을 모두 처리해도 본문이 화면에 찬다. 가로 넘침은 1366 · 390 · 360 에서 없음. PC 에서는 알림이 떠 있는 동안 목표별 카드 아래쪽 글자를 잠시 가린다",
       "finding": null
     },
     {
       "id": "fc-06",
-      "at": "settings.default",
+      "at": "today.default",
       "result": "보임",
-      "observation": "라운드 44: 「차곡 소개」 줄 폭 320 · 높이 56(mobile) · 글자 16px — 측정: design/04-build/evidence/rv-161--settings--default@mobile--audit.json. 보조 문구는 링크 밖 숨김 요소라 누르는 영역에 영향 없음. 대비 수치는 지난 측정 design/04-build/evidence/fc-06--settings--error@mobile--audit.json 이어받음",
+      "observation": "[내 정보] 44×44 — 측정: design/04-build/evidence/r50-172--today--default@mobile--audit.json. 놓친 일 단추 높이 44 — 측정: design/04-build/evidence/r50-177--today--missed--save-failed-toast@tablet--audit.json",
       "finding": null
     },
     {
       "id": "fc-07",
-      "at": "settings.default",
+      "at": "today.missed",
       "result": "보임",
-      "observation": "라운드 44: 「차곡 소개」 = content.json intro-row · 보조 문구 「이 탭에서 앱을 나가 소개 페이지로 넘어가요」 = intro-row-hint 글자 단위 같음(측정 텍스트 design/04-build/evidence/rv-161--settings--default@mobile--audit.json). 링크 이름에 보조 문구가 더는 섞이지 않음. 겹침 문구(「로그아웃할까요?」 · 주 시작 요일 시트 · 「저장하지 못했어요 · 다시 시도」 · 「주 시작 요일을 바꿨어요. 12월 27일부터 적용돼요」) 승인 캡처와 같음",
+      "observation": "이번에 바뀐 문구 없음. lint-code-copy 결과 파일 PASS. 실패 알림에는 [다시 시도]가 있다",
       "finding": null
     },
     {
       "id": "fc-08",
-      "at": "settings.default",
+      "at": "today.missed.moved-toast",
       "result": "보임",
-      "observation": "주 시작 요일 값 default 월요일 · saved-toast 일요일(바꾼 뒤) · 시트 체크 월요일 — 두 크기 같음. week-plan moved-toast@tablet 띠 숫자(목 0/3)는 승인 캡처와 같음",
+      "observation": "오늘로 옮긴 뒤 6개 중 1개 · 17%, 요일 띠 1/6 이 두 크기에서 같다. 직접 조작한 1366 · 390 · 360 도 같은 값",
       "finding": null
     },
     {
       "id": "fc-09",
-      "at": "settings.default",
+      "at": "today.missed",
       "result": "보임",
-      "observation": "라운드 44: 내 정보 → 차곡 소개(/intro/, 같은 탭 일반 링크 target 없음) 코드 대조 — 링크 요소 · href 그대로, span 위치만 바뀜. 직접 클릭 조작은 이번에도 하지 않음. 참고: App.tsx 의 live 첫 방문 /intro/ 이동은 API_LIVE 에서만 도는 분기라 데모 캡처 · 흐름에는 영향 없음",
+      "observation": "놓친 일 [했어요] · [옮기기] → 요일 · [다음 주로 넘기기]와 각각의 [되돌리기]를 1366 · 390 · 360 에서 끝까지 마침. 키보드(Tab · Enter · Space)만으로도 1366 · 390 에서 2개 · 6개를 모두 처리함. 다른 화면은 코드가 바뀌지 않아 지난 회차 확인을 따른다",
       "finding": null
     },
     {
       "id": "fc-10",
-      "at": "settings.default.week-start-saved-toast",
-      "result": "보임",
-      "observation": "저장 · 되돌리기 코드 변경 없음. saved-toast 캡처에서 줄 값이 일요일로 바로 바뀌어 보임(두 크기)",
-      "finding": null
+      "at": "today.missed",
+      "result": "일부",
+      "observation": "완료 · 옮김 · 다음 주 · 되돌리기가 개수 · 달성률에 바로 반영되고, 날짜를 바꾼 뒤 [되돌리기]를 눌러도 오늘 놓친 일이 돌아온다. 다만 화면이 옮겨 가는 0.5초 안팎의 누름은 표시 없이 버려진다",
+      "finding": "rv-178"
     },
     {
       "id": "fc-11",
-      "at": "settings.default.week-start-sheet",
+      "at": "today.missed.reschedule-sheet",
       "result": "보임",
-      "observation": "시트 [닫기] · 다이얼로그 [취소] 그대로(두 크기). 시트 · 다이얼로그 코드 변경 없음",
+      "observation": "옮기기 시트는 열리면 초점이 시트로 가고, ESC 로 닫히면 누른 [옮기기]로 초점이 돌아온다(1366 · 390). 바깥 누름은 이번에 다시 누르지 않았고 시트 코드가 바뀌지 않아 지난 회차 확인을 따른다",
       "finding": null
     },
     {
       "id": "fc-12",
-      "at": "week-plan.default.moved-toast",
+      "at": "today.missed",
       "result": "보임",
-      "observation": "라운드 44: 모션 코드 변경 없음. 승인 캡처와 다른 코드 무관 2장(week-plan moved-toast@tablet · withdraw submitting@mobile 스피너)은 진행 중 연출이 찍힌 순간 차이 — 지적 아님. 반복 · 축하 모션 새로 없음",
+      "observation": "줄 접힘 · 알림 · 화면 옮김이 부드럽게 보이고 한 번에 튀는 것이 없어졌다. 반복 · 축하 모션 없음. 움직임 줄이기에서는 옮김이 움직임 없이 바로 끝난다(1366 · 390 에서 확인)",
       "finding": null
     }
   ],
   "verdict": "PASS",
-  "notes": "회차 44 (수정 라운드 56 캡처 다시 — settings 보조 문구 span 을 링크 밖으로, 코드 해시 sha256:54aadb834b88fc01434af2b20cd923c32481fec9783d662b9c866e82b610b4a9 일치). ① rv-161 resolved: 링크 이름 「차곡 소개」 · 보조 문구는 설명으로 한 번만(사용성 4→5). ② 바뀐 캡처 12장 모두 열어 봄 — settings 10장은 라운드 43 과 같은 모양(줄 간격 회귀 없음), 코드 무관 2장은 연출 타이밍 차이. ③ measure 성공(rv-161--settings--default@mobile--audit.json). ④ public/intro/ 랜딩 사본은 앱 캡처 범위 밖 — 판정하지 않음. ⑤ check-coverage 의 G3 재승인 항목(content.json 키 추가만)은 사용자 승인 대기 — 검수 판정과 별개. ⑥ 이번 회차는 바뀐 장 중심 재검수라 모바일 그래픽(3D) 잘림 여부를 새로 살피지 않았다 — 해당 캡처는 바이트가 같아 앞 라운드 판정을 이어받음."
+  "notes": "회차 50 (수정 라운드 62 · 사용자 「계속」으로 연 4회차 · 코드 해시 sha256:15753379d812266bb7887b1bb1be0241e5fd160002ac671872d48b2dcba99293 일치). ① rv-175 · rv-176 · rv-177 해결, rv-171 ~ rv-174 유지. ② 새 Minor 2개: rv-178 은 이번 수정의 부작용, rv-179 는 승인된 코드에도 있던 것. ③ rv-178 은 Major 도 검토했다: 누름이 말없이 사라지는 것은 좋지 않지만 0.5초 안팎이고 다시 누르면 되며 자료가 바뀌지 않아 Minor 로 두었다. ④ 빌더가 남는다고 한 것: 820 의 빈 자리는 본문이 모두 보이고 알림이 닫히면 없어져 문제로 보지 않음. 폰에서 아래부터 처리한 뒤 조금 남는 자리도 손을 대면 풀려 문제로 보지 않음. ⑤ 놓친 일을 붙잡는 동안의 0.1초 간격 확인은 마우스를 움직이지 않거나 시트를 열어 둔 동안 계속 남지만, 포인터가 비키거나 시트를 닫거나 화면을 떠나면 끝난다. ⑥ 완료 알림은 서버가 빨리 답할 때 누른 지 약 0.3초 뒤에 뜬다(전 0.1초 안). 줄은 바로 접혀 반응이 늦게 느껴지지 않는다. ⑦ 키보드로 처리하면 초점이 잠시 문서로 풀리지만 Tab 한 번에 다음 줄로 간다. ⑧ 처리 직후 다른 탭으로 가면 「저장하지 못했어요」가 뜨는 것은 모의 서버의 일부러 넣은 실패 때문이며 승인된 코드에서도 같다. ⑨ 놓친 일 3개 이상은 요청을 가로채 만든 조건이다. 실서버 · 실제 폰(관성 스크롤 · 주소창) · Safari 는 확인하지 않음. ⑩ 승인 커밋과 다른 캡처 14장은 지난 회차와 같은 목록이다. G2 · G3 재승인 대기 FAIL 은 예상된 것이라 뺌."
 }

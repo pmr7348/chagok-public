@@ -20,6 +20,7 @@ export function TimeField({
   onChange,
   label,
   unsetLabel,
+  clearLabel,
   testid,
 }: {
   open: boolean;
@@ -31,6 +32,8 @@ export function TimeField({
   label: string;
   /** 값이 없을 때 보이는 말 · 되돌리는 글자 버튼 */
   unsetLabel: string;
+  /** 시간을 비우는 글자 버튼의 말 — 없으면 unsetLabel */
+  clearLabel?: string;
   testid: string;
 }) {
   const toggle = () => {
@@ -62,7 +65,7 @@ export function TimeField({
           />
           {value ? (
             <button type="button" className="time-field-unset" onClick={() => { onChange(""); onOpenChange(false); }} data-testid={`${testid}-unset`}>
-              {unsetLabel}
+              {clearLabel ?? unsetLabel}
             </button>
           ) : null}
         </div>

@@ -25,7 +25,7 @@ function snapshot(): Location {
 
 // 브라우저 뒤로 · 앞으로 — 돌아온 화면의 모의 시나리오를 다시 걸고 알린다 (wk-44)
 // ── 화면 이동 연출 (design-rules 25절 #1 #2) ──
-const PUSH = new Set(["goal-detail", "settings", "notice", "terms", "past-goals", "withdraw", "week-picker"]);
+const PUSH = new Set(["goal-detail", "settings", "notice", "terms", "withdraw", "week-picker"]);
 /** 화면 이동 종류 — tablet 은 하위 화면도 전체 페이지라 #1 과 같은 값 */
 function intentFor(from: string, to: string, back: boolean): Intent {
   if (!from || !to || from === to) return "none";

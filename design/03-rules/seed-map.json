@@ -2372,6 +2372,21 @@
             "variant": "brandSolid",
             "size": "large"
           }
+        },
+        {
+          "element": "empty-day-card",
+          "kind": "custom",
+          "component": "SurfacePanel",
+          "tokens": [
+            "--seed-color-palette-gray-00",
+            "--seed-color-palette-yellow-300",
+            "--seed-radius-r3",
+            "--seed-dimension-x5"
+          ],
+          "props": {
+            "tone": "surface",
+            "_note": "design-rules 26.2 · 지난 날 · 앞날은 빈 날일 때만"
+          }
         }
       ],
       "empty": [
@@ -2446,6 +2461,21 @@
           "props": {
             "variant": "brandSolid",
             "size": "large"
+          }
+        },
+        {
+          "element": "empty-day-card",
+          "kind": "custom",
+          "component": "SurfacePanel",
+          "tokens": [
+            "--seed-color-palette-gray-00",
+            "--seed-color-palette-yellow-300",
+            "--seed-radius-r3",
+            "--seed-dimension-x5"
+          ],
+          "props": {
+            "tone": "surface",
+            "_note": "design-rules 26.2 · 지난 날 · 앞날은 빈 날일 때만"
           }
         }
       ],
@@ -2930,6 +2960,21 @@
             "--seed-dimension-x3",
             "--seed-dimension-x16"
           ]
+        },
+        {
+          "element": "empty-day-card",
+          "kind": "custom",
+          "component": "SurfacePanel",
+          "tokens": [
+            "--seed-color-palette-gray-00",
+            "--seed-color-palette-yellow-300",
+            "--seed-radius-r3",
+            "--seed-dimension-x5"
+          ],
+          "props": {
+            "tone": "surface",
+            "_note": "design-rules 26.2 · 지난 날 · 앞날은 빈 날일 때만"
+          }
         }
       ],
       "past-week-day": [
@@ -3072,6 +3117,21 @@
             "--seed-dimension-x3",
             "--seed-dimension-x16"
           ]
+        },
+        {
+          "element": "empty-day-card",
+          "kind": "custom",
+          "component": "SurfacePanel",
+          "tokens": [
+            "--seed-color-palette-gray-00",
+            "--seed-color-palette-yellow-300",
+            "--seed-radius-r3",
+            "--seed-dimension-x5"
+          ],
+          "props": {
+            "tone": "surface",
+            "_note": "design-rules 26.2 · 지난 날 · 앞날은 빈 날일 때만"
+          }
         }
       ],
       "future-day": [
@@ -3215,6 +3275,21 @@
           ],
           "props": {
             "state": "locked"
+          }
+        },
+        {
+          "element": "empty-day-card",
+          "kind": "custom",
+          "component": "SurfacePanel",
+          "tokens": [
+            "--seed-color-palette-gray-00",
+            "--seed-color-palette-yellow-300",
+            "--seed-radius-r3",
+            "--seed-dimension-x5"
+          ],
+          "props": {
+            "tone": "surface",
+            "_note": "design-rules 26.2 · 지난 날 · 앞날은 빈 날일 때만"
           }
         }
       ],
@@ -3634,6 +3709,83 @@
           "props": {
             "size": "32(mobile 머리) | 40(레일) | 48 | 96",
             "_note": "새 로고 — 선 없는 진갈색 판 (design-rules 1.2)"
+          }
+        },
+        {
+          "element": "time-save-button",
+          "kind": "custom",
+          "component": "BrandActionButton",
+          "tokens": [
+            "--seed-color-palette-carrot-1000"
+          ],
+          "props": {
+            "size": "medium",
+            "_note": "design-rules 26.4 편집 시트 · 시간이 바뀐 때만"
+          }
+        },
+        {
+          "element": "done-cancel-button",
+          "kind": "seed",
+          "component": "ActionButton",
+          "tokens": [
+            "--seed-color-bg-neutral-weak"
+          ],
+          "props": {
+            "variant": "neutralWeak",
+            "size": "large",
+            "_note": "26.4 완료 모양"
+          }
+        },
+        {
+          "element": "missed-next-week-button",
+          "kind": "seed",
+          "component": "ActionButton",
+          "tokens": [
+            "--seed-color-bg-neutral-weak"
+          ],
+          "props": {
+            "variant": "neutralWeak",
+            "size": "large",
+            "_note": "26.4 놓침 모양"
+          }
+        },
+        {
+          "element": "missed-done-button",
+          "kind": "seed",
+          "component": "ActionButton",
+          "tokens": [
+            "--seed-color-bg-neutral-weak"
+          ],
+          "props": {
+            "variant": "neutralWeak",
+            "size": "large",
+            "_note": "26.4 놓침 모양 · 지난주 이전은 BrandActionButton large"
+          }
+        },
+        {
+          "element": "empty-hours-toggle",
+          "kind": "seed",
+          "component": "ActionButton",
+          "tokens": [
+            "--seed-color-palette-yellow-100",
+            "--seed-radius-r2",
+            "--seed-font-size-t3"
+          ],
+          "props": {
+            "variant": "ghost",
+            "_note": "26.1 phone 빈 시간 접힘 줄(WeekGrid 안 · 높이 44)"
+          }
+        },
+        {
+          "element": "plan-confirmed-line",
+          "kind": "seed",
+          "component": "Text",
+          "tokens": [
+            "--seed-font-size-t4",
+            "--seed-color-fg-neutral-muted"
+          ],
+          "props": {
+            "_note": "26.4"
           }
         }
       ],
@@ -4543,6 +4695,42 @@
             "--seed-color-bg-layer-basement",
             "--seed-radius-r6"
           ]
+        },
+        {
+          "element": "delete-target-name",
+          "kind": "seed",
+          "component": "Text",
+          "tokens": [
+            "--seed-font-size-t5",
+            "--seed-color-palette-carrot-1000"
+          ],
+          "props": {
+            "_note": "26.9"
+          }
+        },
+        {
+          "element": "draft-restore-banner",
+          "kind": "seed",
+          "component": "InlineBannerRoot",
+          "tokens": [
+            "--seed-color-palette-yellow-200",
+            "--seed-radius-r3"
+          ],
+          "props": {
+            "_note": "26.7"
+          }
+        },
+        {
+          "element": "name-counter",
+          "kind": "seed",
+          "component": "Text",
+          "tokens": [
+            "--seed-font-size-t2",
+            "--seed-color-fg-neutral-muted"
+          ],
+          "props": {
+            "_note": "26.7"
+          }
         }
       ],
       "loading": [
@@ -5924,6 +6112,33 @@
             "size": "large",
             "_note": "계획"
           }
+        },
+        {
+          "element": "missed-item-row",
+          "kind": "seed",
+          "component": "ListItem",
+          "tokens": [
+            "--seed-color-palette-gray-00",
+            "--seed-color-palette-yellow-300",
+            "--seed-radius-r3",
+            "--seed-font-size-t4",
+            "--seed-font-size-t3"
+          ],
+          "props": {
+            "_note": "26.6 보기 전용"
+          }
+        },
+        {
+          "element": "missed-more-button",
+          "kind": "seed",
+          "component": "ActionButton",
+          "tokens": [
+            "--seed-color-fg-neutral"
+          ],
+          "props": {
+            "variant": "ghost",
+            "size": "small"
+          }
         }
       ],
       "loading": [
@@ -6305,6 +6520,33 @@
             "--seed-color-fg-neutral",
             "--seed-color-fg-neutral-muted"
           ]
+        },
+        {
+          "element": "missed-item-row",
+          "kind": "seed",
+          "component": "ListItem",
+          "tokens": [
+            "--seed-color-palette-gray-00",
+            "--seed-color-palette-yellow-300",
+            "--seed-radius-r3",
+            "--seed-font-size-t4",
+            "--seed-font-size-t3"
+          ],
+          "props": {
+            "_note": "26.6 보기 전용"
+          }
+        },
+        {
+          "element": "missed-more-button",
+          "kind": "seed",
+          "component": "ActionButton",
+          "tokens": [
+            "--seed-color-fg-neutral"
+          ],
+          "props": {
+            "variant": "ghost",
+            "size": "small"
+          }
         }
       ],
       "gap-week": [
@@ -8018,15 +8260,16 @@
         {
           "element": "withdraw-row",
           "kind": "seed",
-          "component": "ListItem",
+          "component": "ActionButton",
           "tokens": [
-            "--seed-color-fg-neutral",
-            "--seed-color-fg-neutral-muted",
-            "--seed-color-palette-gray-00",
-            "--seed-color-palette-yellow-300",
-            "--seed-radius-r3",
-            "--seed-dimension-x2"
-          ]
+            "--seed-font-size-t3",
+            "--seed-color-fg-neutral-muted"
+          ],
+          "props": {
+            "variant": "ghost",
+            "size": "small",
+            "_note": "design-rules 26.8 글자 버튼"
+          }
         },
         {
           "element": "week-start-sheet",

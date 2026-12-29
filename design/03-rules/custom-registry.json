@@ -708,7 +708,7 @@
       "name": "WeekGrid",
       "reason": "시간 라벨 열 + 요일 7열(tablet) 또는 하루 1열(mobile)의 시간표 격자 · 현재 시각선 · 범례. SEED 에 시간표/캘린더 격자가 없다.",
       "spec": {
-        "structure": "행 높이 x10(40) · 시간 07~22 · 시간 라벨 열 폭 calc(x1 * 11)(44) · 라벨 오른쪽 여백 x1(4) 로 라벨 끝과 격자 시작점 사이 4 이상(rv-109) · 요일 열 최소 폭 x1 의 18배(72). 머리 = 요일 · 날짜 · 완료/예정 · 오늘 열 포인트 색 아래줄 + 옅은 포인트 면. 맨 위 '시간 미정' 줄 sticky. 8일 전환 주(pc-55)는 열 폭을 줄이지 않고 격자 영역만 가로 스크롤 · 시간 라벨 열 sticky",
+        "structure": "행 높이는 최소값(phone x14 · tablet x1×15)이고 같은 칸에 둘 이상이면 늘어나 위아래로 쌓는다(design-rules 26.1 · 겹치기 · +n 없음) · phone 은 빈 시간 2줄 이상을 한 줄(44 · 누르면 펼침)로 접음 · 오늘 열 현재 시각선 · 시간 07~22 · 시간 라벨 열 폭 calc(x1 * 11)(44) · 라벨 오른쪽 여백 x1(4) 로 라벨 끝과 격자 시작점 사이 4 이상(rv-109) · 요일 열 최소 폭 x1 의 18배(72). 머리 = 요일 · 날짜 · 완료/예정 · 오늘 열 포인트 색 아래줄 + 옅은 포인트 면. 맨 위 '시간 미정' 줄(항목 수만큼 늘어남 · 3개 이상이면 sticky 아님). 8일 전환 주(pc-55)는 열 폭을 줄이지 않고 격자 영역만 가로 스크롤 · 시간 라벨 열 sticky",
         "props": {
           "days": "number[]",
           "mode": "week | day"
@@ -716,7 +716,10 @@
         "states": [
           "default",
           "slotHighlight(시트 열림 중 고를 수 있는 열 머리)",
-          "disabledColumn(지난 날 · 지금 있는 날)"
+          "disabledColumn(지난 날 · 지금 있는 날)",
+          "stacked(같은 칸 둘 이상)",
+          "collapsedEmpty(phone 빈 시간 접힘)",
+          "dropCell(끌기 중 요일 × 시간 칸)"
         ]
       },
       "tokens": [
@@ -725,7 +728,15 @@
         "--seed-color-palette-carrot-1000",
         "--seed-color-fg-neutral-muted",
         "--seed-dimension-x10",
-        "--seed-dimension-x1"
+        "--seed-dimension-x1",
+        "--seed-dimension-x12",
+        "--seed-dimension-x14",
+        "--seed-color-palette-yellow-100",
+        "--seed-color-palette-yellow-300",
+        "--seed-radius-r2",
+        "--seed-font-size-t3",
+        "--seed-duration-d5",
+        "--seed-duration-d4"
       ],
       "usedIn": [
         "week-plan.default",
@@ -737,7 +748,7 @@
       "name": "PlanBlock",
       "reason": "격자 위 배치 블록. 색 = 목표, 채움 · 테두리 · 경고 테두리 = 상태의 세 가지 신호를 분리해 그린다. SEED 에 같은 부품이 없다.",
       "spec": {
-        "structure": "블록 = 제목 + 목표 아이콘(구석 16~22) + 상태 글자. 이모지 금지. 완료 = 목표 색(-800) + 흰 글자 · 배치함 = 옅은 면 + 테두리 · 놓침 = yellow-700 점선 테두리(모양 단서) + '놓침' 한 줄 (블록은 큰 칸이라 항상 점선 · 작은 칸 빗금 규칙은 design-rules 6절 · pv-45 · P4 반영, 시안은 회차 6 상태 유지). 모든 블록에 제목을 둔다(좁은 칸은 제목 2줄 말줄임 · 아이콘은 오른쪽 아래 구석, 칸 높이 x1 × 14). 1시간 칸 안에 제목 2줄(line-height x1 × 3.5) + 상태 한 줄이 들어간다. 탭 → item-edit-sheet. 새로 놓인 블록은 settle 모션(모션 규칙)",
+        "structure": "블록 = 제목 + 목표 아이콘(구석 16~22) + 상태 글자. 이모지 금지. 완료 = 목표 색(-800) + 흰 글자 · 배치함 = 옅은 면 + 테두리 · 놓침 = yellow-700 점선 테두리(모양 단서) + '놓침' 한 줄 (블록은 큰 칸이라 항상 점선 · 작은 칸 빗금 규칙은 design-rules 6절 · pv-45 · P4 반영, 시안은 회차 6 상태 유지). 모든 블록에 제목을 둔다(좁은 칸은 제목 2줄 말줄임 · 아이콘은 오른쪽 아래 구석, 칸 높이 x1 × 14). 1시간 칸 안에 제목 2줄(line-height x1 × 3.5) + 상태 한 줄이 들어간다. 탭 → item-edit-sheet. 새로 놓인 블록은 settle 모션(모션 규칙) 같은 칸의 블록은 겹치지 않고 위아래로 쌓는다(높이 phone x12 · tablet x14, design-rules 26.1).",
         "props": {
           "goal": "1 | 2 | 3",
           "state": "done | planned | missed",
@@ -786,7 +797,7 @@
       "name": "PlaceSheetPanel",
       "reason": "tablet 의 place-sheet · item-edit-sheet 는 가운데 다이얼로그가 아니라 트레이 칸에서 트레이와 바꿔 열려야 격자 폭이 그대로다(flows 「겹침 화면 원칙 (b)」). SEED ResponsiveDialog 는 이 자리에 붙지 않는다.",
       "spec": {
-        "structure": "트레이 칸(176) 안에서 트레이 목록과 교체. 위: 항목 이름 · '월 · 수 · 금 (3/3)' 요약 한 줄 · 시간(접힘) · [놓기](BrandActionButton) · 수정 시 [배치 취소(트레이로)]. 요일은 격자 열 머리(높이 x12 이상)를 탭해 고름. mobile 은 SEED BottomSheet 안 요일 칩",
+        "structure": "트레이 칸(176) 안에서 트레이 목록과 교체. 위: 항목 이름 · '월 · 수 · 금 (3/3)' 요약 한 줄 · 시간(접힘) · [놓기](BrandActionButton) · 수정 시 [배치 취소(트레이로)]. 요일은 격자 열 머리(높이 x12 이상)를 탭해 고름. mobile 은 SEED BottomSheet 안 요일 칩 세 모양(보통 · 놓침 · 완료)과 좁은 칸 시간 휠은 design-rules 26.4.",
         "props": {
           "mode": "place | edit"
         },
@@ -958,7 +969,7 @@
       "name": "DayChip",
       "reason": "요일(+날짜) 한 칸 선택 버튼. SEED ControlChip 은 한 줄 라벨 칩이라 「요일 + 날짜」 두 줄 칸과 선택 체크 모양을 그릴 수 없고, ToggleButton 은 아이콘 · 한 줄 글자용이다 (rv-97).",
       "spec": {
-        "structure": "`<button type=\"button\" class=\"chip-day\" aria-pressed>` (src/styles/app.css `.chip-day`). 한 글자 요일(`b`) 또는 요일 한 글자(`small`, t2) + 날짜 숫자(`b.num`, t5 bold) 두 줄 · 높이 x14(56) (`.chips-sm` 에서는 x1*11=44) · 모서리 r3 · 평소 흰 면 + 1px yellow-700 선 · 선택 = 크림 yellow-200 면 + carrot-1000 선 · 글자 + 오른쪽 위 체크 · 못 고름(disabled) = yellow-100 면 + 점선 · [수정 라운드 28 · 22.2] 선택 체크는 글자와 겹치지 않게 글자 padding-top x1 · 체크 위 x1_5 오른쪽 x1_5 · 못 고름(disabled)은 면 없음 + 1px 점선 yellow-500 + 글자 yellow-700",
+        "structure": "`<button type=\"button\" class=\"chip-day\" aria-pressed>` (src/styles/app.css `.chip-day`). 한 글자 요일(`b`) 또는 요일 한 글자(`small`, t2) + 날짜 숫자(`b.num`, t5 bold) 두 줄 · 높이 x14(56) (`.chips-sm` 에서는 x1*11=44) · 모서리 r3 · 평소 흰 면 + 1px yellow-700 선 · 선택 = 크림 yellow-200 면 + carrot-1000 선 · 글자 + 오른쪽 위 체크 · 못 고름(disabled) = yellow-100 면 + 점선 · [수정 라운드 28 · 22.2] 선택 체크는 글자와 겹치지 않게 글자 padding-top x1 · 체크 위 x1_5 오른쪽 x1_5 · 못 고름(disabled)은 면 없음 + 1px 점선 yellow-500 + 글자 yellow-700 놓기 · 옮기기 시트에서는 칩 아래 자리(그날 개수 · 이미 있어요, design-rules 26.4)를 호출부가 붙인다. 5/6 에서 이번 주 지난 요일 = 점선 테두리 · 활성(22.2).",
         "props": {
           "aria-pressed": "boolean",
           "disabled": "boolean(지난 날)",
@@ -1201,11 +1212,11 @@
       "name": "SproutGrowth",
       "reason": "브랜드 새싹이 자라는 보상 모션(today 오늘 할 일 모두 완료 · week-plan 완성 · review 열림)에 쓰는 2D 그림. SEED 에는 이런 그림이 없고 새로 만든 소스 3장(단계 1~3)을 부위마다 움직여야 한다. 18.2 SplitToWeekArt 의 새싹과 같은 그림 언어.",
       "spec": {
-        "structure": "인라인 SVG(viewBox 32 · 뿌리 기준점 16,28~29). 소스: design/assets/1-claude-2d/motion/motion-sprout-stage{1,2,3}.svg → 구현 때 src/assets/motion/ 으로 복사. 부위 class sp-stem · sp-bud(stage1 은 떡잎 두 장 각각의 <g>(면 + 잎맥 path)에 붙음 — 같은 class 가 <g> 두 개) · sp-leaf-a~d(각 <g>). stage1 = 줄기 + 펼친 떡잎 두 장(라운드 51 에서 닫힌 봉오리를 바꿈). 색은 SEED 토큰(라운드 51 · 흰 바탕 대비): 줄기 green-800(5.73:1) · 진한 잎(원본 #91b63f · stage1 왼쪽 떡잎 · a · d) green-900(8.89:1) · 밝은 잎(원본 #b5d65a · stage1 오른쪽 떡잎 · b · c) green-700(3.96:1 · 크림 위 3.70:1) · 잎맥(원본 #7a9c33 · #91b63f) green-200(진한 잎 위 7.75:1 · 밝은 잎 위 3.46:1). 자라는 순서: 줄기 그리기 → 떡잎 두 장 scale 0→1 로 펼침(안쪽 끝 기준 · 50ms 간격) → 떡잎 투명 + 잎 a b 펼침 → (stage3) 잎 c d. 기본 CSS 가 최종 단계 정지 그림이고 data-play=\"true\" 일 때만 animation.",
+        "structure": "인라인 SVG(viewBox 32 · 뿌리 기준점 16,28~29). 소스: design/assets/1-claude-2d/motion/motion-sprout-stage{1,2,3}.svg → 구현 때 src/assets/motion/ 으로 복사. 부위 class sp-stem · sp-bud(stage1 은 떡잎 두 장 각각의 <g>(면 + 잎맥 path)에 붙음 — 같은 class 가 <g> 두 개) · sp-leaf-a~d(각 <g>). stage1 = 줄기 + 펼친 떡잎 두 장(라운드 51 에서 닫힌 봉오리를 바꿈). 색은 SEED 토큰(라운드 51 · 흰 바탕 대비): 줄기 green-800(5.73:1) · 진한 잎(원본 #91b63f · stage1 왼쪽 떡잎 · a · d) green-900(8.89:1) · 밝은 잎(원본 #b5d65a · stage1 오른쪽 떡잎 · b · c) green-700(3.96:1 · 크림 위 3.70:1) · 잎맥(원본 #7a9c33 · #91b63f) green-200(진한 잎 위 7.75:1 · 밝은 잎 위 3.46:1). 자라는 순서: 줄기 그리기 → 떡잎 두 장 scale 0→1 로 펼침(안쪽 끝 기준 · 50ms 간격) → 떡잎 투명 + 잎 a b 펼침 → (stage3) 잎 c d. 기본 CSS 가 최종 단계 정지 그림이고 data-play=\"true\" 일 때만 animation. today 자리: tablet = 요일 띠 오늘 열 위(x8), phone = 달성률 링 카드 오른쪽 위(x12 · design-rules 26.2).",
         "props": {
           "stage": "1 | 2 | 3 (최종 단계)",
           "play": "boolean — true 일 때만 자라는 연출",
-          "size": "x8(today · week-plan) | x12(review)"
+          "size": "x8(today tablet · week-plan) | x12(review · today phone)"
         },
         "states": [
           "static(최종 단계 정지)",
@@ -1244,7 +1255,7 @@
       "name": "FlipFly",
       "reason": "미루기 때 항목의 칸 하나가 고른 요일 칸으로 실제로 날아가 앉는 이동(FLIP) 도우미. SEED 에 위치 이동 모션 부품이 없다. 18.2 FLIP 구현과 같은 방식(첫 · 마지막 위치 측정 → 역변환 → 재생).",
       "spec": {
-        "structure": "훅 useFlip + 사본 1개(position: fixed · pointer-events: none · aria-hidden). 첫 위치(항목 줄) · 마지막 위치(고른 요일 열 칸 쌓기 자리)를 getBoundingClientRect 로 재 transform 만 움직인다. 다른 주(next-week)는 도착지 없이 오른쪽 화면 밖으로 + 투명. 끝나면 사본 제거. reduced 면 사본 없이 즉시 결과.",
+        "structure": "훅 useFlip + 사본 1개(position: fixed · pointer-events: none · aria-hidden). 첫 위치(항목 줄) · 마지막 위치(고른 요일 열 칸 쌓기 자리)를 getBoundingClientRect 로 재 transform 만 움직인다. 다른 주(next-week)는 도착지 없이 오른쪽 화면 밖으로 + 투명. 끝나면 사본 제거. reduced 면 사본 없이 즉시 결과. week-plan [놓기] 에도 쓴다: 트레이 카드 → 요일 띠 칸, 여러 요일은 --seed-duration-d1 간격(design-rules 26.5).",
         "props": {
           "from": "DOMRect | element",
           "to": "DOMRect | element | 'offscreen-right'",
@@ -1262,13 +1273,16 @@
         "--seed-duration-d2",
         "--seed-timing-function-enter-expressive",
         "--seed-timing-function-exit-expressive",
-        "--seed-dimension-x1"
+        "--seed-dimension-x1",
+        "--seed-duration-d1"
       ],
       "usedIn": [
         "today.missed",
-        "reschedule-sheet(today)"
+        "reschedule-sheet(today)",
+        "week-plan.default",
+        "week-plan.fresh-week"
       ],
-      "designRef": "design-rules 25절 #10"
+      "designRef": "design-rules 25절 #10 · 26.5"
     },
     {
       "name": "RowCollapse",
@@ -1298,9 +1312,14 @@
         "start.checklists-custom",
         "start.sub-goals",
         "start.sub-goals-custom",
-        "goal-detail.default"
+        "goal-detail.default",
+        "today.all-done",
+        "week-plan.default",
+        "review.default",
+        "goal-list.default",
+        "past-goals.default"
       ],
-      "designRef": "design-rules 25절 #5"
+      "designRef": "design-rules 25절 #5 · 26"
     }
   ],
   "brandTokens": {

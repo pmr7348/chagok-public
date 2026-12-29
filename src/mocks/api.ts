@@ -1,6 +1,6 @@
 import { http, HttpResponse, delay, type RequestHandler } from "msw";
 import { TODAY, addDays, nextWeekStart, prevWeekStart, setWeekStartMode, weekDates, weekEnd, weekParts, weekStart, weekdayOf, monthOf, yearOf, WEEKDAYS } from "../lib/dates.ts";
-import { allChecklists, allGoals, allSubs, blocksOn, goalOf, goalSummaries, goalTotalTally, subTotalTally, weekBlocks, weekStrip, type Flags } from "./data/world.ts";
+import { allChecklists, allGoals, allSubs, goalOf, goalSummaries, goalTotalTally, subTotalTally, handledOf, weekBlocks, weekStrip, windowOf, type Flags } from "./data/world.ts";
 import type { Weekday } from "../lib/dates.ts";
 import { SAMPLE_GOALS, SIMILAR } from "./data/onboarding.ts";
 import { db, flaky } from "./store.ts";
@@ -31,22 +31,25 @@ export function todayApi(opts: TodayOptions = {}): RequestHandler[] {
       const blocks = weekBlocks(date, flags).filter((b) => b.date === date);
       const items = [...blocks]
         .sort((a, b) => (a.time ?? "99:99").localeCompare(b.time ?? "99:99"))
-        .map((b) => ({ id: b.id, item: b.item, name: b.name, n: b.n, category: b.category, sampleId: b.sampleId, time: b.time, done: b.state === "done" }));
+        .map((b) => ({ id: b.id, item: b.item, goalId: b.goal, name: b.name, n: b.n, category: b.category, sampleId: b.sampleId, time: b.time, done: b.state === "done" }));
       const missed =
         date === TODAY
-          ? weekBlocks(date, flags)
-              .filter((b) => b.date < TODAY && b.state === "missed" && !db.missedHandled.has(`${b.date}:${b.item}`))
-              .map((b) => ({ id: b.id, item: b.item, name: b.name, n: b.n, category: b.category, sampleId: b.sampleId, date: b.date, time: b.time }))
+          ? // 주 첫날에는 지난주에 놓친 일도 함께 (flows F4 · D-01)
+            [...(TODAY === weekStart(TODAY) ? weekBlocks(addDays(TODAY, -1), flags) : []), ...weekBlocks(date, flags)]
+              .filter((b) => b.date < TODAY && b.state === "missed" && !handledOf(b))
+              .map((b) => ({ id: b.id, item: b.item, goalId: b.goal, name: b.name, n: b.n, category: b.category, sampleId: b.sampleId, date: b.date, time: b.time, from: b.from, to: b.to }))
           : [];
+      // 「시작 전」 시나리오 — 첫 배치일 앞에는 놓인 칸이 없으므로 요일 띠 · 목표별도 비어 있다 (rv-168)
+      const before = !!opts.notStarted;
       const done = items.filter((i) => i.done).length;
       return ok({
         today: TODAY,
         date,
-        weekDays: weekStrip(date, flags),
+        weekDays: weekStrip(date, flags).map((w) => (before ? { ...w, planned: 0, done: 0, cells: [] } : w)),
         summary: { total: items.length, done, rate: percent(done, items.length) },
         items,
         missed,
-        goals: goalSummaries(date, flags),
+        goals: goalSummaries(date, flags).map((g) => (before ? { ...g, done: 0, total: 0, rate: null } : g)),
         notStarted: opts.notStarted
           ? { firstDate: "2026-12-21", count: 5 }
           : db.firstDate && db.firstDate > TODAY
@@ -61,16 +64,23 @@ export function todayApi(opts: TodayOptions = {}): RequestHandler[] {
       return res;
     }),
     http.post("/api/today/missed", async ({ request }) => {
-      const body = (await request.json()) as { date: string; item: string; action: "done" | "move" | "next-week" | "undo"; target?: string };
+      const body = (await request.json()) as { date: string; item: string; id?: string; action: "done" | "move" | "next-week" | "undo"; target?: string };
+      // 칸 id 가 오면 그 칸만 고른다 (실서버 p_block 과 같음)
+      const handledKey = body.id ? `${body.date}:${body.item}:${body.id}` : `${body.date}:${body.item}`;
+      const movedId = body.id ? `mv-${body.date}-${body.item}-${body.id}` : `mv-${body.date}-${body.item}`;
       if (body.action === "undo") {
-        db.missedHandled.delete(`${body.date}:${body.item}`);
-        db.addedBlocks = db.addedBlocks.filter((b) => b.id !== `mv-${body.date}-${body.item}`);
+        db.missedHandled.delete(handledKey);
+        db.addedBlocks = db.addedBlocks.filter((b) => b.id !== movedId);
         return ok();
       }
+      // 실서버(today_missed)와 같은 거절 — 기간 밖으로는 옮기지 않고, 다음 주 전에 끝나면 넘기지 않는다
+      const w = windowOf(body.item);
+      if (w && body.action === "move" && (!body.target || body.target < TODAY || body.target < w.from || body.target > w.to)) return fail(400);
+      if (w && body.action === "next-week" && w.to < nextWeekStart(weekStart(TODAY))) return fail(400);
       const res = await flakyOr("move");
       if (res.ok) {
-        db.missedHandled.set(`${body.date}:${body.item}`, body.action === "done" ? "done" : body.action === "move" ? "moved" : "next-week");
-        if (body.action === "move" && body.target) db.addedBlocks.push({ id: `mv-${body.date}-${body.item}`, item: body.item, date: body.target, time: null, len: 1, state: "planned" });
+        db.missedHandled.set(handledKey, body.action === "done" ? "done" : body.action === "move" ? "moved" : "next-week");
+        if (body.action === "move" && body.target) db.addedBlocks.push({ id: movedId, item: body.item, date: body.target, time: null, len: 1, state: "planned" });
       }
       return res;
     }),
@@ -79,9 +89,9 @@ export function todayApi(opts: TodayOptions = {}): RequestHandler[] {
 
 // ── 주간 계획 ────────────────────────────────────────────────
 const TRAY_BASE = [
-  { id: "t1", item: "c1", name: "영어 뉴스 한 편 읽기", n: 1, category: "study", sampleId: "english", total: 3, placed: 1, carried: false },
-  { id: "t2", item: "c3", name: "러닝 기록 남기기", n: 2, category: "health", sampleId: "running", total: 2, placed: 0, carried: true },
-  { id: "t3", item: "c5", name: "독서 노트 쓰기", n: 3, category: "reading", sampleId: "reading", total: 3, placed: 0, carried: false },
+  { id: "t1", item: "c7", name: "영어 뉴스 한 편 읽기", n: 1, category: "study", sampleId: "english", total: 3, placed: 1, carried: false },
+  { id: "t2", item: "c8", name: "러닝 기록 남기기", n: 2, category: "health", sampleId: "running", total: 2, placed: 0, carried: true },
+  { id: "t3", item: "c6", name: "독서 노트 쓰기", n: 3, category: "reading", sampleId: "reading", total: 3, placed: 0, carried: false },
 ];
 /** `${주 첫날}|${트레이 id}` → 그 주에 놓은 횟수 (주마다 따로 센다) */
 const trayPlaced = new Map<string, number>();
@@ -126,9 +136,24 @@ export function weekPlanApi(opts: WeekPlanOptions): RequestHandler[] {
         const g = goalOf(c.id);
         return { id: `tc-${c.id}`, item: c.id, name: c.name, n: g.n, category: g.category, sampleId: g.sampleId, total: c.count, placed: trayPlaced.get(`${ws}|tc-${c.id}`) ?? 0, carried: false };
       });
-    return [...base, ...extras, ...carried, ...counted].filter((t) => t.placed < t.total);
+    const lastDay = weekEnd(ws);
+    return [...base, ...extras, ...carried, ...counted]
+      .filter((t) => t.placed < t.total)
+      .map((t) => {
+        const w = windowOf(t.item);
+        const goal = allChecklists().some((c) => c.id === t.item) ? goalOf(t.item).id : undefined;
+        return { ...t, goalId: goal, from: w?.from, to: w?.to };
+      })
+      .filter((t) => !db.removedItems.has(t.item) && (!t.goalId || !db.removedGoals.has(t.goalId)) && (!t.to || (t.to >= ws && t.to >= TODAY)) && (!t.from || t.from <= lastDay));
+  };
+  /** 실서버(week_place · week_move)와 같은 거절 — 지난 날 · 다른 주 · 기간 밖 */
+  const allowed = (item: string, date: string) => {
+    const w = windowOf(item);
+    return date >= TODAY && (!w || (date >= w.from && date <= w.to));
   };
   return [
+    // 주간 계획의 놓친 일 · 완료 취소는 오늘 화면과 같은 요청을 쓴다 (B-03 · B-14)
+    ...todayApi().slice(1),
     http.get("/api/week-plan", ({ request }) => {
       const anyDate = new URL(request.url).searchParams.get("week") ?? opts.week ?? TODAY;
       const ws = weekStart(anyDate);
@@ -148,7 +173,8 @@ export function weekPlanApi(opts: WeekPlanOptions): RequestHandler[] {
         planConfirmed: db.confirmedWeeks.has(ws),
         mode: opts.mode,
         daysLeft: weekDates(anyDate).filter((d) => d >= TODAY).length,
-        autoCount: opts.mode === "auto-only" ? blocks.length : 0,
+        autoCount: blocks.filter((b) => b.auto).length,
+        manualCount: blocks.filter((b) => !b.auto).length,
         summary: {
           total: blocks.length,
           done: blocks.filter((b) => b.state === "done").length,
@@ -159,13 +185,14 @@ export function weekPlanApi(opts: WeekPlanOptions): RequestHandler[] {
     }),
     http.post("/api/week-plan/place", async ({ request }) => {
       const body = (await request.json()) as { tray: string; item: string; dates: string[]; time: string | null; week?: string };
+      if (!body.dates.length || body.dates.some((d) => !allowed(body.item, d))) return fail(400);
       const res = await flakyOr("place");
       const ids: string[] = [];
       if (res.ok) {
         const ws = weekStart(body.week ?? body.dates[0]);
         for (const date of body.dates) {
-          const exist = blocksOn(date).map((b) => b.time);
-          const slot = body.time ?? ["20:00", "18:00", "12:00", "09:00", "17:00"].find((h) => !exist.includes(h)) ?? null;
+          // 시간을 안 고르면 시간 미정 그대로
+          const slot = body.time ?? null;
           const id = `n-${date}-${body.item}-${db.addedBlocks.length}`;
           ids.push(id);
           db.addedBlocks.push({ id, item: body.item, date, time: slot, len: 1, state: "planned" });
@@ -181,15 +208,21 @@ export function weekPlanApi(opts: WeekPlanOptions): RequestHandler[] {
       return res;
     }),
     http.post("/api/week-plan/move", async ({ request }) => {
-      const body = (await request.json()) as { block: string; date: string; undo?: boolean };
+      const body = (await request.json()) as { block: string; date: string; time?: string | null; undo?: boolean };
       await delay(120);
-      if (body.undo) db.movedBlocks.delete(body.block);
-      else db.movedBlocks.set(body.block, body.date);
+      const week = weekBlocks(body.date);
+      const cur = week.find((b) => b.id === body.block);
+      if (!cur) return fail(400);
+      if (!body.undo && (cur.date < TODAY || cur.state !== "planned" || body.date < TODAY || (body.date !== cur.date && !allowed(cur.item, body.date)))) return fail(400);
+      db.movedBlocks.set(body.block, body.date);
+      if (body.time !== undefined) db.movedTimes.set(body.block, body.time);
       return ok();
     }),
     http.post("/api/week-plan/unplace", async ({ request }) => {
       const body = (await request.json()) as { block: string; item: string; week: string; tray?: string; undo?: boolean };
       await delay(120);
+      const cur = weekBlocks(body.week).find((b) => b.id === body.block);
+      if (!body.undo && (!cur || cur.date < TODAY || cur.state !== "planned")) return fail(400);
       // 이 블록이 돌아갈 트레이 칸 — 기본 트레이 · 횟수만 정한 새 체크리스트 · (없으면) 배치 취소로 돌아온 항목
       const tid =
         body.tray ??
@@ -230,6 +263,27 @@ const goalsNow = () => {
   return [...mine.filter((g) => g.id.startsWith("gr")).reverse(), ...mine.filter((g) => !g.id.startsWith("gr"))];
 };
 
+// ── 거절 규칙 (실서버 goal_update · sub_goal_* · checklist_* 와 같게) ──
+const badName = (v: unknown) => typeof v !== "string" || !v.trim() || [...v].length > 60;
+const patch = (id: string, v: Record<string, unknown>) => db.edits.set(id, { ...db.edits.get(id), ...v });
+/** 세부목표 기간이 바뀌면 체크리스트 기간을 그 안으로 줄인다 (겹치지 않으면 세부목표를 따른다) */
+function fitChecklists(subId: string) {
+  const s = allSubs().find((x) => x.id === subId)!;
+  for (const c of allChecklists().filter((x) => x.sub === subId)) {
+    if (!c.start || !c.end) continue;
+    const from = c.start > s.start ? c.start : s.start;
+    const to = c.end < s.end ? c.end : s.end;
+    patch(c.id, from <= to ? { start: from, end: to } : { start: null, end: null });
+  }
+}
+/** 체크리스트 기간 — 없거나 세부목표와 같으면 비워 둔다(세부목표를 따름) · 밖이면 null 이 아니라 undefined(거절) */
+function checklistPeriod(subId: string, start?: string | null, end?: string | null): { start: string | null; end: string | null } | undefined {
+  const s = allSubs().find((x) => x.id === subId);
+  if (!start || !end || !s || (start === s.start && end === s.end)) return { start: null, end: null };
+  if (end < start || start < s.start || end > s.end) return undefined;
+  return { start, end };
+}
+
 /** blank: 상세가 세부목표 없음인 목표 id — 목록 쪽도 그 목표의 달성률을 비운 값으로 맞춘다 (rv-51) */
 export function goalListApi(opts: { empty?: boolean; blank?: string } = {}): RequestHandler[] {
   return [
@@ -241,26 +295,42 @@ export function goalListApi(opts: { empty?: boolean; blank?: string } = {}): Req
     http.post("/api/goals", async ({ request }) => {
       const body = (await request.json()) as { name: string; n: GoalN; category?: Category; start: string | null; end: string | null };
       // 기간 · 분야 없이는 저장하지 않는다 (화면도 막지만 서버도 한 번 더)
-      if (!body.start || !body.end || !body.category) return fail(400);
-      const res = await flakyOr("goal-save");
+      if (badName(body.name) || !body.start || !body.end || !body.category || body.end < body.start || body.end < TODAY) return fail(400);
+      const id = `gn${db.addedGoals.length}`;
+      const res = await flakyOr("goal-save", { id });
       if (res.ok) {
         // 직접 만든 목표는 사용자가 고른 분야를 저장한다 — 아이콘은 분야에서 정해진다 (sampleId 없음)
-        db.addedGoals.push({ id: `gn${db.addedGoals.length}`, n: body.n, category: body.category, name: body.name, start: body.start, end: body.end });
+        db.addedGoals.push({ id, n: body.n, category: body.category, name: body.name, start: body.start, end: body.end });
       }
       return res;
     }),
     http.put("/api/goals/:id", async ({ request, params }) => {
       const body = (await request.json()) as { name: string; n: GoalN; category?: Category; start: string | null; end: string | null };
+      const before = allGoals().find((x) => x.id === String(params.id));
+      if (db.removedGoals.has(String(params.id))) return fail(404);
+      if (badName(body.name) || (before && body.end && body.end !== before.end && body.end < TODAY)) return fail(400);
       const res = await flakyOr("goal-save");
       if (res.ok) {
         // 분야를 바꾸면 sampleId 를 지운다 — 되돌려도 복구하지 않는다 (flows 「목표 분야 · 아이콘 규칙」)
         const cur = allGoals().find((x) => x.id === String(params.id));
         const changed = !!body.category && body.category !== (cur?.category ?? "other");
         db.edits.set(String(params.id), { name: body.name, n: body.n, ...(body.category ? { category: body.category } : {}), ...(changed ? { sampleId: null } : {}), ...(body.start && body.end ? { start: body.start, end: body.end } : {}) });
+        // 목표 기간 끝에 맞춰 둔 세부목표는 함께 늘고 줄며, 안쪽에 둔 것은 넘치는 만큼만 줄인다
+        if (before && body.start && body.end && (body.start !== before.start || body.end !== before.end)) {
+          for (const sub of allSubs().filter((x) => x.goal === before.id)) {
+            let from = sub.start === before.start || sub.start < body.start ? body.start : sub.start;
+            let to = sub.end === before.end || sub.end > body.end ? body.end : sub.end;
+            if (from > to) [from, to] = [body.start, body.end];
+            patch(sub.id, { start: from, end: to });
+            fitChecklists(sub.id);
+          }
+        }
       }
       return res;
     }),
     http.delete("/api/goals/:id", async ({ params }) => {
+      // 이미 지운 목표를 또 지우면 실서버처럼 404
+      if (db.removedGoals.has(String(params.id))) return fail(404);
       const res = await flakyOr("goal-delete");
       if (res.ok) db.removedGoals.add(String(params.id));
       return res;
@@ -279,12 +349,13 @@ const subsOf = (goal: string, onlyNew = false) =>
       rate: subRate(s),
       checklists: allChecklists()
         .filter((c) => c.sub === s.id && !db.removedItems.has(c.id))
-        .map((c) => ({ id: c.id, name: c.name, days: c.days, count: c.count })),
+        .map((c) => ({ id: c.id, name: c.name, days: c.days, count: c.count, start: c.start ?? s.start, end: c.end ?? s.end })),
     }));
 
 export function goalDetailApi(opts: { empty?: boolean } = {}): RequestHandler[] {
   return [
     http.get("/api/goals/:id", ({ params }) => {
+      if (db.removedGoals.has(String(params.id))) return fail(404);
       const g = goalsNow().find((x) => x.id === params.id) ?? goalsNow()[0];
       // 세부목표 없음 시나리오에서도 사용자가 새로 만든 세부목표는 보인다
       const full = allGoals().find((x) => x.id === g.id);
@@ -300,15 +371,19 @@ export function goalDetailApi(opts: { empty?: boolean } = {}): RequestHandler[] 
     }),
     http.post("/api/goals/:id/sub-goals", async ({ request, params }) => {
       const body = (await request.json()) as { name: string; start: string | null; end: string | null };
+      const goal = allGoals().find((x) => x.id === params.id);
+      if (badName(body.name) || (goal && ((body.start && body.start < goal.start) || (body.end && body.end > goal.end)))) return fail(400);
       const res = await flakyOr("form-save");
       if (res.ok) {
-        const g = allGoals().find((x) => x.id === params.id);
+        const g = goal;
         db.extraSubs.push({ id: `sx${db.extraSubs.length}`, goal: String(params.id), name: body.name, start: body.start ?? g?.start ?? TODAY, end: body.end ?? g?.end ?? TODAY });
       }
       return res;
     }),
     http.post("/api/sub-goals/:id/checklists", async ({ request, params }) => {
-      const body = (await request.json()) as { name: string; repeat: "days" | "count"; days: Weekday[]; count: number };
+      const body = (await request.json()) as { name: string; repeat: "days" | "count"; days: Weekday[]; count: number; start?: string | null; end?: string | null };
+      const period = checklistPeriod(String(params.id), body.start, body.end);
+      if (badName(body.name) || !period) return fail(400);
       const res = await flakyOr("form-save");
       if (res.ok) {
         const sub = allSubs().find((x) => x.id === params.id);
@@ -320,20 +395,31 @@ export function goalDetailApi(opts: { empty?: boolean } = {}): RequestHandler[] 
           days: body.repeat === "days" ? body.days : [],
           count: body.repeat === "days" ? body.days.length : body.count,
           from: TODAY,
+          ...period,
         });
       }
       return res;
     }),
     http.put("/api/sub-goals/:id", async ({ request, params }) => {
       const body = (await request.json()) as { name: string; start: string | null; end: string | null };
+      const sub = allSubs().find((x) => x.id === params.id);
+      const goal = allGoals().find((x) => x.id === sub?.goal);
+      const moved = !!sub && !!body.start && !!body.end && (body.start !== sub.start || body.end !== sub.end);
+      if (badName(body.name) || (moved && goal && (body.start! < goal.start || body.end! > goal.end))) return fail(400);
       const res = await flakyOr("form-save");
-      if (res.ok) db.edits.set(String(params.id), { name: body.name, ...(body.start && body.end ? { start: body.start, end: body.end } : {}) });
+      if (res.ok) {
+        db.edits.set(String(params.id), { name: body.name, ...(body.start && body.end ? { start: body.start, end: body.end } : {}) });
+        if (moved) fitChecklists(String(params.id));
+      }
       return res;
     }),
     http.put("/api/checklists/:id", async ({ request, params }) => {
-      const body = (await request.json()) as { name: string; repeat: "days" | "count"; days: Weekday[]; count: number };
+      const body = (await request.json()) as { name: string; repeat: "days" | "count"; days: Weekday[]; count: number; start?: string | null; end?: string | null };
+      const sent = !!body.start && !!body.end;
+      const period = checklistPeriod(allChecklists().find((x) => x.id === params.id)?.sub ?? "", body.start, body.end);
+      if (badName(body.name) || !period) return fail(400);
       const res = await flakyOr("form-save");
-      if (res.ok) db.edits.set(String(params.id), { name: body.name, days: body.repeat === "days" ? body.days : [], count: body.repeat === "days" ? body.days.length : body.count });
+      if (res.ok) patch(String(params.id), { name: body.name, days: body.repeat === "days" ? body.days : [], count: body.repeat === "days" ? body.days.length : body.count, ...(sent ? period : {}) });
       return res;
     }),
     http.delete("/api/items/:id", async ({ params }) => {
@@ -366,7 +452,7 @@ export function monthApi(opts: { empty?: boolean } = {}): RequestHandler[] {
     http.get("/api/month", ({ request }) => {
       const month = new URL(request.url).searchParams.get("month") ?? TODAY.slice(0, 7);
       const first = `${month}-01`;
-      const days: Record<string, { cells: { goal: number; state: string }[]; rate: Rate; items: { name: string; n: number; category: Category; sampleId?: string | null; done: boolean }[] }> = {};
+      const days: Record<string, { cells: { goal: number; state: string }[]; rate: Rate; items: { name: string; n: number; category: Category; sampleId?: string | null; done: boolean; time: string | null }[] }> = {};
       if (!opts.empty) {
         for (let i = -7; i < 40; i++) {
           const d = addDays(first, i);
@@ -376,7 +462,7 @@ export function monthApi(opts: { empty?: boolean } = {}): RequestHandler[] {
           days[d] = {
             cells: bs.map((b) => ({ goal: b.n, state: b.state })),
             rate: percent(done, bs.length),
-            items: bs.map((b) => ({ name: b.name, n: b.n, category: b.category, sampleId: b.sampleId, done: b.state === "done" })),
+            items: [...bs].sort((a, b) => (a.time ?? "99:99").localeCompare(b.time ?? "99:99")).map((b) => ({ name: b.name, n: b.n, category: b.category, sampleId: b.sampleId, done: b.state === "done", time: b.time })),
           };
         }
       }
@@ -481,6 +567,10 @@ export function reviewApi(opts: { empty?: boolean; planned?: "placed" | "confirm
         goals,
         nav: { prev, next },
         gap: !noRecord && blocks.length === 0,
+        missedItems: blocks
+          .filter((b) => b.state === "missed")
+          .sort((a, b) => a.date.localeCompare(b.date) || (a.time ?? "99:99").localeCompare(b.time ?? "99:99"))
+          .map((b) => ({ date: b.date, name: b.name, n: b.n, category: b.category, sampleId: b.sampleId, time: b.time })),
         lastRecord: records[0]?.start ?? null,
         autoOnly: 0,
         planned: opts.planned ? { kind: opts.planned, week: isWeekend() ? "next" : "this", count: opts.planned === "placed" ? 5 : 0 } : null,
@@ -588,6 +678,7 @@ export function pastGoalsApi(opts: { empty?: boolean; selected?: string } = {}):
   return [
     http.get("/api/past-goals", () => ok({ items: opts.empty ? [] : PAST.filter((p) => !db.removedGoals.has(p.id)), selected: opts.selected ?? null })),
     http.get("/api/past-goals/:id", ({ params }) => {
+      if (db.removedGoals.has(String(params.id))) return fail(404);
       const g = PAST.find((p) => p.id === params.id) ?? PAST[0];
       const shape = PAST_RECORDS[g.id] ?? PAST_RECORDS.p1;
       const t = pastTally(g.id);
@@ -599,6 +690,7 @@ export function pastGoalsApi(opts: { empty?: boolean; selected?: string } = {}):
     }),
     http.post("/api/past-goals/:id/restart", async ({ request, params }) => {
       const body = (await request.json()) as { name: string; start: string; end: string };
+      if ([...(body.name ?? "")].length > 60) return fail(400);
       const res = await flakyOr("restart");
       if (res.ok) {
         const g = PAST.find((p) => p.id === params.id) ?? PAST[0];
@@ -619,6 +711,7 @@ export function pastGoalsApi(opts: { empty?: boolean; selected?: string } = {}):
       return res;
     }),
     http.delete("/api/past-goals/:id", async ({ params }) => {
+      if (db.removedGoals.has(String(params.id))) return fail(404);
       const res = await flakyOr("past-delete");
       if (res.ok) db.removedGoals.add(String(params.id));
       return res;
@@ -725,6 +818,10 @@ export function startApi(step: StartStep): RequestHandler[] {
         firstDate: string;
       };
       await delay(500);
+      // 실서버 입력 검사(worker/src/api.ts validateOnboarding)와 같은 거절 — 이름 60자 · 첫 배치는 기간 안 · 체크리스트마다 요일 하나 이상
+      const named = (v: string) => v.trim().length > 0 && v.length <= 60;
+      const { start, end } = body.period;
+      if (!named(body.goal.name) || !start || !end || end < start || body.firstDate < start || body.firstDate > end || !body.subs.length || !body.subs.every((x) => named(x.name)) || !body.checklists.every((c) => named(c.name) && c.days.length > 0)) return fail(400);
       // 고른 것이 오늘 · 목표 화면에 보이도록 새 목표로 저장한다 (wk-05) — 온보딩을 마친 사용자는 샘플 없이 자기 데이터만 본다 (22.5)
       db.startedEmpty = true;
       const gid = `go${db.addedGoals.length}`;
@@ -741,7 +838,7 @@ export function startApi(step: StartStep): RequestHandler[] {
         db.extraChecklists.push({ id: `cx${db.extraChecklists.length}`, goal: gid, sub: (c.sub ? subIds.get(c.sub) : undefined) ?? firstSub, name: c.name, days: c.days, count: c.days.length, from: body.firstDate });
       }
       db.firstDate = body.firstDate;
-      db.firstCount = body.checklists.reduce((n, c) => n + c.days.filter((w) => weekDates(body.firstDate).some((d) => d >= body.firstDate && weekdayOf(d) === w)).length, 0);
+      db.firstCount = body.checklists.reduce((n, c) => n + c.days.filter((w) => weekDates(body.firstDate).some((d) => d >= body.firstDate && d <= end && weekdayOf(d) === w)).length, 0);
       return ok({ next: "today" });
     }),
   ];
